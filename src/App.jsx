@@ -90,6 +90,8 @@ const DEFAULT_CHALLENGES = [
     description:
       "Test your understanding with multiple-choice questions.",
     xp: 20,
+    hint:
+      "Read the question carefully and remember the basic Java concepts covered in this lesson.",
   },
   {
     id: 2,
@@ -97,6 +99,8 @@ const DEFAULT_CHALLENGES = [
     description:
       "Test your knowledge with True or False questions.",
     xp: 20,
+    hint:
+      "Think about whether the statement follows the Java rules you learned in the lesson.",
   },
   {
     id: 3,
@@ -104,6 +108,8 @@ const DEFAULT_CHALLENGES = [
     description:
       "Complete the missing parts of Java code.",
     xp: 30,
+    hint:
+      "Look at the code around the blank and identify which Java keyword, variable, operator or value belongs there.",
   },
   {
     id: 4,
@@ -111,6 +117,8 @@ const DEFAULT_CHALLENGES = [
     description:
       "Find and correct errors in Java code.",
     xp: 30,
+    hint:
+      "Check the code carefully for syntax errors, incorrect keywords, missing symbols and incorrect variable usage.",
   },
 ];
 
@@ -176,6 +184,7 @@ function App() {
     title: "",
     description: "",
     xp: 10,
+    hint: "",
   });
 
   const handleUsernameChange = (event) => {
@@ -422,6 +431,9 @@ function App() {
         newChallenge.description.trim() ||
         "Complete this challenge.",
       xp: Number(newChallenge.xp) || 10,
+      hint:
+        newChallenge.hint.trim() ||
+        "Review the lesson material and look carefully at the question.",
     };
 
     setChallenges((previous) => [
@@ -433,6 +445,7 @@ function App() {
       title: "",
       description: "",
       xp: 10,
+      hint: "",
     });
 
     setShowAddChallenge(false);
@@ -699,21 +712,27 @@ function LoginPage({
         <span>
           System.out.println(Ctrl_Alt_Elite);
         </span>
+
         <span>
           System.out.println(Ctrl_Alt_Elite);
         </span>
+
         <span>
           System.out.println(Ctrl_Alt_Elite);
         </span>
+
         <span>
           System.out.println(Ctrl_Alt_Elite);
         </span>
+
         <span>
           System.out.println(Ctrl_Alt_Elite);
         </span>
+
         <span>
           System.out.println(Ctrl_Alt_Elite);
         </span>
+
         <span>
           System.out.println(Ctrl_Alt_Elite);
         </span>
@@ -833,6 +852,7 @@ function Header({
       <div className="header-actions">
         <div className="user-xp-display">
           <strong>{username}</strong>
+
           <span>{xp} XP</span>
         </div>
 
@@ -843,6 +863,7 @@ function Header({
           <span className="person-icon">
             ●
           </span>
+
           <span className="person-body">
             ◢
           </span>
@@ -1062,6 +1083,7 @@ function LessonsSection({
           }
         >
           Reading
+
           <span>⌄</span>
         </button>
 
@@ -1076,6 +1098,7 @@ function LessonsSection({
           }
         >
           Video
+
           <span>⌄</span>
         </button>
 
@@ -1259,12 +1282,25 @@ function ChallengesSection({
   );
 }
 
+/* =========================================================
+   CHALLENGE CARD WITH HINT
+========================================================= */
+
 function ChallengeCard({
   challenge,
   unlocked,
   completed,
   onComplete,
 }) {
+  const [hintVisible, setHintVisible] =
+    useState(false);
+
+  const handleHint = () => {
+    setHintVisible(
+      (previous) => !previous
+    );
+  };
+
   return (
     <div
       className={`challenge-card ${
@@ -1295,21 +1331,46 @@ function ChallengeCard({
         <span className="challenge-xp">
           +{challenge.xp} XP
         </span>
+
+        {hintVisible && (
+          <div className="challenge-hint">
+            <strong>
+              💡 Hint
+            </strong>
+
+            <p>
+              {challenge.hint ||
+                "Review the lesson material carefully and try to identify the key concept being tested."}
+            </p>
+          </div>
+        )}
       </div>
 
-      <button
-        className="challenge-action"
-        disabled={
-          !unlocked || completed
-        }
-        onClick={onComplete}
-      >
-        {completed
-          ? "Completed"
-          : unlocked
-          ? "Complete"
-          : "Locked"}
-      </button>
+      <div className="challenge-actions">
+        <button
+          className="challenge-hint-button"
+          disabled={!unlocked}
+          onClick={handleHint}
+        >
+          {hintVisible
+            ? "Hide Hint"
+            : "💡 Hint"}
+        </button>
+
+        <button
+          className="challenge-action"
+          disabled={
+            !unlocked || completed
+          }
+          onClick={onComplete}
+        >
+          {completed
+            ? "Completed"
+            : unlocked
+            ? "Complete"
+            : "Locked"}
+        </button>
+      </div>
     </div>
   );
 }
@@ -1518,6 +1579,26 @@ function AddChallengeModal({
 
           <div className="form-field">
             <label>
+              Hint
+            </label>
+
+            <textarea
+              value={
+                challenge.hint
+              }
+              onChange={(event) =>
+                setChallenge({
+                  ...challenge,
+                  hint:
+                    event.target.value,
+                })
+              }
+              placeholder="Enter a helpful hint for students..."
+            />
+          </div>
+
+          <div className="form-field">
+            <label>
               XP Reward
             </label>
 
@@ -1603,7 +1684,9 @@ function LeaderboardPage({
       <div className="leaderboard-card">
         <div className="leaderboard-header-row">
           <span>Rank</span>
+
           <span>Student</span>
+
           <span>XP</span>
         </div>
 

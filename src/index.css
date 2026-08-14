@@ -49,6 +49,9 @@ button:disabled {
 
   --black: #000000;
   --white: #ffffff;
+
+  --hint-background: #eeeeee;
+  --hint-border: #d4af37;
 }
 
 /* =========================================================
@@ -448,7 +451,7 @@ button:disabled {
 }
 
 /* =========================================================
-   DARK MODE
+   THEME TOGGLE
 ========================================================= */
 
 .theme-toggle {
@@ -882,7 +885,89 @@ button:disabled {
   margin-bottom: 8px;
 }
 
+.challenge-xp {
+  display: inline-block;
+  margin-top: 2px;
+}
+
+.challenge-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 135px;
+  flex-shrink: 0;
+}
+
+/* =========================================================
+   GOLD HINT BUTTON
+========================================================= */
+
+.challenge-hint-button {
+  width: 100%;
+  min-height: 45px;
+  padding: 0 12px;
+  border: 2px solid var(--gold-dark);
+  border-radius: 8px;
+  background: var(--gold);
+  color: #000000;
+  font-weight: 900;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.challenge-hint-button:hover:not(:disabled) {
+  background: var(--gold-light);
+  transform: translateY(-2px);
+}
+
+.challenge-hint-button:disabled {
+  opacity: 0.5;
+}
+
+/* =========================================================
+   HINT BOX
+========================================================= */
+
+.challenge-hint-box {
+  margin-top: 15px;
+  padding: 16px 18px;
+  border: 2px solid var(--hint-border);
+  border-radius: 10px;
+}
+
+.light-mode .challenge-hint-box {
+  background: var(--hint-background);
+}
+
+.dark-mode .challenge-hint-box {
+  background: #071a3d;
+}
+
+.challenge-hint-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.challenge-hint-title strong {
+  color: var(--gold) !important;
+  font-size: 17px;
+}
+
+.challenge-hint-title span {
+  font-size: 18px;
+}
+
+.challenge-hint-box p {
+  margin: 0;
+  line-height: 1.6;
+  opacity: 1;
+}
+
 .challenge-action {
+  width: 100%;
   min-width: 125px;
   min-height: 45px;
   border: 2px solid var(--gold-dark);
@@ -986,6 +1071,7 @@ button:disabled {
   color: #000000;
   font-size: 25px;
   font-weight: 900;
+  flex-shrink: 0;
 }
 
 .form-field {
@@ -996,6 +1082,17 @@ button:disabled {
   display: block;
   margin-bottom: 8px;
   font-weight: 900;
+}
+
+.form-help-text {
+  display: block;
+  margin-top: 7px;
+  color: #777777 !important;
+  line-height: 1.4;
+}
+
+.dark-mode .form-help-text {
+  color: #bbbbbb !important;
 }
 
 .code-input {
@@ -1055,6 +1152,10 @@ button:disabled {
   background: var(--gold);
   color: #000000;
   font-weight: 900;
+}
+
+.leaderboard-header-row span {
+  color: #000000 !important;
 }
 
 .leaderboard-student-row {
@@ -1227,14 +1328,57 @@ button:disabled {
   font-size: 36px;
 }
 
-.account-action-tabs {
+.account-information {
   display: flex;
-  gap: 15px;
-  margin-bottom: 35px;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.account-information-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 35px;
+  padding: 30px;
+  border-left: 6px solid var(--gold);
+  border-radius: 12px;
+}
+
+.light-mode .account-information-row {
+  background: #d6d6d6;
+}
+
+.dark-mode .account-information-row {
+  background: #10254a;
+}
+
+.account-explanation {
+  flex: 1;
+}
+
+.account-explanation h2 {
+  color: var(--gold) !important;
+  margin-bottom: 15px;
+}
+
+.account-explanation p {
+  line-height: 1.8;
+  margin-bottom: 12px;
+}
+
+.account-explanation p:last-child {
+  margin-bottom: 0;
+}
+
+.account-action-container {
+  width: 220px;
+  flex-shrink: 0;
+  display: flex;
+  justify-content: flex-end;
 }
 
 .account-gold-tab {
-  flex: 1;
+  width: 100%;
   min-height: 70px;
   border: 2px solid var(--gold-dark);
   border-radius: 10px;
@@ -1252,34 +1396,8 @@ button:disabled {
   background: #c9a227;
 }
 
-.account-information {
-  display: flex;
-  flex-direction: column;
-  gap: 30px;
-}
-
-.account-information section {
-  padding: 30px;
-  border-left: 6px solid var(--gold);
-  border-radius: 12px;
-}
-
-.light-mode .account-information section {
-  background: #d6d6d6;
-}
-
-.dark-mode .account-information section {
-  background: #10254a;
-}
-
-.account-information h2 {
-  color: var(--gold) !important;
-  margin-bottom: 15px;
-}
-
-.account-information p {
-  line-height: 1.8;
-  margin-bottom: 12px;
+.delete-tab:hover {
+  background: var(--gold-light);
 }
 
 /* =========================================================
@@ -1365,6 +1483,27 @@ button:disabled {
 }
 
 /* =========================================================
+   SCROLLBAR
+========================================================= */
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #cfcfcf;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gold);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold-dark);
+}
+
+/* =========================================================
    RESPONSIVE
 ========================================================= */
 
@@ -1389,6 +1528,14 @@ button:disabled {
   .add-challenge-tab {
     width: 100%;
   }
+
+  .account-information-row {
+    align-items: stretch;
+  }
+
+  .account-action-container {
+    width: 200px;
+  }
 }
 
 @media (max-width: 700px) {
@@ -1408,10 +1555,6 @@ button:disabled {
     flex-direction: column;
   }
 
-  .account-action-tabs {
-    flex-direction: column;
-  }
-
   .leaderboard-header-row,
   .leaderboard-student-row {
     grid-template-columns: 60px 1fr 90px;
@@ -1428,7 +1571,24 @@ button:disabled {
     width: calc(100% - 75px);
   }
 
-  .challenge-action {
+  .challenge-actions {
+    width: 100%;
+    flex-direction: row;
+  }
+
+  .challenge-actions button {
+    flex: 1;
+  }
+
+  .account-information-row {
+    flex-direction: column;
+  }
+
+  .account-action-container {
+    width: 100%;
+  }
+
+  .account-gold-tab {
     width: 100%;
   }
 }
@@ -1473,6 +1633,14 @@ button:disabled {
     flex-direction: column;
     align-items: flex-start;
   }
+
+  .challenge-actions {
+    flex-direction: column;
+  }
+
+  .challenge-actions button {
+    width: 100%;
+  }
 }
 
 @media (max-width: 400px) {
@@ -1493,5 +1661,14 @@ button:disabled {
   .xp-summary {
     padding: 0 15px;
     font-size: 14px;
+  }
+
+  .challenge-card {
+    padding: 15px;
+  }
+
+  .challenge-number {
+    width: 45px;
+    height: 45px;
   }
 }
