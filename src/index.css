@@ -275,6 +275,27 @@ button:disabled {
   font-weight: 800;
 }
 
+/* Row that holds the field label and its small character-limit hint. */
+.input-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.input-label-row label {
+  margin-bottom: 0;
+}
+
+/* Small text shown to the right of the label, e.g. "Max 15 characters". */
+.field-hint {
+  font-size: 11px;
+  font-weight: 700;
+  opacity: 0.6;
+  white-space: nowrap;
+}
+
 .input-group input,
 .form-field input,
 .form-field textarea {
@@ -1585,10 +1606,6 @@ button:disabled {
   }
 
   .account-action-container {
-    width: 100%;
-  }
-
-  .account-gold-tab {
     width: 100%;
   }
 }
