@@ -1,3 +1,5 @@
+package src.main.java.java_learn;
+
 public class User 
 {
     // Make the variables immutable to prevent tampering by penetration attack. any changes to users will be done by constructing a new user with the same Id as user being updated
@@ -36,5 +38,10 @@ public class User
     public String getAchievment() 
     {
         return Achievment;
+    }
+
+    public int getXp()
+    {
+        return XpPoints;
     }
 }
