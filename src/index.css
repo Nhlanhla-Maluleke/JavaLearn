@@ -30,10 +30,6 @@ button:disabled {
   cursor: not-allowed;
 }
 
-/* =========================================================
-   COLOURS
-========================================================= */
-
 :root {
   --gold: #d4af37;
   --gold-light: #f0c75e;
@@ -54,10 +50,6 @@ button:disabled {
   --hint-border: #d4af37;
 }
 
-/* =========================================================
-   APP
-========================================================= */
-
 .app {
   min-height: 100vh;
   width: 100%;
@@ -66,10 +58,6 @@ button:disabled {
     background 0.3s ease,
     color 0.3s ease;
 }
-
-/* =========================================================
-   LIGHT MODE
-========================================================= */
 
 .light-mode {
   background: #e6e6e6;
@@ -88,10 +76,6 @@ button:disabled {
   color: #000000;
 }
 
-/* =========================================================
-   DARK MODE
-========================================================= */
-
 .dark-mode {
   background: #061229;
   color: #ffffff;
@@ -108,10 +92,6 @@ button:disabled {
 .dark-mode label {
   color: #ffffff;
 }
-
-/* =========================================================
-   LOGIN
-========================================================= */
 
 .login-page {
   min-height: 100vh;
@@ -158,10 +138,6 @@ button:disabled {
   line-height: 1.5;
   margin-bottom: 30px;
 }
-
-/* =========================================================
-   FLOATING JAVA CODE
-========================================================= */
 
 .floating-code {
   position: fixed;
@@ -235,10 +211,6 @@ button:disabled {
   }
 }
 
-/* =========================================================
-   LOGIN TABS
-========================================================= */
-
 .login-tabs {
   display: flex;
   gap: 12px;
@@ -261,10 +233,6 @@ button:disabled {
   background: var(--gold-light);
 }
 
-/* =========================================================
-   INPUTS
-========================================================= */
-
 .input-group {
   margin-bottom: 20px;
 }
@@ -275,7 +243,6 @@ button:disabled {
   font-weight: 800;
 }
 
-/* Row that holds the field label and its small character-limit hint. */
 .input-label-row {
   display: flex;
   align-items: center;
@@ -288,7 +255,6 @@ button:disabled {
   margin-bottom: 0;
 }
 
-/* Small text shown to the right of the label, e.g. "Max 15 characters". */
 .field-hint {
   font-size: 11px;
   font-weight: 700;
@@ -333,10 +299,6 @@ button:disabled {
   margin-top: 7px;
 }
 
-/* =========================================================
-   LOGIN BUTTONS
-========================================================= */
-
 .main-login-button,
 .create-account-button {
   width: 100%;
@@ -371,10 +333,6 @@ button:disabled {
   background: var(--gold);
   color: #000000;
 }
-
-/* =========================================================
-   HEADER
-========================================================= */
 
 .top-header {
   width: 100%;
@@ -442,10 +400,6 @@ button:disabled {
   font-weight: 900;
 }
 
-/* =========================================================
-   PROFILE ICON
-========================================================= */
-
 .profile-button {
   width: 44px;
   height: 44px;
@@ -471,10 +425,6 @@ button:disabled {
   font-size: 25px;
 }
 
-/* =========================================================
-   THEME TOGGLE
-========================================================= */
-
 .theme-toggle {
   width: 45px;
   height: 43px;
@@ -489,10 +439,6 @@ button:disabled {
 .theme-toggle:hover {
   background: var(--gold-light);
 }
-
-/* =========================================================
-   HOME
-========================================================= */
 
 .home-container {
   width: min(1100px, 92%);
@@ -541,10 +487,6 @@ button:disabled {
   transform: translateY(-2px);
 }
 
-/* =========================================================
-   XP
-========================================================= */
-
 .xp-summary {
   width: 100%;
   min-height: 65px;
@@ -564,10 +506,6 @@ button:disabled {
 .dark-mode .xp-summary {
   background: #10254a;
 }
-
-/* =========================================================
-   LESSON SEQUENCE
-========================================================= */
 
 .lesson-sequence {
   display: flex;
@@ -617,10 +555,6 @@ button:disabled {
   margin-left: 42px;
   background: var(--gold);
 }
-
-/* =========================================================
-   LESSON PAGE
-========================================================= */
 
 .lesson-container {
   width: min(1100px, 92%);
@@ -688,10 +622,6 @@ button:disabled {
   background: var(--gold-light);
 }
 
-/* =========================================================
-   LESSON CONTENT TABS
-========================================================= */
-
 .content-dropdown-tabs {
   display: flex;
   flex-direction: column;
@@ -723,10 +653,6 @@ button:disabled {
   color: #000000 !important;
   font-size: 22px;
 }
-
-/* =========================================================
-   LESSON CONTENT CARD
-========================================================= */
 
 .lesson-content-card {
   padding: 35px;
@@ -836,10 +762,6 @@ button:disabled {
   overflow-x: auto;
 }
 
-/* =========================================================
-   CHALLENGES
-========================================================= */
-
 .challenge-introduction {
   margin-bottom: 25px;
 }
@@ -919,10 +841,6 @@ button:disabled {
   flex-shrink: 0;
 }
 
-/* =========================================================
-   GOLD HINT BUTTON
-========================================================= */
-
 .challenge-hint-button {
   width: 100%;
   min-height: 45px;
@@ -945,10 +863,6 @@ button:disabled {
 .challenge-hint-button:disabled {
   opacity: 0.5;
 }
-
-/* =========================================================
-   HINT BOX
-========================================================= */
 
 .challenge-hint-box {
   margin-top: 15px;
@@ -1033,10 +947,6 @@ button:disabled {
   background: #10254a;
 }
 
-/* =========================================================
-   ADD SECTION / ADD CHALLENGE MODAL
-========================================================= */
-
 .modal-background {
   position: fixed;
   inset: 0;
@@ -1120,6 +1030,61 @@ button:disabled {
   font-family: "Courier New", monospace;
 }
 
+.pdf-upload-box {
+  padding: 16px;
+  border: 2px dashed var(--gold);
+  border-radius: 10px;
+}
+
+.pdf-upload-input {
+  width: 100%;
+}
+
+.pdf-upload-selected {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: rgba(212, 175, 55, 0.15);
+}
+
+.pdf-remove-button {
+  min-height: 36px;
+  padding: 0 14px;
+  border: 2px solid var(--gold-dark);
+  border-radius: 6px;
+  background: var(--gold);
+  color: #000000;
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.pdf-remove-button:hover {
+  background: var(--gold-light);
+}
+
+.pdf-reading-container {
+  margin-bottom: 20px;
+}
+
+.pdf-reading-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.pdf-viewer {
+  width: 100%;
+  height: 600px;
+  border: 2px solid var(--gold);
+  border-radius: 10px;
+}
+
 .modal-actions {
   display: flex;
   gap: 15px;
@@ -1130,10 +1095,6 @@ button:disabled {
   flex: 1;
   min-height: 50px;
 }
-
-/* =========================================================
-   LEADERBOARD
-========================================================= */
 
 .leaderboard-container {
   width: min(1000px, 92%);
@@ -1206,10 +1167,6 @@ button:disabled {
 .student-name small {
   color: var(--gold) !important;
 }
-
-/* =========================================================
-   PROFILE
-========================================================= */
 
 .profile-panel {
   position: fixed;
@@ -1287,10 +1244,6 @@ button:disabled {
   background: var(--gold-light);
 }
 
-/* =========================================================
-   SETTINGS
-========================================================= */
-
 .settings-container {
   width: min(800px, 92%);
   margin: 50px auto;
@@ -1327,10 +1280,6 @@ button:disabled {
 .settings-gold-tab:hover {
   background: var(--gold-light);
 }
-
-/* =========================================================
-   ACCOUNT SETTINGS
-========================================================= */
 
 .account-settings-container {
   width: min(1000px, 92%);
@@ -1421,10 +1370,6 @@ button:disabled {
   background: var(--gold-light);
 }
 
-/* =========================================================
-   CONFIRMATION MODAL
-========================================================= */
-
 .confirmation-modal {
   width: min(520px, 95%);
   padding: 35px;
@@ -1503,10 +1448,6 @@ button:disabled {
   background: var(--gold-light);
 }
 
-/* =========================================================
-   SCROLLBAR
-========================================================= */
-
 ::-webkit-scrollbar {
   width: 10px;
 }
@@ -1523,10 +1464,6 @@ button:disabled {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--gold-dark);
 }
-
-/* =========================================================
-   RESPONSIVE
-========================================================= */
 
 @media (max-width: 850px) {
   .home-top-section {
