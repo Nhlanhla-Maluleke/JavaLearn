@@ -166,11 +166,6 @@ function App() {
   const [selectedLesson, setSelectedLesson] = useState(null);
 
   const [lessons, setLessons] = useState(DEFAULT_LESSONS);
-
-  /*
-   * Exercises now belong to a specific section through sectionId.
-   * There is deliberately NO "every section" option.
-   */
   const [exercises, setExercises] = useState(DEFAULT_EXERCISES);
 
   const [lessonContentTab, setLessonContentTab] = useState("Reading");
@@ -181,7 +176,8 @@ function App() {
 
   const [profileOpen, setProfileOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
-  const [accountSettingsOpen, setAccountSettingsOpen] = useState(false);
+  const [accountSettingsOpen, setAccountSettingsOpen] =
+    useState(false);
   const [confirmation, setConfirmation] = useState(null);
 
   const [showAddSection, setShowAddSection] = useState(false);
@@ -423,12 +419,6 @@ function App() {
     setShowAddSection(true);
   };
 
-  /*
-   * IMPORTANT:
-   * The current selectedLesson is used here.
-   * Therefore an exercise can ONLY be added to the section
-   * the lecturer is currently viewing.
-   */
   const openAddExercise = () => {
     if (!selectedLesson || loginType !== "Lecturer") {
       return;
@@ -452,11 +442,6 @@ function App() {
     setEditingExercise({
       ...exercise,
     });
-  };
-
-  const closeExerciseModals = () => {
-    setShowAddExercise(false);
-    setEditingExercise(null);
   };
 
   const goBack = () => {
@@ -562,10 +547,6 @@ function App() {
     }
   };
 
-  /*
-   * Every exercise is always available.
-   * There are no prerequisite or unlock rules.
-   */
   const isExerciseUnlocked = () => {
     return true;
   };
@@ -634,10 +615,6 @@ function App() {
     setShowAddSection(false);
   };
 
-  /*
-   * Adds the exercise ONLY to selectedLesson.id.
-   * There is no loop through all sections.
-   */
   const addExercise = (event) => {
     event.preventDefault();
 
@@ -831,8 +808,6 @@ function App() {
       <Header
         username={username}
         xp={xp}
-        darkMode={darkMode}
-        setDarkMode={setDarkMode}
         onBack={goBack}
         onProfile={openProfile}
       />
@@ -842,12 +817,13 @@ function App() {
           username={username}
           xp={xp}
           onSettings={openSettings}
-          onLogout={requestLogout}
         />
       )}
 
       {settingsOpen && (
         <SettingsPanel
+          darkMode={darkMode}
+          setDarkMode={setDarkMode}
           onBack={goBack}
           onAccountSettings={openAccountSettings}
           onLogout={requestLogout}
@@ -1294,8 +1270,6 @@ function CreateAccountPage({
 function Header({
   username,
   xp,
-  darkMode,
-  setDarkMode,
   onBack,
   onProfile,
 }) {
@@ -1325,15 +1299,6 @@ function Header({
           <span className="person-icon">●</span>
           <span className="person-body">◢</span>
         </button>
-
-        <button
-          className="theme-toggle"
-          onClick={() =>
-            setDarkMode(!darkMode)
-          }
-        >
-          {darkMode ? "☀" : "☾"}
-        </button>
       </div>
     </header>
   );
@@ -1358,6 +1323,7 @@ function HomePage({
           <h1 className="page-title">
             Java Learning
           </h1>
+
           <p className="page-subtitle">
             Choose a lesson to begin learning.
           </p>
@@ -1616,18 +1582,22 @@ function LessonsSection({
                 <li>
                   Understand the main concepts.
                 </li>
+
                 <li>
                   Learn how the concepts work in
                   Java.
                 </li>
+
                 <li>
                   Apply the concepts to programming
                   problems.
                 </li>
+
                 <li>
                   Recognise common programming
                   mistakes.
                 </li>
+
                 <li>
                   Prepare for the exercises.
                 </li>
@@ -1723,9 +1693,9 @@ function ExercisesSection({
             </p>
 
             <p>
-              Complete the exercises in any order you
-              choose and earn XP for each completed
-              exercise.
+              Complete the exercises in any order
+              you choose and earn XP for each
+              completed exercise.
             </p>
           </>
         )}
@@ -2292,11 +2262,6 @@ function LeaderboardPage({
     },
   ];
 
-  /*
-   * Lecturer XP is deliberately not included.
-   * Lecturer can view the leaderboard but is not
-   * ranked on it.
-   */
   if (!isLecturer) {
     students.push({
       rank: 4,
@@ -2376,7 +2341,6 @@ function ProfilePanel({
   username,
   xp,
   onSettings,
-  onLogout,
 }) {
   return (
     <div className="profile-panel">
@@ -2403,13 +2367,6 @@ function ProfilePanel({
       >
         Settings
       </button>
-
-      <button
-        className="profile-gold-option"
-        onClick={onLogout}
-      >
-        Log Out
-      </button>
     </div>
   );
 }
@@ -2419,6 +2376,8 @@ function ProfilePanel({
 ========================================================= */
 
 function SettingsPanel({
+  darkMode,
+  setDarkMode,
   onBack,
   onAccountSettings,
   onLogout,
@@ -2437,6 +2396,20 @@ function SettingsPanel({
       </div>
 
       <div className="settings-options">
+
+        {/* DARK / LIGHT MODE TAB */}
+        <button
+          className="settings-gold-tab"
+          onClick={() =>
+            setDarkMode(!darkMode)
+          }
+        >
+          {darkMode
+            ? "☀ Light Mode"
+            : "☾ Dark Mode"}
+        </button>
+
+        {/* ACCOUNT SETTINGS TAB */}
         <button
           className="settings-gold-tab"
           onClick={onAccountSettings}
@@ -2444,12 +2417,14 @@ function SettingsPanel({
           Account Settings
         </button>
 
+        {/* LOG OUT TAB */}
         <button
-          className="settings-gold-tab"
+          className="settings-gold-tab logout-settings-tab"
           onClick={onLogout}
         >
           Log Out
         </button>
+
       </div>
     </main>
   );
