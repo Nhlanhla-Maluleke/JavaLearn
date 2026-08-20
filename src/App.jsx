@@ -1,10 +1,6 @@
 import React, { useState } from "react";
 import "./App.css";
 
-/* =========================================================
-   DEFAULT LESSONS
-========================================================= */
-
 const DEFAULT_LESSONS = [
   {
     id: 1,
@@ -101,82 +97,59 @@ System.out.println(numbers[0]);`,
   },
 ];
 
-/* =========================================================
-   DEFAULT EXERCISES
-
-   sectionIds:
-   "all" = exercise belongs to every section
-   [1, 2] = exercise belongs only to those sections
-
-   unlockMode:
-   "fiftyPercent" = student needs 50% of the OTHER exercises
-   "immediate" = student can open it immediately
-========================================================= */
-
 const DEFAULT_EXERCISES = [
   {
     id: 1,
+    sectionId: 1,
     title: "Quiz",
     description:
       "Test your understanding with multiple-choice questions.",
     xp: 20,
     hint:
       "Read the question carefully and remember the basic Java concepts covered in this lesson.",
-    sectionIds: "all",
-    unlockMode: "immediate",
   },
   {
     id: 2,
+    sectionId: 1,
     title: "True or False",
     description:
       "Test your knowledge with True or False questions.",
     xp: 20,
     hint:
       "Think about whether the statement follows the Java rules you learned in the lesson.",
-    sectionIds: "all",
-    unlockMode: "immediate",
   },
   {
     id: 3,
+    sectionId: 1,
     title: "Fill in the Blank",
     description:
       "Complete the missing parts of Java code.",
     xp: 30,
     hint:
       "Look at the code around the blank and identify which Java keyword, variable, operator or value belongs there.",
-    sectionIds: "all",
-    unlockMode: "fiftyPercent",
   },
   {
     id: 4,
+    sectionId: 1,
     title: "Identify the Error",
     description:
       "Find and correct errors in Java code.",
     xp: 30,
     hint:
       "Check the code carefully for syntax errors, incorrect keywords, missing symbols and incorrect variable usage.",
-    sectionIds: "all",
-    unlockMode: "fiftyPercent",
   },
 ];
 
 const MIN_PASSWORD_LENGTH = 5;
 const MAX_USERNAME_LENGTH = 15;
 
-/* =========================================================
-   APP
-========================================================= */
-
 function App() {
   const [darkMode, setDarkMode] = useState(false);
-
   const [loggedIn, setLoggedIn] = useState(false);
-
   const [loginType, setLoginType] = useState("Student");
 
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
-
   const [usernameError, setUsernameError] = useState("");
   const [passwordError, setPasswordError] = useState("");
 
@@ -184,39 +157,31 @@ function App() {
 
   const [newUsername, setNewUsername] = useState("");
   const [newUsernameError, setNewUsernameError] = useState("");
-
   const [newPassword, setNewPassword] = useState("");
   const [newPasswordError, setNewPasswordError] = useState("");
-
   const [confirmPassword, setConfirmPassword] = useState("");
   const [confirmPasswordError, setConfirmPasswordError] = useState("");
 
   const [currentPage, setCurrentPage] = useState("home");
-
   const [selectedLesson, setSelectedLesson] = useState(null);
 
   const [lessons, setLessons] = useState(DEFAULT_LESSONS);
 
+  /*
+   * Exercises now belong to a specific section through sectionId.
+   * There is deliberately NO "every section" option.
+   */
   const [exercises, setExercises] = useState(DEFAULT_EXERCISES);
 
   const [lessonContentTab, setLessonContentTab] = useState("Reading");
-
   const [lessonTab, setLessonTab] = useState("lessons");
 
   const [xp, setXp] = useState(0);
-
-  /*
-    completedExercises:
-    {
-      sectionId: [exerciseId, exerciseId]
-    }
-  */
   const [completedExercises, setCompletedExercises] = useState({});
 
   const [profileOpen, setProfileOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [accountSettingsOpen, setAccountSettingsOpen] = useState(false);
-
   const [confirmation, setConfirmation] = useState(null);
 
   const [showAddSection, setShowAddSection] = useState(false);
@@ -238,14 +203,7 @@ function App() {
     description: "",
     xp: 10,
     hint: "",
-    sectionChoice: "specific",
-    sectionId: "",
-    unlockMode: "fiftyPercent",
   });
-
-  /* =========================================================
-     AUTH
-  ========================================================= */
 
   const handleUsernameChange = (event) => {
     const value = event.target.value;
@@ -312,7 +270,6 @@ function App() {
 
     setUsernameError("");
     setPasswordError("");
-
     setLoggedIn(true);
     setCurrentPage("home");
   };
@@ -436,10 +393,6 @@ function App() {
     setAuthPage("login");
   };
 
-  /* =========================================================
-     NAVIGATION
-  ========================================================= */
-
   const openLesson = (lesson) => {
     setSelectedLesson(lesson);
     setCurrentPage("lesson");
@@ -470,8 +423,14 @@ function App() {
     setShowAddSection(true);
   };
 
+  /*
+   * IMPORTANT:
+   * The current selectedLesson is used here.
+   * Therefore an exercise can ONLY be added to the section
+   * the lecturer is currently viewing.
+   */
   const openAddExercise = () => {
-    if (!selectedLesson) {
+    if (!selectedLesson || loginType !== "Lecturer") {
       return;
     }
 
@@ -480,12 +439,24 @@ function App() {
       description: "",
       xp: 10,
       hint: "",
-      sectionChoice: "specific",
-      sectionId: String(selectedLesson.id),
-      unlockMode: "fiftyPercent",
     });
 
     setShowAddExercise(true);
+  };
+
+  const openEditExercise = (exercise) => {
+    if (loginType !== "Lecturer") {
+      return;
+    }
+
+    setEditingExercise({
+      ...exercise,
+    });
+  };
+
+  const closeExerciseModals = () => {
+    setShowAddExercise(false);
+    setEditingExercise(null);
   };
 
   const goBack = () => {
@@ -552,99 +523,21 @@ function App() {
     setAccountSettingsOpen(true);
   };
 
-  /* =========================================================
-     EXERCISE HELPERS
-  ========================================================= */
-
-  const exerciseBelongsToSection = (exercise, sectionId) => {
-    if (exercise.sectionIds === "all") {
-      return true;
-    }
-
-    return (
-      Array.isArray(exercise.sectionIds) &&
-      exercise.sectionIds.includes(sectionId)
+  const getSectionExercises = (sectionId) => {
+    return exercises.filter(
+      (exercise) => exercise.sectionId === sectionId
     );
   };
-
-  const getExercisesForSection = (sectionId) => {
-    return exercises.filter((exercise) =>
-      exerciseBelongsToSection(exercise, sectionId)
-    );
-  };
-
-  /*
-    Student unlock rule.
-
-    If immediate:
-      Always open.
-
-    If fiftyPercent:
-      Count OTHER exercises in this section.
-      Student needs at least 50% of those other exercises completed.
-
-    Example:
-      4 exercises in section
-      Current exercise is excluded
-      3 other exercises exist
-      Student needs ceil(3 * 0.5) = 2 completed.
-  */
-  const isExerciseUnlocked = (exercise, sectionId) => {
-    if (!exercise) {
-      return false;
-    }
-
-    if (exercise.unlockMode === "immediate") {
-      return true;
-    }
-
-    const sectionExercises = getExercisesForSection(sectionId);
-
-    const otherExercises = sectionExercises.filter(
-      (item) => item.id !== exercise.id
-    );
-
-    if (otherExercises.length === 0) {
-      return true;
-    }
-
-    const progress = completedExercises[sectionId] || [];
-
-    const completedOtherExercises = otherExercises.filter((item) =>
-      progress.includes(item.id)
-    ).length;
-
-    const required = Math.ceil(otherExercises.length * 0.5);
-
-    return completedOtherExercises >= required;
-  };
-
-  /* =========================================================
-     COMPLETE EXERCISE
-  ========================================================= */
 
   const completeExercise = (exerciseId) => {
-    if (!selectedLesson) {
+    if (!selectedLesson || loginType === "Lecturer") {
       return;
     }
 
-    const sectionId = selectedLesson.id;
-
-    const currentProgress = completedExercises[sectionId] || [];
+    const key = selectedLesson.id;
+    const currentProgress = completedExercises[key] || [];
 
     if (currentProgress.includes(exerciseId)) {
-      return;
-    }
-
-    const exercise = exercises.find(
-      (item) => item.id === exerciseId
-    );
-
-    if (!exercise) {
-      return;
-    }
-
-    if (!isExerciseUnlocked(exercise, sectionId)) {
       return;
     }
 
@@ -652,15 +545,30 @@ function App() {
 
     setCompletedExercises((previous) => ({
       ...previous,
-      [sectionId]: updatedProgress,
+      [key]: updatedProgress,
     }));
 
-    setXp((previous) => previous + Number(exercise.xp || 0));
+    const exercise = exercises.find(
+      (item) => item.id === exerciseId
+    );
+
+    if (exercise) {
+      setXp((previous) =>
+        Math.min(
+          previous + Number(exercise.xp),
+          lessons.length * 100
+        )
+      );
+    }
   };
 
-  /* =========================================================
-     PDF
-  ========================================================= */
+  /*
+   * Every exercise is always available.
+   * There are no prerequisite or unlock rules.
+   */
+  const isExerciseUnlocked = () => {
+    return true;
+  };
 
   const handleReadingPdfUpload = (event) => {
     const file =
@@ -690,10 +598,6 @@ function App() {
       readingPdfName: "",
     }));
   };
-
-  /* =========================================================
-     ADD SECTION
-  ========================================================= */
 
   const addSection = (event) => {
     event.preventDefault();
@@ -730,69 +634,40 @@ function App() {
     setShowAddSection(false);
   };
 
-  /* =========================================================
-     ADD EXERCISE
-  ========================================================= */
+  /*
+   * Adds the exercise ONLY to selectedLesson.id.
+   * There is no loop through all sections.
+   */
+  const addExercise = (event) => {
+    event.preventDefault();
 
-  const prepareExercise = () => {
-    if (!newExercise.title.trim()) {
-      return null;
+    if (!selectedLesson || !newExercise.title.trim()) {
+      return;
     }
 
-    const nextId =
-      exercises.length > 0
-        ? Math.max(...exercises.map((item) => item.id)) + 1
-        : 1;
+    const exercise = {
+      id:
+        exercises.length > 0
+          ? Math.max(
+              ...exercises.map((item) => item.id)
+            ) + 1
+          : 1,
 
-    const sectionIds =
-      newExercise.sectionChoice === "all"
-        ? "all"
-        : [Number(newExercise.sectionId)];
+      sectionId: selectedLesson.id,
 
-    return {
-      id: nextId,
       title: newExercise.title.trim(),
+
       description:
         newExercise.description.trim() ||
         "Complete this exercise.",
+
       xp: Number(newExercise.xp) || 10,
+
       hint:
         newExercise.hint.trim() ||
-        "Review the lesson material carefully.",
-      sectionIds,
-      unlockMode: newExercise.unlockMode,
+        "Review the lesson material and look carefully at the question.",
     };
-  };
 
-  const submitAddExercise = (event) => {
-    event.preventDefault();
-
-    const exercise = prepareExercise();
-
-    if (!exercise) {
-      return;
-    }
-
-    /*
-      If lecturer selected EVERY SECTION,
-      show confirmation first.
-    */
-    if (newExercise.sectionChoice === "all") {
-      setConfirmation({
-        type: "addExerciseEverywhere",
-        title: "Add Exercise to Every Section?",
-        message:
-          "This exercise will be added to every section. Students in every section will be able to see it according to the unlock rule you selected. Do you want to continue?",
-        exercise,
-      });
-
-      return;
-    }
-
-    addExerciseToSections(exercise);
-  };
-
-  const addExerciseToSections = (exercise) => {
     setExercises((previous) => [
       ...previous,
       exercise,
@@ -803,41 +678,35 @@ function App() {
       description: "",
       xp: 10,
       hint: "",
-      sectionChoice: "specific",
-      sectionId: selectedLesson
-        ? String(selectedLesson.id)
-        : "",
-      unlockMode: "fiftyPercent",
     });
 
     setShowAddExercise(false);
   };
 
-  /* =========================================================
-     EDIT EXERCISE
-  ========================================================= */
+  const saveEditedExercise = (event) => {
+    event.preventDefault();
 
-  const openEditExercise = (exercise) => {
-    setEditingExercise({
-      ...exercise,
-      sectionIds:
-        exercise.sectionIds === "all"
-          ? "all"
-          : [...exercise.sectionIds],
-    });
-  };
+    if (!editingExercise) {
+      return;
+    }
 
-  const saveExerciseEdit = (updatedExercise) => {
+    if (!editingExercise.title.trim()) {
+      return;
+    }
+
     setExercises((previous) =>
       previous.map((exercise) =>
-        exercise.id === updatedExercise.id
+        exercise.id === editingExercise.id
           ? {
-              ...updatedExercise,
-              title: updatedExercise.title.trim(),
+              ...exercise,
+              title: editingExercise.title.trim(),
               description:
-                updatedExercise.description.trim(),
-              hint: updatedExercise.hint.trim(),
-              xp: Number(updatedExercise.xp) || 10,
+                editingExercise.description.trim() ||
+                "Complete this exercise.",
+              xp: Number(editingExercise.xp) || 10,
+              hint:
+                editingExercise.hint.trim() ||
+                "Review the lesson material carefully.",
             }
           : exercise
       )
@@ -845,10 +714,6 @@ function App() {
 
     setEditingExercise(null);
   };
-
-  /* =========================================================
-     LOGOUT / ACCOUNT
-  ========================================================= */
 
   const requestLogout = () => {
     setConfirmation({
@@ -882,12 +747,6 @@ function App() {
       return;
     }
 
-    if (confirmation.type === "addExerciseEverywhere") {
-      addExerciseToSections(confirmation.exercise);
-      setConfirmation(null);
-      return;
-    }
-
     if (
       confirmation.type === "logout" ||
       confirmation.type === "disable"
@@ -918,10 +777,6 @@ function App() {
       setConfirmation(null);
     }
   };
-
-  /* =========================================================
-     LOGIN / CREATE ACCOUNT
-  ========================================================= */
 
   if (!loggedIn) {
     if (authPage === "createAccount") {
@@ -966,8 +821,6 @@ function App() {
     );
   }
 
-  const isLecturer = loginType === "Lecturer";
-
   return (
     <div
       className={
@@ -978,7 +831,6 @@ function App() {
       <Header
         username={username}
         xp={xp}
-        isLecturer={isLecturer}
         darkMode={darkMode}
         setDarkMode={setDarkMode}
         onBack={goBack}
@@ -989,7 +841,6 @@ function App() {
         <ProfilePanel
           username={username}
           xp={xp}
-          isLecturer={isLecturer}
           onSettings={openSettings}
           onLogout={requestLogout}
         />
@@ -1019,7 +870,7 @@ function App() {
             <HomePage
               lessons={lessons}
               xp={xp}
-              isLecturer={isLecturer}
+              isLecturer={loginType === "Lecturer"}
               onLesson={openLesson}
               onLeaderboard={openLeaderboard}
               onAddSection={openAddSection}
@@ -1047,7 +898,7 @@ function App() {
           <LeaderboardPage
             username={username}
             xp={xp}
-            isLecturer={isLecturer}
+            isLecturer={loginType === "Lecturer"}
           />
         )}
 
@@ -1066,47 +917,52 @@ function App() {
               lessonTab={lessonTab}
               setLessonTab={setLessonTab}
               lessonContentTab={lessonContentTab}
-              setLessonContentTab={setLessonContentTab}
-              isExerciseUnlocked={isExerciseUnlocked}
-              onCompleteExercise={completeExercise}
-              isLecturer={isLecturer}
+              setLessonContentTab={
+                setLessonContentTab
+              }
+              isExerciseUnlocked={
+                isExerciseUnlocked
+              }
+              onCompleteExercise={
+                completeExercise
+              }
+              isLecturer={loginType === "Lecturer"}
               onAddExercise={openAddExercise}
               onEditExercise={openEditExercise}
-              getExercisesForSection={
-                getExercisesForSection
-              }
             />
 
             {showAddExercise && (
               <AddExerciseModal
+                section={selectedLesson}
                 exercise={newExercise}
                 setExercise={setNewExercise}
-                lessons={lessons}
-                selectedLesson={selectedLesson}
                 onClose={() =>
                   setShowAddExercise(false)
                 }
-                onAdd={submitAddExercise}
+                onAdd={addExercise}
+              />
+            )}
+
+            {editingExercise && (
+              <EditExerciseModal
+                exercise={editingExercise}
+                setExercise={setEditingExercise}
+                onClose={() =>
+                  setEditingExercise(null)
+                }
+                onSave={saveEditedExercise}
               />
             )}
           </>
         )}
 
-      {editingExercise && (
-        <EditExerciseModal
-          exercise={editingExercise}
-          onClose={() =>
-            setEditingExercise(null)
-          }
-          onSave={saveExerciseEdit}
-        />
-      )}
-
       {confirmation && (
         <ConfirmationModal
           title={confirmation.title}
           message={confirmation.message}
-          onCancel={() => setConfirmation(null)}
+          onCancel={() =>
+            setConfirmation(null)
+          }
           onConfirm={confirmAction}
         />
       )}
@@ -1141,33 +997,21 @@ function LoginPage({
     >
       <button
         className="theme-toggle login-theme-toggle"
-        onClick={() => setDarkMode(!darkMode)}
+        onClick={() =>
+          setDarkMode(!darkMode)
+        }
       >
         {darkMode ? "☀ Light" : "☾ Dark"}
       </button>
 
       <div className="floating-code">
-        <span>
-          System.out.println(Ctrl_Alt_Elite);
-        </span>
-        <span>
-          System.out.println(Ctrl_Alt_Elite);
-        </span>
-        <span>
-          System.out.println(Ctrl_Alt_Elite);
-        </span>
-        <span>
-          System.out.println(Ctrl_Alt_Elite);
-        </span>
-        <span>
-          System.out.println(Ctrl_Alt_Elite);
-        </span>
-        <span>
-          System.out.println(Ctrl_Alt_Elite);
-        </span>
-        <span>
-          System.out.println(Ctrl_Alt_Elite);
-        </span>
+        {Array.from({ length: 7 }).map(
+          (_, index) => (
+            <span key={index}>
+              System.out.println(Ctrl_Alt_Elite);
+            </span>
+          )
+        )}
       </div>
 
       <div className="login-card">
@@ -1184,7 +1028,9 @@ function LoginPage({
                 ? "login-tab active"
                 : "login-tab"
             }
-            onClick={() => setLoginType("Student")}
+            onClick={() =>
+              setLoginType("Student")
+            }
           >
             Student
           </button>
@@ -1195,7 +1041,9 @@ function LoginPage({
                 ? "login-tab active"
                 : "login-tab"
             }
-            onClick={() => setLoginType("Lecturer")}
+            onClick={() =>
+              setLoginType("Lecturer")
+            }
           >
             Lecturer
           </button>
@@ -1229,7 +1077,7 @@ function LoginPage({
             <div className="input-label-row">
               <label>Password</label>
               <span className="field-hint">
-                Min 5 characters
+                Min 4 characters
               </span>
             </div>
 
@@ -1297,33 +1145,21 @@ function CreateAccountPage({
     >
       <button
         className="theme-toggle login-theme-toggle"
-        onClick={() => setDarkMode(!darkMode)}
+        onClick={() =>
+          setDarkMode(!darkMode)
+        }
       >
         {darkMode ? "☀ Light" : "☾ Dark"}
       </button>
 
       <div className="floating-code">
-        <span>
-          System.out.println(Ctrl_Alt_Elite);
-        </span>
-        <span>
-          System.out.println(Ctrl_Alt_Elite);
-        </span>
-        <span>
-          System.out.println(Ctrl_Alt_Elite);
-        </span>
-        <span>
-          System.out.println(Ctrl_Alt_Elite);
-        </span>
-        <span>
-          System.out.println(Ctrl_Alt_Elite);
-        </span>
-        <span>
-          System.out.println(Ctrl_Alt_Elite);
-        </span>
-        <span>
-          System.out.println(Ctrl_Alt_Elite);
-        </span>
+        {Array.from({ length: 7 }).map(
+          (_, index) => (
+            <span key={index}>
+              System.out.println(Ctrl_Alt_Elite);
+            </span>
+          )
+        )}
       </div>
 
       <div className="login-card">
@@ -1340,7 +1176,9 @@ function CreateAccountPage({
                 ? "login-tab active"
                 : "login-tab"
             }
-            onClick={() => setLoginType("Student")}
+            onClick={() =>
+              setLoginType("Student")
+            }
           >
             Student
           </button>
@@ -1351,7 +1189,9 @@ function CreateAccountPage({
                 ? "login-tab active"
                 : "login-tab"
             }
-            onClick={() => setLoginType("Lecturer")}
+            onClick={() =>
+              setLoginType("Lecturer")
+            }
           >
             Lecturer
           </button>
@@ -1385,7 +1225,7 @@ function CreateAccountPage({
             <div className="input-label-row">
               <label>Create Password</label>
               <span className="field-hint">
-                Min 5 characters
+                Min 4 characters
               </span>
             </div>
 
@@ -1414,7 +1254,9 @@ function CreateAccountPage({
             <input
               type="password"
               value={confirmPassword}
-              onChange={handleConfirmPasswordChange}
+              onChange={
+                handleConfirmPasswordChange
+              }
               placeholder="Re-enter your password"
             />
 
@@ -1452,7 +1294,6 @@ function CreateAccountPage({
 function Header({
   username,
   xp,
-  isLecturer,
   darkMode,
   setDarkMode,
   onBack,
@@ -1474,12 +1315,7 @@ function Header({
       <div className="header-actions">
         <div className="user-xp-display">
           <strong>{username}</strong>
-
-          {isLecturer ? (
-            <span>Lecturer</span>
-          ) : (
-            <span>{xp} XP</span>
-          )}
+          <span>{xp} XP</span>
         </div>
 
         <button
@@ -1492,7 +1328,9 @@ function Header({
 
         <button
           className="theme-toggle"
-          onClick={() => setDarkMode(!darkMode)}
+          onClick={() =>
+            setDarkMode(!darkMode)
+          }
         >
           {darkMode ? "☀" : "☾"}
         </button>
@@ -1520,7 +1358,6 @@ function HomePage({
           <h1 className="page-title">
             Java Learning
           </h1>
-
           <p className="page-subtitle">
             Choose a lesson to begin learning.
           </p>
@@ -1548,13 +1385,9 @@ function HomePage({
       <div className="xp-summary">
         <span>Your Progress</span>
 
-        {isLecturer ? (
-          <strong>Lecturer Account</strong>
-        ) : (
-          <strong>
-            {xp} / {lessons.length * 100} XP
-          </strong>
-        )}
+        <strong>
+          {xp} / {lessons.length * 100} XP
+        </strong>
       </div>
 
       <div className="lesson-sequence">
@@ -1562,7 +1395,9 @@ function HomePage({
           <React.Fragment key={lesson.id}>
             <button
               className="lesson-gold-box"
-              onClick={() => onLesson(lesson)}
+              onClick={() =>
+                onLesson(lesson)
+              }
             >
               <span className="lesson-number">
                 {index + 1}
@@ -1600,10 +1435,11 @@ function LessonPage({
   isLecturer,
   onAddExercise,
   onEditExercise,
-  getExercisesForSection,
 }) {
-  const sectionExercises =
-    getExercisesForSection(lesson.id);
+  const sectionExercises = exercises.filter(
+    (exercise) =>
+      exercise.sectionId === lesson.id
+  );
 
   return (
     <main className="lesson-container">
@@ -1611,9 +1447,8 @@ function LessonPage({
         <h1>{lesson.title}</h1>
 
         <p>
-          {isLecturer
-            ? "View and manage the exercises for this section."
-            : "Complete the exercises to earn XP from this section."}
+          Complete the exercises to earn XP from
+          this lesson.
         </p>
       </div>
 
@@ -1624,7 +1459,9 @@ function LessonPage({
               ? "lesson-main-tab active"
               : "lesson-main-tab"
           }
-          onClick={() => setLessonTab("lessons")}
+          onClick={() =>
+            setLessonTab("lessons")
+          }
         >
           Lessons
         </button>
@@ -1636,7 +1473,9 @@ function LessonPage({
                 ? "lesson-main-tab active"
                 : "lesson-main-tab"
             }
-            onClick={() => setLessonTab("exercises")}
+            onClick={() =>
+              setLessonTab("exercises")
+            }
           >
             Exercises
           </button>
@@ -1656,17 +1495,24 @@ function LessonPage({
         <LessonsSection
           lesson={lesson}
           contentTab={lessonContentTab}
-          setContentTab={setLessonContentTab}
+          setContentTab={
+            setLessonContentTab
+          }
         />
       )}
 
       {lessonTab === "exercises" && (
         <ExercisesSection
           exercises={sectionExercises}
-          completedExercises={completedExercises}
-          isExerciseUnlocked={isExerciseUnlocked}
-          onCompleteExercise={onCompleteExercise}
-          lessonId={lesson.id}
+          completedExercises={
+            completedExercises
+          }
+          isExerciseUnlocked={
+            isExerciseUnlocked
+          }
+          onCompleteExercise={
+            onCompleteExercise
+          }
           isLecturer={isLecturer}
           onEditExercise={onEditExercise}
         />
@@ -1693,7 +1539,9 @@ function LessonsSection({
               ? "content-dropdown active"
               : "content-dropdown"
           }
-          onClick={() => setContentTab("Reading")}
+          onClick={() =>
+            setContentTab("Reading")
+          }
         >
           Reading
           <span>⌄</span>
@@ -1705,7 +1553,9 @@ function LessonsSection({
               ? "content-dropdown active"
               : "content-dropdown"
           }
-          onClick={() => setContentTab("Video")}
+          onClick={() =>
+            setContentTab("Video")
+          }
         >
           Video
           <span>⌄</span>
@@ -1717,7 +1567,9 @@ function LessonsSection({
               ? "content-dropdown active"
               : "content-dropdown"
           }
-          onClick={() => setContentTab("Examples")}
+          onClick={() =>
+            setContentTab("Examples")
+          }
         >
           Examples
         </button>
@@ -1765,16 +1617,20 @@ function LessonsSection({
                   Understand the main concepts.
                 </li>
                 <li>
-                  Learn how the concepts work in Java.
+                  Learn how the concepts work in
+                  Java.
                 </li>
                 <li>
                   Apply the concepts to programming
                   problems.
                 </li>
                 <li>
-                  Recognise common programming mistakes.
+                  Recognise common programming
+                  mistakes.
                 </li>
-                <li>Prepare for the exercises.</li>
+                <li>
+                  Prepare for the exercises.
+                </li>
               </ul>
             </div>
           </>
@@ -1838,7 +1694,6 @@ function ExercisesSection({
   completedExercises,
   isExerciseUnlocked,
   onCompleteExercise,
-  lessonId,
   isLecturer,
   onEditExercise,
 }) {
@@ -1850,25 +1705,27 @@ function ExercisesSection({
         {isLecturer ? (
           <>
             <p>
-              All exercises are open for lecturers.
+              You are viewing this section as a
+              lecturer.
             </p>
 
             <p>
-              Use Edit to change the exercise's
-              student unlock rule.
+              All exercises are always open and
+              available. You can view and edit them
+              at any time.
             </p>
           </>
         ) : (
           <>
             <p>
-              Exercises can be locked or opened
-              immediately by the lecturer.
+              All exercises are open and available
+              from the beginning of the lesson.
             </p>
 
             <p>
-              A locked exercise opens after you
-              complete 50% of the other exercises
-              assigned to this section.
+              Complete the exercises in any order you
+              choose and earn XP for each completed
+              exercise.
             </p>
           </>
         )}
@@ -1876,27 +1733,21 @@ function ExercisesSection({
 
       <div className="challenge-list">
         {exercises.length === 0 && (
-          <div className="empty-exercises">
+          <div className="lesson-content-card">
             <h3>No exercises yet</h3>
+
             <p>
               Your lecturer has not added any
-              exercises to this section.
+              exercises to this section yet.
             </p>
           </div>
         )}
 
         {exercises.map((exercise) => {
-          /*
-            IMPORTANT:
-            Lecturers always get access.
-            Students must follow the unlock rule.
-          */
-          const unlocked = isLecturer
-            ? true
-            : isExerciseUnlocked(
-                exercise,
-                lessonId
-              );
+          const unlocked =
+            isExerciseUnlocked(
+              exercise.id
+            );
 
           const completed =
             completedExercises.includes(
@@ -1923,22 +1774,13 @@ function ExercisesSection({
         })}
       </div>
 
-      {!isLecturer && (
-        <div className="lesson-xp-total">
-          <span>
-            XP available from these exercises
-          </span>
+      <div className="lesson-xp-total">
+        <span>
+          Standard XP from one lesson
+        </span>
 
-          <strong>
-            {exercises.reduce(
-              (total, exercise) =>
-                total + Number(exercise.xp || 0),
-              0
-            )}{" "}
-            XP
-          </strong>
-        </div>
-      )}
+        <strong>100 XP</strong>
+      </div>
     </section>
   );
 }
@@ -1962,42 +1804,23 @@ function ExerciseCard({
     <div
       className={
         "challenge-card " +
-        (!unlocked
-          ? "challenge-locked "
-          : "") +
         (completed
           ? "challenge-completed"
           : "")
       }
     >
       <div className="challenge-number">
-        {unlocked ? exercise.id : "🔒"}
+        {exercise.id}
       </div>
 
       <div className="challenge-details">
-        <div className="exercise-title-row">
-          <h3>{exercise.title}</h3>
-
-          {exercise.sectionIds === "all" && (
-            <span className="every-section-badge">
-              Every Section
-            </span>
-          )}
-        </div>
+        <h3>{exercise.title}</h3>
 
         <p>{exercise.description}</p>
 
         <span className="challenge-xp">
           +{exercise.xp} XP
         </span>
-
-        <div className="exercise-rule">
-          <strong>Student access:</strong>{" "}
-          {exercise.unlockMode ===
-          "immediate"
-            ? "Open immediately"
-            : "Unlock after completing 50% of other exercises"}
-        </div>
 
         {hintVisible && (
           <div className="challenge-hint">
@@ -2014,7 +1837,6 @@ function ExerciseCard({
       <div className="challenge-actions">
         <button
           className="challenge-hint-button"
-          disabled={!unlocked}
           onClick={() =>
             setHintVisible(
               (previous) => !previous
@@ -2028,33 +1850,20 @@ function ExerciseCard({
 
         {isLecturer && (
           <button
-            className="exercise-edit-button"
+            className="challenge-edit-button"
             onClick={onEdit}
           >
-            ✏ Edit
+            ✎ Edit
           </button>
         )}
 
         {!isLecturer && (
           <button
             className="challenge-action"
-            disabled={!unlocked || completed}
+            disabled={completed}
             onClick={onComplete}
           >
-            {completed
-              ? "Completed"
-              : unlocked
-              ? "Complete"
-              : "Locked"}
-          </button>
-        )}
-
-        {isLecturer && (
-          <button
-            className="challenge-action"
-            onClick={onEdit}
-          >
-            Edit Exercise
+            {completed ? "Completed" : "Complete"}
           </button>
         )}
       </div>
@@ -2080,6 +1889,7 @@ function AddSectionModal({
         <div className="modal-heading">
           <div>
             <h2>Add New Section</h2>
+
             <p>
               Create a new Java learning section.
             </p>
@@ -2125,8 +1935,8 @@ function AddSectionModal({
             />
 
             <span className="form-help-text">
-              You can type the reading above, or
-              upload a PDF below.
+              You can type the reading above,
+              or upload a PDF below.
             </span>
           </div>
 
@@ -2144,7 +1954,8 @@ function AddSectionModal({
               {section.readingPdfName && (
                 <div className="pdf-upload-selected">
                   <span>
-                    📄 {section.readingPdfName}
+                    📄{" "}
+                    {section.readingPdfName}
                   </span>
 
                   <button
@@ -2218,24 +2029,26 @@ function AddSectionModal({
 ========================================================= */
 
 function AddExerciseModal({
+  section,
   exercise,
   setExercise,
-  lessons,
-  selectedLesson,
   onClose,
   onAdd,
 }) {
   return (
     <div className="modal-background">
-      <div className="add-modal exercise-modal">
+      <div className="add-modal">
         <div className="modal-heading">
           <div>
             <h2>Add New Exercise</h2>
 
             <p>
-              Choose where this exercise should
-              appear and how students unlock it.
+              Add an exercise to:
             </p>
+
+            <strong className="selected-section-name">
+              {section.title}
+            </strong>
           </div>
 
           <button
@@ -2244,6 +2057,11 @@ function AddExerciseModal({
           >
             ×
           </button>
+        </div>
+
+        <div className="gold-section-notice">
+          This exercise will only be added to the
+          section you are currently viewing.
         </div>
 
         <form onSubmit={onAdd}>
@@ -2259,7 +2077,7 @@ function AddExerciseModal({
                   title: event.target.value,
                 })
               }
-              placeholder="e.g. Java Variables Exercise"
+              placeholder="e.g. Java Variables Quiz"
             />
           </div>
 
@@ -2290,7 +2108,7 @@ function AddExerciseModal({
                   hint: event.target.value,
                 })
               }
-              placeholder="Enter a helpful hint..."
+              placeholder="Enter a helpful hint for students..."
             />
           </div>
 
@@ -2311,147 +2129,6 @@ function AddExerciseModal({
             />
           </div>
 
-          {/* =================================================
-              SECTION SCOPE - GOLD TABS
-          ================================================= */}
-
-          <div className="form-field">
-            <label>
-              Where should this exercise be added?
-            </label>
-
-            <div className="exercise-scope-tabs">
-              <button
-                type="button"
-                className={
-                  exercise.sectionChoice ===
-                  "specific"
-                    ? "scope-gold-tab active"
-                    : "scope-gold-tab"
-                }
-                onClick={() =>
-                  setExercise({
-                    ...exercise,
-                    sectionChoice:
-                      "specific",
-                    sectionId:
-                      exercise.sectionId ||
-                      String(
-                        selectedLesson.id
-                      ),
-                  })
-                }
-              >
-                This Section
-              </button>
-
-              <button
-                type="button"
-                className={
-                  exercise.sectionChoice ===
-                  "all"
-                    ? "scope-gold-tab active"
-                    : "scope-gold-tab"
-                }
-                onClick={() =>
-                  setExercise({
-                    ...exercise,
-                    sectionChoice: "all",
-                  })
-                }
-              >
-                Every Section
-              </button>
-            </div>
-          </div>
-
-          {exercise.sectionChoice ===
-            "specific" && (
-            <div className="form-field">
-              <label>Select Section</label>
-
-              <select
-                value={exercise.sectionId}
-                onChange={(event) =>
-                  setExercise({
-                    ...exercise,
-                    sectionId:
-                      event.target.value,
-                  })
-                }
-              >
-                {lessons.map((lesson) => (
-                  <option
-                    key={lesson.id}
-                    value={lesson.id}
-                  >
-                    {lesson.title}
-                    {lesson.id ===
-                    selectedLesson.id
-                      ? " — Current Section"
-                      : ""}
-                  </option>
-                ))}
-              </select>
-            </div>
-          )}
-
-          {/* =================================================
-              UNLOCK RULE - GOLD TABS
-          ================================================= */}
-
-          <div className="form-field">
-            <label>
-              Student Unlock Rule
-            </label>
-
-            <div className="exercise-scope-tabs">
-              <button
-                type="button"
-                className={
-                  exercise.unlockMode ===
-                  "fiftyPercent"
-                    ? "scope-gold-tab active"
-                    : "scope-gold-tab"
-                }
-                onClick={() =>
-                  setExercise({
-                    ...exercise,
-                    unlockMode:
-                      "fiftyPercent",
-                  })
-                }
-              >
-                🔒 Unlock at 50%
-              </button>
-
-              <button
-                type="button"
-                className={
-                  exercise.unlockMode ===
-                  "immediate"
-                    ? "scope-gold-tab active"
-                    : "scope-gold-tab"
-                }
-                onClick={() =>
-                  setExercise({
-                    ...exercise,
-                    unlockMode:
-                      "immediate",
-                  })
-                }
-              >
-                🔓 Open Immediately
-              </button>
-            </div>
-
-            <span className="form-help-text">
-              "Unlock at 50%" means the student
-              must complete at least half of the
-              other exercises in the section.
-            </span>
-          </div>
-
           <div className="modal-actions">
             <button
               type="button"
@@ -2465,10 +2142,7 @@ function AddExerciseModal({
               type="submit"
               className="confirm-button"
             >
-              {exercise.sectionChoice ===
-              "all"
-                ? "Add to Every Section"
-                : "Add Exercise"}
+              Add Exercise
             </button>
           </div>
         </form>
@@ -2483,33 +2157,19 @@ function AddExerciseModal({
 
 function EditExerciseModal({
   exercise,
+  setExercise,
   onClose,
   onSave,
 }) {
-  const [form, setForm] = useState({
-    ...exercise,
-  });
-
-  const handleSubmit = (event) => {
-    event.preventDefault();
-
-    if (!form.title.trim()) {
-      return;
-    }
-
-    onSave(form);
-  };
-
   return (
     <div className="modal-background">
-      <div className="add-modal exercise-modal">
+      <div className="add-modal">
         <div className="modal-heading">
           <div>
             <h2>Edit Exercise</h2>
 
             <p>
-              Change the exercise and its student
-              access rule.
+              Change the exercise details.
             </p>
           </div>
 
@@ -2521,16 +2181,16 @@ function EditExerciseModal({
           </button>
         </div>
 
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={onSave}>
           <div className="form-field">
             <label>Exercise Name</label>
 
             <input
               type="text"
-              value={form.title}
+              value={exercise.title}
               onChange={(event) =>
-                setForm({
-                  ...form,
+                setExercise({
+                  ...exercise,
                   title: event.target.value,
                 })
               }
@@ -2541,10 +2201,10 @@ function EditExerciseModal({
             <label>Description</label>
 
             <textarea
-              value={form.description}
+              value={exercise.description}
               onChange={(event) =>
-                setForm({
-                  ...form,
+                setExercise({
+                  ...exercise,
                   description:
                     event.target.value,
                 })
@@ -2556,10 +2216,10 @@ function EditExerciseModal({
             <label>Hint</label>
 
             <textarea
-              value={form.hint}
+              value={exercise.hint}
               onChange={(event) =>
-                setForm({
-                  ...form,
+                setExercise({
+                  ...exercise,
                   hint: event.target.value,
                 })
               }
@@ -2573,101 +2233,14 @@ function EditExerciseModal({
               type="number"
               min="1"
               max="100"
-              value={form.xp}
+              value={exercise.xp}
               onChange={(event) =>
-                setForm({
-                  ...form,
+                setExercise({
+                  ...exercise,
                   xp: event.target.value,
                 })
               }
             />
-          </div>
-
-          {/* GOLD UNLOCK TABS */}
-
-          <div className="form-field">
-            <label>
-              Student Unlock Rule
-            </label>
-
-            <div className="exercise-scope-tabs">
-              <button
-                type="button"
-                className={
-                  form.unlockMode ===
-                  "fiftyPercent"
-                    ? "scope-gold-tab active"
-                    : "scope-gold-tab"
-                }
-                onClick={() =>
-                  setForm({
-                    ...form,
-                    unlockMode:
-                      "fiftyPercent",
-                  })
-                }
-              >
-                🔒 Unlock at 50%
-              </button>
-
-              <button
-                type="button"
-                className={
-                  form.unlockMode ===
-                  "immediate"
-                    ? "scope-gold-tab active"
-                    : "scope-gold-tab"
-                }
-                onClick={() =>
-                  setForm({
-                    ...form,
-                    unlockMode:
-                      "immediate",
-                  })
-                }
-              >
-                🔓 Open Immediately
-              </button>
-            </div>
-
-            <span className="form-help-text">
-              This setting only affects students.
-              Lecturers can always view and edit
-              the exercise.
-            </span>
-          </div>
-
-          <div className="form-field">
-            <label>
-              Exercise Availability
-            </label>
-
-            <div className="exercise-availability-box">
-              {form.sectionIds ===
-              "all" ? (
-                <>
-                  <strong>
-                    Every Section
-                  </strong>
-
-                  <span>
-                    This exercise is available
-                    across all sections.
-                  </span>
-                </>
-              ) : (
-                <>
-                  <strong>
-                    Specific Section
-                  </strong>
-
-                  <span>
-                    This exercise is assigned
-                    to its selected section.
-                  </span>
-                </>
-              )}
-            </div>
           </div>
 
           <div className="modal-actions">
@@ -2694,10 +2267,6 @@ function EditExerciseModal({
 
 /* =========================================================
    LEADERBOARD
-
-   IMPORTANT:
-   Lecturer does NOT appear on leaderboard.
-   Lecturer can still VIEW the leaderboard.
 ========================================================= */
 
 function LeaderboardPage({
@@ -2723,6 +2292,11 @@ function LeaderboardPage({
     },
   ];
 
+  /*
+   * Lecturer XP is deliberately not included.
+   * Lecturer can view the leaderboard but is not
+   * ranked on it.
+   */
   if (!isLecturer) {
     students.push({
       rank: 4,
@@ -2737,15 +2311,16 @@ function LeaderboardPage({
       <div className="leaderboard-heading">
         <h1>Leaderboard</h1>
 
-        {isLecturer ? (
-          <p>
-            You can view the student leaderboard,
-            but lecturer accounts are not ranked.
-          </p>
-        ) : (
-          <p>
-            Students are ranked according to
-            their XP.
+        <p>
+          Students are ranked according to their
+          XP.
+        </p>
+
+        {isLecturer && (
+          <p className="lecturer-leaderboard-note">
+            Lecturer accounts can view the
+            leaderboard but are not included in
+            the student rankings.
           </p>
         )}
       </div>
@@ -2788,13 +2363,6 @@ function LeaderboardPage({
             </span>
           </div>
         ))}
-
-        {isLecturer && (
-          <div className="lecturer-leaderboard-note">
-            Lecturer accounts are excluded from
-            student rankings.
-          </div>
-        )}
       </div>
     </main>
   );
@@ -2807,7 +2375,6 @@ function LeaderboardPage({
 function ProfilePanel({
   username,
   xp,
-  isLecturer,
   onSettings,
   onLogout,
 }) {
@@ -2826,12 +2393,7 @@ function ProfilePanel({
 
         <div>
           <strong>{username}</strong>
-
-          {isLecturer ? (
-            <span>Lecturer Account</span>
-          ) : (
-            <span>{xp} XP</span>
-          )}
+          <span>{xp} XP</span>
         </div>
       </div>
 
@@ -2938,11 +2500,13 @@ function AccountSettings({
           <p>
             Disabling your account will temporarily
             stop you from accessing your account.
+            Your information will remain stored.
           </p>
 
           <p>
-            Your XP and learning progress will
-            remain saved.
+            Your XP, completed lessons and learning
+            progress will also be saved so you can
+            continue when you return.
           </p>
         </section>
 
@@ -2951,12 +2515,15 @@ function AccountSettings({
 
           <p>
             Deleting your account is a permanent
-            action.
+            action. Your account information will be
+            removed from the database.
           </p>
 
           <p>
-            Your account information, XP and
-            learning progress will be removed.
+            Your XP, learning progress, completed
+            lessons and other account information
+            will also be deleted and cannot be
+            recovered.
           </p>
         </section>
       </div>
@@ -2965,7 +2532,7 @@ function AccountSettings({
 }
 
 /* =========================================================
-   CONFIRMATION MODAL
+   CONFIRMATION
 ========================================================= */
 
 function ConfirmationModal({
