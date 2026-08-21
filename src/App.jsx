@@ -97,21 +97,38 @@ System.out.println(numbers[0]);`,
   },
 ];
 
+/*
+  Every quiz has:
+  - question
+  - answers: exactly 4 answers
+  - correctAnswer: index 0-3
+*/
 const DEFAULT_EXERCISES = [
   {
     id: 1,
     sectionId: 1,
     title: "Quiz",
+    type: "quiz",
     description:
       "Test your understanding with multiple-choice questions.",
     xp: 20,
     hint:
       "Read the question carefully and remember the basic Java concepts covered in this lesson.",
+    question:
+      "Which method is used to print text to the console in Java?",
+    answers: [
+      "System.out.println()",
+      "console.log()",
+      "print.console()",
+      "System.printText()",
+    ],
+    correctAnswer: 0,
   },
   {
     id: 2,
     sectionId: 1,
     title: "True or False",
+    type: "standard",
     description:
       "Test your knowledge with True or False questions.",
     xp: 20,
@@ -122,6 +139,7 @@ const DEFAULT_EXERCISES = [
     id: 3,
     sectionId: 1,
     title: "Fill in the Blank",
+    type: "standard",
     description:
       "Complete the missing parts of Java code.",
     xp: 30,
@@ -132,6 +150,7 @@ const DEFAULT_EXERCISES = [
     id: 4,
     sectionId: 1,
     title: "Identify the Error",
+    type: "standard",
     description:
       "Find and correct errors in Java code.",
     xp: 30,
@@ -140,7 +159,7 @@ const DEFAULT_EXERCISES = [
   },
 ];
 
-const MIN_PASSWORD_LENGTH = 5;
+const MIN_PASSWORD_LENGTH = 4;
 const MAX_USERNAME_LENGTH = 15;
 
 function App() {
@@ -168,11 +187,25 @@ function App() {
   const [lessons, setLessons] = useState(DEFAULT_LESSONS);
   const [exercises, setExercises] = useState(DEFAULT_EXERCISES);
 
-  const [lessonContentTab, setLessonContentTab] = useState("Reading");
+  const [lessonContentTab, setLessonContentTab] =
+    useState("Reading");
   const [lessonTab, setLessonTab] = useState("lessons");
 
   const [xp, setXp] = useState(0);
-  const [completedExercises, setCompletedExercises] = useState({});
+  const [completedExercises, setCompletedExercises] =
+    useState({});
+
+  /*
+    Quiz state
+  */
+  const [selectedExercise, setSelectedExercise] =
+    useState(null);
+
+  const [quizAnswerStatus, setQuizAnswerStatus] =
+    useState(null);
+
+  const [selectedQuizAnswer, setSelectedQuizAnswer] =
+    useState(null);
 
   const [profileOpen, setProfileOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -180,10 +213,13 @@ function App() {
     useState(false);
   const [confirmation, setConfirmation] = useState(null);
 
-  const [showAddSection, setShowAddSection] = useState(false);
-  const [showAddExercise, setShowAddExercise] = useState(false);
+  const [showAddSection, setShowAddSection] =
+    useState(false);
+  const [showAddExercise, setShowAddExercise] =
+    useState(false);
 
-  const [editingExercise, setEditingExercise] = useState(null);
+  const [editingExercise, setEditingExercise] =
+    useState(null);
 
   const [newSection, setNewSection] = useState({
     title: "",
@@ -199,7 +235,15 @@ function App() {
     description: "",
     xp: 10,
     hint: "",
+    type: "standard",
+    question: "",
+    answers: ["", "", "", ""],
+    correctAnswer: 0,
   });
+
+  /* =========================================================
+     LOGIN VALIDATION
+  ========================================================= */
 
   const handleUsernameChange = (event) => {
     const value = event.target.value;
@@ -222,7 +266,10 @@ function App() {
 
     setPassword(value);
 
-    if (value.length > 0 && value.length < MIN_PASSWORD_LENGTH) {
+    if (
+      value.length > 0 &&
+      value.length < MIN_PASSWORD_LENGTH
+    ) {
       setPasswordError(
         "Password must be at least " +
           MIN_PASSWORD_LENGTH +
@@ -270,6 +317,10 @@ function App() {
     setCurrentPage("home");
   };
 
+  /* =========================================================
+     CREATE ACCOUNT VALIDATION
+  ========================================================= */
+
   const handleNewUsernameChange = (event) => {
     const value = event.target.value;
 
@@ -291,7 +342,10 @@ function App() {
 
     setNewPassword(value);
 
-    if (value.length > 0 && value.length < MIN_PASSWORD_LENGTH) {
+    if (
+      value.length > 0 &&
+      value.length < MIN_PASSWORD_LENGTH
+    ) {
       setNewPasswordError(
         "Password must be at least " +
           MIN_PASSWORD_LENGTH +
@@ -302,7 +356,9 @@ function App() {
     }
 
     if (confirmPassword && value !== confirmPassword) {
-      setConfirmPasswordError("Passwords do not match.");
+      setConfirmPasswordError(
+        "Passwords do not match."
+      );
     } else {
       setConfirmPasswordError("");
     }
@@ -313,8 +369,13 @@ function App() {
 
     setConfirmPassword(value);
 
-    if (value.length > 0 && value !== newPassword) {
-      setConfirmPasswordError("Passwords do not match.");
+    if (
+      value.length > 0 &&
+      value !== newPassword
+    ) {
+      setConfirmPasswordError(
+        "Passwords do not match."
+      );
     } else {
       setConfirmPasswordError("");
     }
@@ -368,12 +429,16 @@ function App() {
     }
 
     if (!confirmPassword) {
-      setConfirmPasswordError("Please confirm your password.");
+      setConfirmPasswordError(
+        "Please confirm your password."
+      );
       return;
     }
 
     if (confirmPassword !== newPassword) {
-      setConfirmPasswordError("Passwords do not match.");
+      setConfirmPasswordError(
+        "Passwords do not match."
+      );
       return;
     }
 
@@ -389,11 +454,19 @@ function App() {
     setAuthPage("login");
   };
 
+  /* =========================================================
+     NAVIGATION
+  ========================================================= */
+
   const openLesson = (lesson) => {
     setSelectedLesson(lesson);
     setCurrentPage("lesson");
     setLessonTab("lessons");
     setLessonContentTab("Reading");
+
+    setSelectedExercise(null);
+    setQuizAnswerStatus(null);
+    setSelectedQuizAnswer(null);
 
     setProfileOpen(false);
     setSettingsOpen(false);
@@ -406,6 +479,7 @@ function App() {
   const openLeaderboard = () => {
     setCurrentPage("leaderboard");
     setSelectedLesson(null);
+    setSelectedExercise(null);
 
     setProfileOpen(false);
     setSettingsOpen(false);
@@ -419,6 +493,10 @@ function App() {
     setShowAddSection(true);
   };
 
+  /* =========================================================
+     ADD EXERCISE
+  ========================================================= */
+
   const openAddExercise = () => {
     if (!selectedLesson || loginType !== "Lecturer") {
       return;
@@ -429,10 +507,82 @@ function App() {
       description: "",
       xp: 10,
       hint: "",
+      type: "standard",
+      question: "",
+      answers: ["", "", "", ""],
+      correctAnswer: 0,
     });
 
     setShowAddExercise(true);
   };
+
+  /* =========================================================
+     QUIZ OPENING
+  ========================================================= */
+
+  const openExercise = (exercise) => {
+    if (loginType === "Lecturer") {
+      return;
+    }
+
+    if (exercise.type !== "quiz") {
+      return;
+    }
+
+    setSelectedExercise(exercise);
+    setQuizAnswerStatus(null);
+    setSelectedQuizAnswer(null);
+  };
+
+  const closeExercise = () => {
+    setSelectedExercise(null);
+    setQuizAnswerStatus(null);
+    setSelectedQuizAnswer(null);
+  };
+
+  /* =========================================================
+     QUIZ ANSWER
+  ========================================================= */
+
+  const handleQuizAnswer = (answerIndex) => {
+    if (!selectedExercise) {
+      return;
+    }
+
+    const alreadyCompleted =
+      completedExercises[selectedLesson.id] || [];
+
+    // Once this quiz has already been completed correctly,
+    // ignore further clicks so a solved quiz can't be re-triggered.
+    if (
+      alreadyCompleted.includes(
+        selectedExercise.id
+      )
+    ) {
+      return;
+    }
+
+    setSelectedQuizAnswer(answerIndex);
+
+    if (
+      answerIndex ===
+      Number(selectedExercise.correctAnswer)
+    ) {
+      setQuizAnswerStatus("correct");
+
+      completeExercise(
+        selectedExercise.id
+      );
+    } else {
+      // Wrong pick: show the incorrect state, but leave the quiz
+      // open and every answer clickable so the learner can try again.
+      setQuizAnswerStatus("incorrect");
+    }
+  };
+
+  /* =========================================================
+     EDIT EXERCISE
+  ========================================================= */
 
   const openEditExercise = (exercise) => {
     if (loginType !== "Lecturer") {
@@ -441,10 +591,31 @@ function App() {
 
     setEditingExercise({
       ...exercise,
+      type: exercise.type || "standard",
+      question: exercise.question || "",
+      answers:
+        exercise.answers &&
+        exercise.answers.length === 4
+          ? [...exercise.answers]
+          : ["", "", "", ""],
+      correctAnswer:
+        typeof exercise.correctAnswer ===
+        "number"
+          ? exercise.correctAnswer
+          : 0,
     });
   };
 
+  /* =========================================================
+     BACK
+  ========================================================= */
+
   const goBack = () => {
+    if (selectedExercise) {
+      closeExercise();
+      return;
+    }
+
     if (showAddSection) {
       setShowAddSection(false);
       return;
@@ -491,6 +662,10 @@ function App() {
     setCurrentPage("home");
   };
 
+  /* =========================================================
+     PROFILE / SETTINGS
+  ========================================================= */
+
   const openProfile = () => {
     setProfileOpen(true);
     setSettingsOpen(false);
@@ -508,11 +683,9 @@ function App() {
     setAccountSettingsOpen(true);
   };
 
-  const getSectionExercises = (sectionId) => {
-    return exercises.filter(
-      (exercise) => exercise.sectionId === sectionId
-    );
-  };
+  /* =========================================================
+     COMPLETE EXERCISE
+  ========================================================= */
 
   const completeExercise = (exerciseId) => {
     if (!selectedLesson || loginType === "Lecturer") {
@@ -520,13 +693,17 @@ function App() {
     }
 
     const key = selectedLesson.id;
-    const currentProgress = completedExercises[key] || [];
+    const currentProgress =
+      completedExercises[key] || [];
 
     if (currentProgress.includes(exerciseId)) {
       return;
     }
 
-    const updatedProgress = [...currentProgress, exerciseId];
+    const updatedProgress = [
+      ...currentProgress,
+      exerciseId,
+    ];
 
     setCompletedExercises((previous) => ({
       ...previous,
@@ -551,9 +728,14 @@ function App() {
     return true;
   };
 
+  /* =========================================================
+     PDF
+  ========================================================= */
+
   const handleReadingPdfUpload = (event) => {
     const file =
-      event.target.files && event.target.files[0];
+      event.target.files &&
+      event.target.files[0];
 
     if (!file) {
       return;
@@ -580,6 +762,10 @@ function App() {
     }));
   };
 
+  /* =========================================================
+     ADD SECTION
+  ========================================================= */
+
   const addSection = (event) => {
     event.preventDefault();
 
@@ -597,11 +783,16 @@ function App() {
       examples:
         newSection.examples.trim() ||
         "// Example will be added soon.",
-      readingPdfUrl: newSection.readingPdfUrl || "",
-      readingPdfName: newSection.readingPdfName || "",
+      readingPdfUrl:
+        newSection.readingPdfUrl || "",
+      readingPdfName:
+        newSection.readingPdfName || "",
     };
 
-    setLessons((previous) => [...previous, section]);
+    setLessons((previous) => [
+      ...previous,
+      section,
+    ]);
 
     setNewSection({
       title: "",
@@ -615,24 +806,52 @@ function App() {
     setShowAddSection(false);
   };
 
+  /* =========================================================
+     ADD EXERCISE
+  ========================================================= */
+
   const addExercise = (event) => {
     event.preventDefault();
 
-    if (!selectedLesson || !newExercise.title.trim()) {
+    if (
+      !selectedLesson ||
+      !newExercise.title.trim()
+    ) {
       return;
+    }
+
+    const isQuiz =
+      newExercise.type === "quiz";
+
+    if (isQuiz) {
+      if (!newExercise.question.trim()) {
+        return;
+      }
+
+      if (
+        newExercise.answers.some(
+          (answer) => !answer.trim()
+        )
+      ) {
+        return;
+      }
     }
 
     const exercise = {
       id:
         exercises.length > 0
           ? Math.max(
-              ...exercises.map((item) => item.id)
+              ...exercises.map(
+                (item) => item.id
+              )
             ) + 1
           : 1,
 
       sectionId: selectedLesson.id,
 
       title: newExercise.title.trim(),
+
+      type: newExercise.type,
 
       description:
         newExercise.description.trim() ||
@@ -643,6 +862,19 @@ function App() {
       hint:
         newExercise.hint.trim() ||
         "Review the lesson material and look carefully at the question.",
+
+      ...(isQuiz
+        ? {
+            question:
+              newExercise.question.trim(),
+            answers:
+              newExercise.answers.map(
+                (answer) => answer.trim()
+              ),
+            correctAnswer:
+              Number(newExercise.correctAnswer),
+          }
+        : {}),
     };
 
     setExercises((previous) => [
@@ -655,20 +887,49 @@ function App() {
       description: "",
       xp: 10,
       hint: "",
+      type: "standard",
+      question: "",
+      answers: ["", "", "", ""],
+      correctAnswer: 0,
     });
 
     setShowAddExercise(false);
   };
 
+  /* =========================================================
+     SAVE EDITED EXERCISE
+  ========================================================= */
+
   const saveEditedExercise = (event) => {
     event.preventDefault();
 
-    if (!editingExercise) {
+    if (
+      !editingExercise ||
+      !editingExercise.title.trim()
+    ) {
       return;
     }
 
-    if (!editingExercise.title.trim()) {
-      return;
+    const isQuiz =
+      editingExercise.type === "quiz";
+
+    if (isQuiz) {
+      if (
+        !editingExercise.question ||
+        !editingExercise.question.trim()
+      ) {
+        return;
+      }
+
+      if (
+        !editingExercise.answers ||
+        editingExercise.answers.length !== 4 ||
+        editingExercise.answers.some(
+          (answer) => !answer.trim()
+        )
+      ) {
+        return;
+      }
     }
 
     setExercises((previous) =>
@@ -676,14 +937,36 @@ function App() {
         exercise.id === editingExercise.id
           ? {
               ...exercise,
-              title: editingExercise.title.trim(),
+              title:
+                editingExercise.title.trim(),
+              type:
+                editingExercise.type ||
+                "standard",
               description:
                 editingExercise.description.trim() ||
                 "Complete this exercise.",
-              xp: Number(editingExercise.xp) || 10,
+              xp:
+                Number(editingExercise.xp) ||
+                10,
               hint:
                 editingExercise.hint.trim() ||
                 "Review the lesson material carefully.",
+
+              ...(isQuiz
+                ? {
+                    question:
+                      editingExercise.question.trim(),
+                    answers:
+                      editingExercise.answers.map(
+                        (answer) =>
+                          answer.trim()
+                      ),
+                    correctAnswer:
+                      Number(
+                        editingExercise.correctAnswer
+                      ),
+                  }
+                : {}),
             }
           : exercise
       )
@@ -691,6 +974,10 @@ function App() {
 
     setEditingExercise(null);
   };
+
+  /* =========================================================
+     ACCOUNT ACTIONS
+  ========================================================= */
 
   const requestLogout = () => {
     setConfirmation({
@@ -730,6 +1017,7 @@ function App() {
     ) {
       setLoggedIn(false);
       setSelectedLesson(null);
+      setSelectedExercise(null);
       setCurrentPage("home");
       setProfileOpen(false);
       setSettingsOpen(false);
@@ -741,6 +1029,7 @@ function App() {
     if (confirmation.type === "delete") {
       setLoggedIn(false);
       setSelectedLesson(null);
+      setSelectedExercise(null);
       setCurrentPage("home");
       setProfileOpen(false);
       setSettingsOpen(false);
@@ -755,6 +1044,10 @@ function App() {
     }
   };
 
+  /* =========================================================
+     AUTH
+  ========================================================= */
+
   if (!loggedIn) {
     if (authPage === "createAccount") {
       return (
@@ -765,16 +1058,24 @@ function App() {
           setLoginType={setLoginType}
           newUsername={newUsername}
           newUsernameError={newUsernameError}
-          handleNewUsernameChange={handleNewUsernameChange}
+          handleNewUsernameChange={
+            handleNewUsernameChange
+          }
           newPassword={newPassword}
           newPasswordError={newPasswordError}
-          handleNewPasswordChange={handleNewPasswordChange}
+          handleNewPasswordChange={
+            handleNewPasswordChange
+          }
           confirmPassword={confirmPassword}
-          confirmPasswordError={confirmPasswordError}
+          confirmPasswordError={
+            confirmPasswordError
+          }
           handleConfirmPasswordChange={
             handleConfirmPasswordChange
           }
-          handleCreateAccount={handleCreateAccount}
+          handleCreateAccount={
+            handleCreateAccount
+          }
           onBackToLogin={goToLoginPage}
         />
       );
@@ -790,19 +1091,29 @@ function App() {
         password={password}
         usernameError={usernameError}
         passwordError={passwordError}
-        handleUsernameChange={handleUsernameChange}
-        handlePasswordChange={handlePasswordChange}
+        handleUsernameChange={
+          handleUsernameChange
+        }
+        handlePasswordChange={
+          handlePasswordChange
+        }
         handleLogin={handleLogin}
         onCreateAccount={goToCreateAccount}
       />
     );
   }
 
+  /* =========================================================
+     MAIN APP
+  ========================================================= */
+
   return (
     <div
       className={
         "app " +
-        (darkMode ? "dark-mode" : "light-mode")
+        (darkMode
+          ? "dark-mode"
+          : "light-mode")
       }
     >
       <Header
@@ -825,7 +1136,9 @@ function App() {
           darkMode={darkMode}
           setDarkMode={setDarkMode}
           onBack={goBack}
-          onAccountSettings={openAccountSettings}
+          onAccountSettings={
+            openAccountSettings
+          }
           onLogout={requestLogout}
         />
       )}
@@ -846,10 +1159,16 @@ function App() {
             <HomePage
               lessons={lessons}
               xp={xp}
-              isLecturer={loginType === "Lecturer"}
+              isLecturer={
+                loginType === "Lecturer"
+              }
               onLesson={openLesson}
-              onLeaderboard={openLeaderboard}
-              onAddSection={openAddSection}
+              onLeaderboard={
+                openLeaderboard
+              }
+              onAddSection={
+                openAddSection
+              }
             />
 
             {showAddSection && (
@@ -860,8 +1179,12 @@ function App() {
                   setShowAddSection(false)
                 }
                 onAdd={addSection}
-                onUploadPdf={handleReadingPdfUpload}
-                onRemovePdf={removeReadingPdf}
+                onUploadPdf={
+                  handleReadingPdfUpload
+                }
+                onRemovePdf={
+                  removeReadingPdf
+                }
               />
             )}
           </>
@@ -870,11 +1193,14 @@ function App() {
       {!profileOpen &&
         !settingsOpen &&
         !accountSettingsOpen &&
-        currentPage === "leaderboard" && (
+        currentPage ===
+          "leaderboard" && (
           <LeaderboardPage
             username={username}
             xp={xp}
-            isLecturer={loginType === "Lecturer"}
+            isLecturer={
+              loginType === "Lecturer"
+            }
           />
         )}
 
@@ -888,11 +1214,15 @@ function App() {
               lesson={selectedLesson}
               exercises={exercises}
               completedExercises={
-                completedExercises[selectedLesson.id] || []
+                completedExercises[
+                  selectedLesson.id
+                ] || []
               }
               lessonTab={lessonTab}
               setLessonTab={setLessonTab}
-              lessonContentTab={lessonContentTab}
+              lessonContentTab={
+                lessonContentTab
+              }
               setLessonContentTab={
                 setLessonContentTab
               }
@@ -902,16 +1232,27 @@ function App() {
               onCompleteExercise={
                 completeExercise
               }
-              isLecturer={loginType === "Lecturer"}
-              onAddExercise={openAddExercise}
-              onEditExercise={openEditExercise}
+              isLecturer={
+                loginType === "Lecturer"
+              }
+              onAddExercise={
+                openAddExercise
+              }
+              onEditExercise={
+                openEditExercise
+              }
+              onOpenExercise={
+                openExercise
+              }
             />
 
             {showAddExercise && (
               <AddExerciseModal
                 section={selectedLesson}
                 exercise={newExercise}
-                setExercise={setNewExercise}
+                setExercise={
+                  setNewExercise
+                }
                 onClose={() =>
                   setShowAddExercise(false)
                 }
@@ -921,12 +1262,34 @@ function App() {
 
             {editingExercise && (
               <EditExerciseModal
-                exercise={editingExercise}
-                setExercise={setEditingExercise}
+                exercise={
+                  editingExercise
+                }
+                setExercise={
+                  setEditingExercise
+                }
                 onClose={() =>
                   setEditingExercise(null)
                 }
-                onSave={saveEditedExercise}
+                onSave={
+                  saveEditedExercise
+                }
+              />
+            )}
+
+            {selectedExercise && (
+              <QuizModal
+                exercise={selectedExercise}
+                selectedAnswer={
+                  selectedQuizAnswer
+                }
+                answerStatus={
+                  quizAnswerStatus
+                }
+                onAnswer={
+                  handleQuizAnswer
+                }
+                onClose={closeExercise}
               />
             )}
           </>
@@ -968,7 +1331,9 @@ function LoginPage({
     <div
       className={
         "app login-page " +
-        (darkMode ? "dark-mode" : "light-mode")
+        (darkMode
+          ? "dark-mode"
+          : "light-mode")
       }
     >
       <button
@@ -994,7 +1359,8 @@ function LoginPage({
         <h1>Java Learning</h1>
 
         <p className="login-description">
-          Learn Java, complete exercises and earn XP.
+          Learn Java, complete exercises and
+          earn XP.
         </p>
 
         <div className="login-tabs">
@@ -1038,7 +1404,9 @@ function LoginPage({
               type="text"
               value={username}
               maxLength={16}
-              onChange={handleUsernameChange}
+              onChange={
+                handleUsernameChange
+              }
               placeholder="Enter username"
             />
 
@@ -1060,7 +1428,9 @@ function LoginPage({
             <input
               type="password"
               value={password}
-              onChange={handlePasswordChange}
+              onChange={
+                handlePasswordChange
+              }
               placeholder="Enter password"
             />
 
@@ -1116,7 +1486,9 @@ function CreateAccountPage({
     <div
       className={
         "app login-page " +
-        (darkMode ? "dark-mode" : "light-mode")
+        (darkMode
+          ? "dark-mode"
+          : "light-mode")
       }
     >
       <button
@@ -1142,7 +1514,8 @@ function CreateAccountPage({
         <h1>Create Account</h1>
 
         <p className="login-description">
-          Set up a new account to start learning Java.
+          Set up a new account to start learning
+          Java.
         </p>
 
         <div className="login-tabs">
@@ -1173,7 +1546,9 @@ function CreateAccountPage({
           </button>
         </div>
 
-        <form onSubmit={handleCreateAccount}>
+        <form
+          onSubmit={handleCreateAccount}
+        >
           <div className="input-group">
             <div className="input-label-row">
               <label>Username</label>
@@ -1186,7 +1561,9 @@ function CreateAccountPage({
               type="text"
               value={newUsername}
               maxLength={16}
-              onChange={handleNewUsernameChange}
+              onChange={
+                handleNewUsernameChange
+              }
               placeholder="Choose a username"
             />
 
@@ -1208,7 +1585,9 @@ function CreateAccountPage({
             <input
               type="password"
               value={newPassword}
-              onChange={handleNewPasswordChange}
+              onChange={
+                handleNewPasswordChange
+              }
               placeholder="Create a password"
             />
 
@@ -1296,8 +1675,12 @@ function Header({
           className="profile-button"
           onClick={onProfile}
         >
-          <span className="person-icon">●</span>
-          <span className="person-body">◢</span>
+          <span className="person-icon">
+            ●
+          </span>
+          <span className="person-body">
+            ◢
+          </span>
         </button>
       </div>
     </header>
@@ -1374,7 +1757,8 @@ function HomePage({
               </span>
             </button>
 
-            {index < lessons.length - 1 && (
+            {index <
+              lessons.length - 1 && (
               <div className="sequence-line" />
             )}
           </React.Fragment>
@@ -1401,11 +1785,13 @@ function LessonPage({
   isLecturer,
   onAddExercise,
   onEditExercise,
+  onOpenExercise,
 }) {
-  const sectionExercises = exercises.filter(
-    (exercise) =>
-      exercise.sectionId === lesson.id
-  );
+  const sectionExercises =
+    exercises.filter(
+      (exercise) =>
+        exercise.sectionId === lesson.id
+    );
 
   return (
     <main className="lesson-container">
@@ -1481,6 +1867,7 @@ function LessonPage({
           }
           isLecturer={isLecturer}
           onEditExercise={onEditExercise}
+          onOpenExercise={onOpenExercise}
         />
       )}
     </main>
@@ -1556,7 +1943,9 @@ function LessonsSection({
                   </span>
 
                   <a
-                    href={lesson.readingPdfUrl}
+                    href={
+                      lesson.readingPdfUrl
+                    }
                     target="_blank"
                     rel="noreferrer"
                     className="video-link"
@@ -1566,7 +1955,9 @@ function LessonsSection({
                 </div>
 
                 <iframe
-                  src={lesson.readingPdfUrl}
+                  src={
+                    lesson.readingPdfUrl
+                  }
                   title="Lesson reading PDF"
                   className="pdf-viewer"
                 />
@@ -1580,17 +1971,18 @@ function LessonsSection({
 
               <ul>
                 <li>
-                  Understand the main concepts.
+                  Understand the main
+                  concepts.
                 </li>
 
                 <li>
-                  Learn how the concepts work in
-                  Java.
+                  Learn how the concepts work
+                  in Java.
                 </li>
 
                 <li>
-                  Apply the concepts to programming
-                  problems.
+                  Apply the concepts to
+                  programming problems.
                 </li>
 
                 <li>
@@ -1666,6 +2058,7 @@ function ExercisesSection({
   onCompleteExercise,
   isLecturer,
   onEditExercise,
+  onOpenExercise,
 }) {
   return (
     <section className="challenges-section">
@@ -1680,22 +2073,21 @@ function ExercisesSection({
             </p>
 
             <p>
-              All exercises are always open and
-              available. You can view and edit them
+              You can view and edit the exercises
               at any time.
             </p>
           </>
         ) : (
           <>
             <p>
-              All exercises are open and available
-              from the beginning of the lesson.
+              All exercises are open and
+              available from the beginning of
+              the lesson.
             </p>
 
             <p>
-              Complete the exercises in any order
-              you choose and earn XP for each
-              completed exercise.
+              Complete the exercises in any
+              order you choose and earn XP.
             </p>
           </>
         )}
@@ -1739,6 +2131,9 @@ function ExercisesSection({
               onEdit={() =>
                 onEditExercise(exercise)
               }
+              onOpen={() =>
+                onOpenExercise(exercise)
+              }
             />
           );
         })}
@@ -1766,9 +2161,13 @@ function ExerciseCard({
   isLecturer,
   onComplete,
   onEdit,
+  onOpen,
 }) {
   const [hintVisible, setHintVisible] =
     useState(false);
+
+  const isQuiz =
+    exercise.type === "quiz";
 
   return (
     <div
@@ -1776,6 +2175,9 @@ function ExerciseCard({
         "challenge-card " +
         (completed
           ? "challenge-completed"
+          : "") +
+        (isQuiz && !isLecturer
+          ? " quiz-clickable"
           : "")
       }
     >
@@ -1783,10 +2185,23 @@ function ExerciseCard({
         {exercise.id}
       </div>
 
-      <div className="challenge-details">
+      <div
+        className="challenge-details"
+        onClick={() => {
+          if (isQuiz && !isLecturer) {
+            onOpen();
+          }
+        }}
+      >
         <h3>{exercise.title}</h3>
 
         <p>{exercise.description}</p>
+
+        {isQuiz && !isLecturer && (
+          <span className="quiz-open-message">
+            Click to open Quiz →
+          </span>
+        )}
 
         <span className="challenge-xp">
           +{exercise.xp} XP
@@ -1827,15 +2242,185 @@ function ExerciseCard({
           </button>
         )}
 
-        {!isLecturer && (
+        {!isLecturer && !isQuiz && (
           <button
             className="challenge-action"
             disabled={completed}
             onClick={onComplete}
           >
-            {completed ? "Completed" : "Complete"}
+            {completed
+              ? "Completed"
+              : "Complete"}
           </button>
         )}
+
+        {!isLecturer && isQuiz && (
+          <button
+            className="challenge-action quiz-open-button"
+            onClick={onOpen}
+          >
+            {completed
+              ? "Completed"
+              : "Open Quiz"}
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/* =========================================================
+   QUIZ MODAL
+========================================================= */
+
+function QuizModal({
+  exercise,
+  selectedAnswer,
+  answerStatus,
+  onAnswer,
+  onClose,
+}) {
+  // Once the correct answer has been found, the quiz is solved —
+  // lock the answer tabs so the learner can't keep re-clicking.
+  const isSolved = answerStatus === "correct";
+
+  return (
+    <div className="modal-background">
+      <div className="quiz-modal">
+        <div className="quiz-modal-heading">
+          <div>
+            <span className="quiz-label">
+              QUIZ
+            </span>
+
+            <h2>{exercise.title}</h2>
+          </div>
+
+          <button
+            className="modal-close"
+            onClick={onClose}
+          >
+            ×
+          </button>
+        </div>
+
+        <div className="quiz-question-box">
+          <h3>Question</h3>
+
+          <p>{exercise.question}</p>
+        </div>
+
+        <div className="quiz-answers">
+          {exercise.answers.map(
+            (answer, index) => {
+              const isSelected =
+                selectedAnswer === index;
+
+              const isCorrect =
+                index ===
+                Number(
+                  exercise.correctAnswer
+                );
+
+              let answerClass =
+                "quiz-answer-gold-tab";
+
+              if (
+                answerStatus === "correct" &&
+                isSelected
+              ) {
+                answerClass +=
+                  " quiz-answer-correct";
+              }
+
+              if (
+                answerStatus === "incorrect" &&
+                isSelected
+              ) {
+                answerClass +=
+                  " quiz-answer-incorrect";
+              }
+
+              return (
+                <button
+                  key={index}
+                  type="button"
+                  className={answerClass}
+                  disabled={isSolved}
+                  onClick={() =>
+                    onAnswer(index)
+                  }
+                >
+                  <span className="answer-letter">
+                    {String.fromCharCode(
+                      65 + index
+                    )}
+                  </span>
+
+                  <span className="answer-text">
+                    {answer}
+                  </span>
+
+                  {answerStatus ===
+                    "correct" &&
+                    isSelected && (
+                      <span className="answer-result">
+                        ✓ Correct
+                      </span>
+                    )}
+
+                  {answerStatus ===
+                    "incorrect" &&
+                    isSelected && (
+                      <span className="answer-result">
+                        ✕ Incorrect
+                      </span>
+                    )}
+
+                  {answerStatus ===
+                    "correct" &&
+                    isCorrect &&
+                    !isSelected && (
+                      <span className="answer-result">
+                        ✓ Correct Answer
+                      </span>
+                    )}
+                </button>
+              );
+            }
+          )}
+        </div>
+
+        {answerStatus === "correct" && (
+          <div className="quiz-feedback quiz-feedback-correct">
+            <strong>✓ Correct!</strong>
+            <p>
+              Well done. You selected the answer
+              marked as correct by the lecturer.
+            </p>
+          </div>
+        )}
+
+        {answerStatus === "incorrect" && (
+          <div className="quiz-feedback quiz-feedback-incorrect">
+            <strong>✕ Incorrect</strong>
+            <p>
+              That answer is not correct. Pick
+              another answer to try again.
+            </p>
+          </div>
+        )}
+
+        <div className="quiz-bottom">
+          <span>Reward: +{exercise.xp} XP</span>
+
+          <button
+            className="cancel-button"
+            onClick={onClose}
+          >
+            Close Quiz
+          </button>
+        </div>
       </div>
     </div>
   );
@@ -1883,7 +2468,8 @@ function AddSectionModal({
               onChange={(event) =>
                 setSection({
                   ...section,
-                  title: event.target.value,
+                  title:
+                    event.target.value,
                 })
               }
               placeholder="e.g. Object Oriented Programming"
@@ -1898,7 +2484,8 @@ function AddSectionModal({
               onChange={(event) =>
                 setSection({
                   ...section,
-                  reading: event.target.value,
+                  reading:
+                    event.target.value,
                 })
               }
               placeholder="Enter the reading material..."
@@ -1931,7 +2518,9 @@ function AddSectionModal({
                   <button
                     type="button"
                     className="pdf-remove-button"
-                    onClick={onRemovePdf}
+                    onClick={
+                      onRemovePdf
+                    }
                   >
                     Remove
                   </button>
@@ -1949,7 +2538,8 @@ function AddSectionModal({
               onChange={(event) =>
                 setSection({
                   ...section,
-                  video: event.target.value,
+                  video:
+                    event.target.value,
                 })
               }
               placeholder="https://..."
@@ -1965,7 +2555,8 @@ function AddSectionModal({
               onChange={(event) =>
                 setSection({
                   ...section,
-                  examples: event.target.value,
+                  examples:
+                    event.target.value,
                 })
               }
               placeholder="Enter Java examples..."
@@ -2005,16 +2596,30 @@ function AddExerciseModal({
   onClose,
   onAdd,
 }) {
+  const isQuiz =
+    exercise.type === "quiz";
+
+  const updateAnswer = (index, value) => {
+    const updatedAnswers = [
+      ...exercise.answers,
+    ];
+
+    updatedAnswers[index] = value;
+
+    setExercise({
+      ...exercise,
+      answers: updatedAnswers,
+    });
+  };
+
   return (
     <div className="modal-background">
-      <div className="add-modal">
+      <div className="add-modal quiz-create-modal">
         <div className="modal-heading">
           <div>
             <h2>Add New Exercise</h2>
 
-            <p>
-              Add an exercise to:
-            </p>
+            <p>Add an exercise to:</p>
 
             <strong className="selected-section-name">
               {section.title}
@@ -2030,11 +2635,33 @@ function AddExerciseModal({
         </div>
 
         <div className="gold-section-notice">
-          This exercise will only be added to the
-          section you are currently viewing.
+          If you select Quiz, you must provide
+          four answers and mark one as correct.
         </div>
 
         <form onSubmit={onAdd}>
+          <div className="form-field">
+            <label>Exercise Type</label>
+
+            <select
+              value={exercise.type}
+              onChange={(event) =>
+                setExercise({
+                  ...exercise,
+                  type: event.target.value,
+                })
+              }
+            >
+              <option value="standard">
+                Standard Exercise
+              </option>
+
+              <option value="quiz">
+                Quiz
+              </option>
+            </select>
+          </div>
+
           <div className="form-field">
             <label>Exercise Name</label>
 
@@ -2044,12 +2671,101 @@ function AddExerciseModal({
               onChange={(event) =>
                 setExercise({
                   ...exercise,
-                  title: event.target.value,
+                  title:
+                    event.target.value,
                 })
               }
               placeholder="e.g. Java Variables Quiz"
             />
           </div>
+
+          {isQuiz && (
+            <>
+              <div className="form-field">
+                <label>Quiz Question</label>
+
+                <textarea
+                  value={exercise.question}
+                  onChange={(event) =>
+                    setExercise({
+                      ...exercise,
+                      question:
+                        event.target.value,
+                    })
+                  }
+                  placeholder="Enter the question the learner must answer..."
+                />
+              </div>
+
+              <div className="quiz-answer-builder">
+                <h3>
+                  Four Answer Options
+                </h3>
+
+                <p>
+                  Enter all four answers and
+                  select the radio button next
+                  to the correct answer.
+                </p>
+
+                {exercise.answers.map(
+                  (answer, index) => (
+                    <div
+                      className="lecturer-answer-row"
+                      key={index}
+                    >
+                      <input
+                        type="radio"
+                        name="correct-answer-add"
+                        checked={
+                          Number(
+                            exercise.correctAnswer
+                          ) === index
+                        }
+                        onChange={() =>
+                          setExercise({
+                            ...exercise,
+                            correctAnswer:
+                              index,
+                          })
+                        }
+                      />
+
+                      <span className="answer-builder-letter">
+                        {String.fromCharCode(
+                          65 + index
+                        )}
+                      </span>
+
+                      <input
+                        type="text"
+                        value={answer}
+                        onChange={(event) =>
+                          updateAnswer(
+                            index,
+                            event.target
+                              .value
+                          )
+                        }
+                        placeholder={
+                          "Answer " +
+                          (index + 1)
+                        }
+                      />
+
+                      {Number(
+                        exercise.correctAnswer
+                      ) === index && (
+                        <span className="correct-marker">
+                          ✓ Correct
+                        </span>
+                      )}
+                    </div>
+                  )
+                )}
+              </div>
+            </>
+          )}
 
           <div className="form-field">
             <label>Description</label>
@@ -2131,9 +2847,25 @@ function EditExerciseModal({
   onClose,
   onSave,
 }) {
+  const isQuiz =
+    exercise.type === "quiz";
+
+  const updateAnswer = (index, value) => {
+    const updatedAnswers = [
+      ...exercise.answers,
+    ];
+
+    updatedAnswers[index] = value;
+
+    setExercise({
+      ...exercise,
+      answers: updatedAnswers,
+    });
+  };
+
   return (
     <div className="modal-background">
-      <div className="add-modal">
+      <div className="add-modal quiz-create-modal">
         <div className="modal-heading">
           <div>
             <h2>Edit Exercise</h2>
@@ -2153,6 +2885,45 @@ function EditExerciseModal({
 
         <form onSubmit={onSave}>
           <div className="form-field">
+            <label>Exercise Type</label>
+
+            <select
+              value={
+                exercise.type ||
+                "standard"
+              }
+              onChange={(event) =>
+                setExercise({
+                  ...exercise,
+                  type: event.target.value,
+                  answers:
+                    event.target.value ===
+                    "quiz"
+                      ? exercise.answers &&
+                        exercise.answers
+                          .length === 4
+                        ? exercise.answers
+                        : [
+                            "",
+                            "",
+                            "",
+                            "",
+                          ]
+                      : exercise.answers,
+                })
+              }
+            >
+              <option value="standard">
+                Standard Exercise
+              </option>
+
+              <option value="quiz">
+                Quiz
+              </option>
+            </select>
+          </div>
+
+          <div className="form-field">
             <label>Exercise Name</label>
 
             <input
@@ -2161,17 +2932,111 @@ function EditExerciseModal({
               onChange={(event) =>
                 setExercise({
                   ...exercise,
-                  title: event.target.value,
+                  title:
+                    event.target.value,
                 })
               }
             />
           </div>
 
+          {isQuiz && (
+            <>
+              <div className="form-field">
+                <label>Quiz Question</label>
+
+                <textarea
+                  value={
+                    exercise.question ||
+                    ""
+                  }
+                  onChange={(event) =>
+                    setExercise({
+                      ...exercise,
+                      question:
+                        event.target.value,
+                    })
+                  }
+                  placeholder="Enter the quiz question..."
+                />
+              </div>
+
+              <div className="quiz-answer-builder">
+                <h3>
+                  Four Answer Options
+                </h3>
+
+                <p>
+                  Select the radio button
+                  beside the answer that is
+                  correct.
+                </p>
+
+                {exercise.answers.map(
+                  (answer, index) => (
+                    <div
+                      className="lecturer-answer-row"
+                      key={index}
+                    >
+                      <input
+                        type="radio"
+                        name="correct-answer-edit"
+                        checked={
+                          Number(
+                            exercise.correctAnswer
+                          ) === index
+                        }
+                        onChange={() =>
+                          setExercise({
+                            ...exercise,
+                            correctAnswer:
+                              index,
+                          })
+                        }
+                      />
+
+                      <span className="answer-builder-letter">
+                        {String.fromCharCode(
+                          65 + index
+                        )}
+                      </span>
+
+                      <input
+                        type="text"
+                        value={answer}
+                        onChange={(event) =>
+                          updateAnswer(
+                            index,
+                            event.target
+                              .value
+                          )
+                        }
+                        placeholder={
+                          "Answer " +
+                          (index + 1)
+                        }
+                      />
+
+                      {Number(
+                        exercise.correctAnswer
+                      ) === index && (
+                        <span className="correct-marker">
+                          ✓ Correct
+                        </span>
+                      )}
+                    </div>
+                  )
+                )}
+              </div>
+            </>
+          )}
+
           <div className="form-field">
             <label>Description</label>
 
             <textarea
-              value={exercise.description}
+              value={
+                exercise.description
+              }
               onChange={(event) =>
                 setExercise({
                   ...exercise,
@@ -2190,7 +3055,8 @@ function EditExerciseModal({
               onChange={(event) =>
                 setExercise({
                   ...exercise,
-                  hint: event.target.value,
+                  hint:
+                    event.target.value,
                 })
               }
             />
@@ -2277,8 +3143,8 @@ function LeaderboardPage({
         <h1>Leaderboard</h1>
 
         <p>
-          Students are ranked according to their
-          XP.
+          Students are ranked according to
+          their XP.
         </p>
 
         {isLecturer && (
@@ -2396,8 +3262,6 @@ function SettingsPanel({
       </div>
 
       <div className="settings-options">
-
-        {/* DARK / LIGHT MODE TAB */}
         <button
           className="settings-gold-tab"
           onClick={() =>
@@ -2409,7 +3273,6 @@ function SettingsPanel({
             : "☾ Dark Mode"}
         </button>
 
-        {/* ACCOUNT SETTINGS TAB */}
         <button
           className="settings-gold-tab"
           onClick={onAccountSettings}
@@ -2417,14 +3280,12 @@ function SettingsPanel({
           Account Settings
         </button>
 
-        {/* LOG OUT TAB */}
         <button
           className="settings-gold-tab logout-settings-tab"
           onClick={onLogout}
         >
           Log Out
         </button>
-
       </div>
     </main>
   );
@@ -2473,15 +3334,17 @@ function AccountSettings({
           <h2>Disable Account</h2>
 
           <p>
-            Disabling your account will temporarily
-            stop you from accessing your account.
-            Your information will remain stored.
+            Disabling your account will
+            temporarily stop you from
+            accessing your account. Your
+            information will remain stored.
           </p>
 
           <p>
-            Your XP, completed lessons and learning
-            progress will also be saved so you can
-            continue when you return.
+            Your XP, completed lessons and
+            learning progress will also be
+            saved so you can continue when you
+            return.
           </p>
         </section>
 
@@ -2489,16 +3352,17 @@ function AccountSettings({
           <h2>Delete Account</h2>
 
           <p>
-            Deleting your account is a permanent
-            action. Your account information will be
-            removed from the database.
+            Deleting your account is a
+            permanent action. Your account
+            information will be removed from
+            the database.
           </p>
 
           <p>
-            Your XP, learning progress, completed
-            lessons and other account information
-            will also be deleted and cannot be
-            recovered.
+            Your XP, learning progress,
+            completed lessons and other account
+            information will also be deleted
+            and cannot be recovered.
           </p>
         </section>
       </div>
