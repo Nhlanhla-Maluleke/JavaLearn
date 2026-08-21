@@ -157,6 +157,163 @@ const DEFAULT_EXERCISES = [
     hint:
       "Check the code carefully for syntax errors, incorrect keywords, missing symbols and incorrect variable usage.",
   },
+  {
+    id: 5,
+    sectionId: 2,
+    title: "Quiz",
+    type: "quiz",
+    description:
+      "Test your understanding with multiple-choice questions.",
+    xp: 20,
+    hint:
+      "Java's && and || operators are short-circuit operators — the right-hand side is only evaluated if it is actually needed.",
+    question:
+      `What does the following code print?
+
+int x = 0;
+
+if (x != 0 && (10 / x) > 1) {
+    System.out.println("yes");
+} else {
+    System.out.println("no");
+}`,
+    answers: [
+      "yes",
+      "no",
+      "ArithmeticException is thrown",
+      "Compilation error",
+    ],
+    correctAnswer: 1,
+  },
+  {
+    id: 6,
+    sectionId: 3,
+    title: "Quiz",
+    type: "quiz",
+    description:
+      "Test your understanding with multiple-choice questions.",
+    xp: 20,
+    hint:
+      "The continue statement skips straight to the next loop iteration without running the rest of the loop body.",
+    question:
+      `What is the value of total after this loop runs?
+
+int total = 0;
+
+for (int i = 1; i <= 5; i++) {
+    if (i % 2 == 0) continue;
+    total += i;
+}
+
+System.out.println(total);`,
+    answers: [
+      "9",
+      "15",
+      "6",
+      "Compilation error",
+    ],
+    correctAnswer: 0,
+  },
+  {
+    id: 7,
+    sectionId: 4,
+    title: "Quiz",
+    type: "quiz",
+    description:
+      "Test your understanding with multiple-choice questions.",
+    xp: 20,
+    hint:
+      "== compares object references, while .equals() compares the actual character contents of two Strings.",
+    question:
+      `What does this code print?
+
+String a = "java";
+String b = new String("java");
+
+System.out.println(a == b);
+System.out.println(a.equals(b));`,
+    answers: [
+      "true then true",
+      "false then true",
+      "false then false",
+      "true then false",
+    ],
+    correctAnswer: 1,
+  },
+  {
+    id: 8,
+    sectionId: 5,
+    title: "Quiz",
+    type: "quiz",
+    description:
+      "Test your understanding with multiple-choice questions.",
+    xp: 20,
+    hint:
+      "Java passes primitive parameters by value — the method receives a copy, so changes inside it don't affect the caller's variable.",
+    question:
+      `What is printed by main() after calling update()?
+
+public static void update(int x) {
+    x = x + 10;
+}
+
+public static void main(String[] args) {
+    int num = 5;
+    update(num);
+    System.out.println(num);
+}`,
+    answers: [
+      "5",
+      "15",
+      "10",
+      "Compilation error",
+    ],
+    correctAnswer: 0,
+  },
+  {
+    id: 9,
+    sectionId: 6,
+    title: "Quiz",
+    type: "quiz",
+    description:
+      "Test your understanding with multiple-choice questions.",
+    xp: 25,
+    hint:
+      "Statement coverage only guarantees every line has run at least once — it says nothing about every combination of inputs being tested.",
+    question:
+      "A test suite executes every statement in a program (100% statement coverage) but still misses a bug that only appears when two specific inputs are combined. What does this best illustrate?",
+    answers: [
+      "The test suite is complete but not correct",
+      "The test suite achieves full statement coverage but is not exhaustive",
+      "The program contains a syntax error",
+      "The test suite is redundant and should be reduced",
+    ],
+    correctAnswer: 1,
+  },
+  {
+    id: 10,
+    sectionId: 7,
+    title: "Quiz",
+    type: "quiz",
+    description:
+      "Test your understanding with multiple-choice questions.",
+    xp: 20,
+    hint:
+      "An array of length 5 has valid indices 0 through 4 only. Index 5 is one past the end.",
+    question:
+      `What happens when this code runs?
+
+int[] numbers = new int[5];
+numbers[5] = 10;
+System.out.println(numbers[5]);`,
+    answers: [
+      "It prints 10",
+      "It prints 0",
+      "ArrayIndexOutOfBoundsException is thrown",
+      "Compilation error",
+    ],
+    correctAnswer: 2,
+  },
 ];
 
 const MIN_PASSWORD_LENGTH = 4;
