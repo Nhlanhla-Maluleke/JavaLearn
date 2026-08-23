@@ -322,7 +322,6 @@ const MAX_USERNAME_LENGTH = 15;
 function App() {
   const [darkMode, setDarkMode] = useState(false);
   const [loggedIn, setLoggedIn] = useState(false);
-  const [loginType, setLoginType] = useState("Student");
 
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
@@ -341,8 +340,8 @@ function App() {
   const [currentPage, setCurrentPage] = useState("home");
   const [selectedLesson, setSelectedLesson] = useState(null);
 
-  const [lessons, setLessons] = useState(DEFAULT_LESSONS);
-  const [exercises, setExercises] = useState(DEFAULT_EXERCISES);
+  const lessons = DEFAULT_LESSONS;
+  const exercises = DEFAULT_EXERCISES;
 
   const [lessonContentTab, setLessonContentTab] =
     useState("Reading");
@@ -369,34 +368,6 @@ function App() {
   const [accountSettingsOpen, setAccountSettingsOpen] =
     useState(false);
   const [confirmation, setConfirmation] = useState(null);
-
-  const [showAddSection, setShowAddSection] =
-    useState(false);
-  const [showAddExercise, setShowAddExercise] =
-    useState(false);
-
-  const [editingExercise, setEditingExercise] =
-    useState(null);
-
-  const [newSection, setNewSection] = useState({
-    title: "",
-    reading: "",
-    video: "",
-    examples: "",
-    readingPdfUrl: "",
-    readingPdfName: "",
-  });
-
-  const [newExercise, setNewExercise] = useState({
-    title: "",
-    description: "",
-    xp: 10,
-    hint: "",
-    type: "standard",
-    question: "",
-    answers: ["", "", "", ""],
-    correctAnswer: 0,
-  });
 
   /* =========================================================
      LOGIN VALIDATION
@@ -628,49 +599,6 @@ function App() {
     setProfileOpen(false);
     setSettingsOpen(false);
     setAccountSettingsOpen(false);
-    setShowAddSection(false);
-    setShowAddExercise(false);
-    setEditingExercise(null);
-  };
-
-  const openLeaderboard = () => {
-    setCurrentPage("leaderboard");
-    setSelectedLesson(null);
-    setSelectedExercise(null);
-
-    setProfileOpen(false);
-    setSettingsOpen(false);
-    setAccountSettingsOpen(false);
-    setShowAddSection(false);
-    setShowAddExercise(false);
-    setEditingExercise(null);
-  };
-
-  const openAddSection = () => {
-    setShowAddSection(true);
-  };
-
-  /* =========================================================
-     ADD EXERCISE
-  ========================================================= */
-
-  const openAddExercise = () => {
-    if (!selectedLesson || loginType !== "Lecturer") {
-      return;
-    }
-
-    setNewExercise({
-      title: "",
-      description: "",
-      xp: 10,
-      hint: "",
-      type: "standard",
-      question: "",
-      answers: ["", "", "", ""],
-      correctAnswer: 0,
-    });
-
-    setShowAddExercise(true);
   };
 
   /* =========================================================
@@ -678,10 +606,6 @@ function App() {
   ========================================================= */
 
   const openExercise = (exercise) => {
-    if (loginType === "Lecturer") {
-      return;
-    }
-
     if (exercise.type !== "quiz") {
       return;
     }
@@ -738,53 +662,12 @@ function App() {
   };
 
   /* =========================================================
-     EDIT EXERCISE
-  ========================================================= */
-
-  const openEditExercise = (exercise) => {
-    if (loginType !== "Lecturer") {
-      return;
-    }
-
-    setEditingExercise({
-      ...exercise,
-      type: exercise.type || "standard",
-      question: exercise.question || "",
-      answers:
-        exercise.answers &&
-        exercise.answers.length === 4
-          ? [...exercise.answers]
-          : ["", "", "", ""],
-      correctAnswer:
-        typeof exercise.correctAnswer ===
-        "number"
-          ? exercise.correctAnswer
-          : 0,
-    });
-  };
-
-  /* =========================================================
      BACK
   ========================================================= */
 
   const goBack = () => {
     if (selectedExercise) {
       closeExercise();
-      return;
-    }
-
-    if (showAddSection) {
-      setShowAddSection(false);
-      return;
-    }
-
-    if (showAddExercise) {
-      setShowAddExercise(false);
-      return;
-    }
-
-    if (editingExercise) {
-      setEditingExercise(null);
       return;
     }
 
@@ -807,11 +690,6 @@ function App() {
 
     if (selectedLesson) {
       setSelectedLesson(null);
-      setCurrentPage("home");
-      return;
-    }
-
-    if (currentPage === "leaderboard") {
       setCurrentPage("home");
       return;
     }
@@ -845,7 +723,7 @@ function App() {
   ========================================================= */
 
   const completeExercise = (exerciseId) => {
-    if (!selectedLesson || loginType === "Lecturer") {
+    if (!selectedLesson) {
       return;
     }
 
@@ -883,253 +761,6 @@ function App() {
 
   const isExerciseUnlocked = () => {
     return true;
-  };
-
-  /* =========================================================
-     PDF
-  ========================================================= */
-
-  const handleReadingPdfUpload = (event) => {
-    const file =
-      event.target.files &&
-      event.target.files[0];
-
-    if (!file) {
-      return;
-    }
-
-    if (file.type !== "application/pdf") {
-      return;
-    }
-
-    const objectUrl = URL.createObjectURL(file);
-
-    setNewSection((previous) => ({
-      ...previous,
-      readingPdfUrl: objectUrl,
-      readingPdfName: file.name,
-    }));
-  };
-
-  const removeReadingPdf = () => {
-    setNewSection((previous) => ({
-      ...previous,
-      readingPdfUrl: "",
-      readingPdfName: "",
-    }));
-  };
-
-  /* =========================================================
-     ADD SECTION
-  ========================================================= */
-
-  const addSection = (event) => {
-    event.preventDefault();
-
-    if (!newSection.title.trim()) {
-      return;
-    }
-
-    const section = {
-      id: Date.now(),
-      title: newSection.title.trim(),
-      reading:
-        newSection.reading.trim() ||
-        "Reading content will be available soon.",
-      video: newSection.video.trim(),
-      examples:
-        newSection.examples.trim() ||
-        "// Example will be added soon.",
-      readingPdfUrl:
-        newSection.readingPdfUrl || "",
-      readingPdfName:
-        newSection.readingPdfName || "",
-    };
-
-    setLessons((previous) => [
-      ...previous,
-      section,
-    ]);
-
-    setNewSection({
-      title: "",
-      reading: "",
-      video: "",
-      examples: "",
-      readingPdfUrl: "",
-      readingPdfName: "",
-    });
-
-    setShowAddSection(false);
-  };
-
-  /* =========================================================
-     ADD EXERCISE
-  ========================================================= */
-
-  const addExercise = (event) => {
-    event.preventDefault();
-
-    if (
-      !selectedLesson ||
-      !newExercise.title.trim()
-    ) {
-      return;
-    }
-
-    const isQuiz =
-      newExercise.type === "quiz";
-
-    if (isQuiz) {
-      if (!newExercise.question.trim()) {
-        return;
-      }
-
-      if (
-        newExercise.answers.some(
-          (answer) => !answer.trim()
-        )
-      ) {
-        return;
-      }
-    }
-
-    const exercise = {
-      id:
-        exercises.length > 0
-          ? Math.max(
-              ...exercises.map(
-                (item) => item.id
-              )
-            ) + 1
-          : 1,
-
-      sectionId: selectedLesson.id,
-
-      title: newExercise.title.trim(),
-
-      type: newExercise.type,
-
-      description:
-        newExercise.description.trim() ||
-        "Complete this exercise.",
-
-      xp: Number(newExercise.xp) || 10,
-
-      hint:
-        newExercise.hint.trim() ||
-        "Review the lesson material and look carefully at the question.",
-
-      ...(isQuiz
-        ? {
-            question:
-              newExercise.question.trim(),
-            answers:
-              newExercise.answers.map(
-                (answer) => answer.trim()
-              ),
-            correctAnswer:
-              Number(newExercise.correctAnswer),
-          }
-        : {}),
-    };
-
-    setExercises((previous) => [
-      ...previous,
-      exercise,
-    ]);
-
-    setNewExercise({
-      title: "",
-      description: "",
-      xp: 10,
-      hint: "",
-      type: "standard",
-      question: "",
-      answers: ["", "", "", ""],
-      correctAnswer: 0,
-    });
-
-    setShowAddExercise(false);
-  };
-
-  /* =========================================================
-     SAVE EDITED EXERCISE
-  ========================================================= */
-
-  const saveEditedExercise = (event) => {
-    event.preventDefault();
-
-    if (
-      !editingExercise ||
-      !editingExercise.title.trim()
-    ) {
-      return;
-    }
-
-    const isQuiz =
-      editingExercise.type === "quiz";
-
-    if (isQuiz) {
-      if (
-        !editingExercise.question ||
-        !editingExercise.question.trim()
-      ) {
-        return;
-      }
-
-      if (
-        !editingExercise.answers ||
-        editingExercise.answers.length !== 4 ||
-        editingExercise.answers.some(
-          (answer) => !answer.trim()
-        )
-      ) {
-        return;
-      }
-    }
-
-    setExercises((previous) =>
-      previous.map((exercise) =>
-        exercise.id === editingExercise.id
-          ? {
-              ...exercise,
-              title:
-                editingExercise.title.trim(),
-              type:
-                editingExercise.type ||
-                "standard",
-              description:
-                editingExercise.description.trim() ||
-                "Complete this exercise.",
-              xp:
-                Number(editingExercise.xp) ||
-                10,
-              hint:
-                editingExercise.hint.trim() ||
-                "Review the lesson material carefully.",
-
-              ...(isQuiz
-                ? {
-                    question:
-                      editingExercise.question.trim(),
-                    answers:
-                      editingExercise.answers.map(
-                        (answer) =>
-                          answer.trim()
-                      ),
-                    correctAnswer:
-                      Number(
-                        editingExercise.correctAnswer
-                      ),
-                  }
-                : {}),
-            }
-          : exercise
-      )
-    );
-
-    setEditingExercise(null);
   };
 
   /* =========================================================
@@ -1211,8 +842,6 @@ function App() {
         <CreateAccountPage
           darkMode={darkMode}
           setDarkMode={setDarkMode}
-          loginType={loginType}
-          setLoginType={setLoginType}
           newUsername={newUsername}
           newUsernameError={newUsernameError}
           handleNewUsernameChange={
@@ -1242,8 +871,6 @@ function App() {
       <LoginPage
         darkMode={darkMode}
         setDarkMode={setDarkMode}
-        loginType={loginType}
-        setLoginType={setLoginType}
         username={username}
         password={password}
         usernameError={usernameError}
@@ -1312,52 +939,10 @@ function App() {
         !settingsOpen &&
         !accountSettingsOpen &&
         currentPage === "home" && (
-          <>
-            <HomePage
-              lessons={lessons}
-              xp={xp}
-              isLecturer={
-                loginType === "Lecturer"
-              }
-              onLesson={openLesson}
-              onLeaderboard={
-                openLeaderboard
-              }
-              onAddSection={
-                openAddSection
-              }
-            />
-
-            {showAddSection && (
-              <AddSectionModal
-                section={newSection}
-                setSection={setNewSection}
-                onClose={() =>
-                  setShowAddSection(false)
-                }
-                onAdd={addSection}
-                onUploadPdf={
-                  handleReadingPdfUpload
-                }
-                onRemovePdf={
-                  removeReadingPdf
-                }
-              />
-            )}
-          </>
-        )}
-
-      {!profileOpen &&
-        !settingsOpen &&
-        !accountSettingsOpen &&
-        currentPage ===
-          "leaderboard" && (
-          <LeaderboardPage
-            username={username}
+          <HomePage
+            lessons={lessons}
             xp={xp}
-            isLecturer={
-              loginType === "Lecturer"
-            }
+            onLesson={openLesson}
           />
         )}
 
@@ -1389,50 +974,10 @@ function App() {
               onCompleteExercise={
                 completeExercise
               }
-              isLecturer={
-                loginType === "Lecturer"
-              }
-              onAddExercise={
-                openAddExercise
-              }
-              onEditExercise={
-                openEditExercise
-              }
               onOpenExercise={
                 openExercise
               }
             />
-
-            {showAddExercise && (
-              <AddExerciseModal
-                section={selectedLesson}
-                exercise={newExercise}
-                setExercise={
-                  setNewExercise
-                }
-                onClose={() =>
-                  setShowAddExercise(false)
-                }
-                onAdd={addExercise}
-              />
-            )}
-
-            {editingExercise && (
-              <EditExerciseModal
-                exercise={
-                  editingExercise
-                }
-                setExercise={
-                  setEditingExercise
-                }
-                onClose={() =>
-                  setEditingExercise(null)
-                }
-                onSave={
-                  saveEditedExercise
-                }
-              />
-            )}
 
             {selectedExercise && (
               <QuizModal
@@ -1473,8 +1018,6 @@ function App() {
 function LoginPage({
   darkMode,
   setDarkMode,
-  loginType,
-  setLoginType,
   username,
   password,
   usernameError,
@@ -1519,34 +1062,6 @@ function LoginPage({
           Learn Java, complete exercises and
           earn XP.
         </p>
-
-        <div className="login-tabs">
-          <button
-            className={
-              loginType === "Student"
-                ? "login-tab active"
-                : "login-tab"
-            }
-            onClick={() =>
-              setLoginType("Student")
-            }
-          >
-            Student
-          </button>
-
-          <button
-            className={
-              loginType === "Lecturer"
-                ? "login-tab active"
-                : "login-tab"
-            }
-            onClick={() =>
-              setLoginType("Lecturer")
-            }
-          >
-            Lecturer
-          </button>
-        </div>
 
         <form onSubmit={handleLogin}>
           <div className="input-group">
@@ -1602,7 +1117,7 @@ function LoginPage({
             type="submit"
             className="main-login-button"
           >
-            Login as {loginType}
+            Login
           </button>
         </form>
 
@@ -1625,8 +1140,6 @@ function LoginPage({
 function CreateAccountPage({
   darkMode,
   setDarkMode,
-  loginType,
-  setLoginType,
   newUsername,
   newUsernameError,
   handleNewUsernameChange,
@@ -1674,34 +1187,6 @@ function CreateAccountPage({
           Set up a new account to start learning
           Java.
         </p>
-
-        <div className="login-tabs">
-          <button
-            className={
-              loginType === "Student"
-                ? "login-tab active"
-                : "login-tab"
-            }
-            onClick={() =>
-              setLoginType("Student")
-            }
-          >
-            Student
-          </button>
-
-          <button
-            className={
-              loginType === "Lecturer"
-                ? "login-tab active"
-                : "login-tab"
-            }
-            onClick={() =>
-              setLoginType("Lecturer")
-            }
-          >
-            Lecturer
-          </button>
-        </div>
 
         <form
           onSubmit={handleCreateAccount}
@@ -1851,10 +1336,7 @@ function Header({
 function HomePage({
   lessons,
   xp,
-  isLecturer,
   onLesson,
-  onLeaderboard,
-  onAddSection,
 }) {
   return (
     <main className="home-container">
@@ -1867,24 +1349,6 @@ function HomePage({
           <p className="page-subtitle">
             Choose a lesson to begin learning.
           </p>
-        </div>
-
-        <div className="home-navigation-tabs">
-          <button
-            className="large-gold-tab"
-            onClick={onLeaderboard}
-          >
-            Leaderboard
-          </button>
-
-          {isLecturer && (
-            <button
-              className="large-gold-tab"
-              onClick={onAddSection}
-            >
-              + Add Section
-            </button>
-          )}
         </div>
       </div>
 
@@ -1939,9 +1403,6 @@ function LessonPage({
   setLessonContentTab,
   isExerciseUnlocked,
   onCompleteExercise,
-  isLecturer,
-  onAddExercise,
-  onEditExercise,
   onOpenExercise,
 }) {
   const sectionExercises =
@@ -1988,15 +1449,6 @@ function LessonPage({
           >
             Exercises
           </button>
-
-          {isLecturer && (
-            <button
-              className="add-challenge-tab"
-              onClick={onAddExercise}
-            >
-              + Add Exercise
-            </button>
-          )}
         </div>
       </div>
 
@@ -2022,8 +1474,6 @@ function LessonPage({
           onCompleteExercise={
             onCompleteExercise
           }
-          isLecturer={isLecturer}
-          onEditExercise={onEditExercise}
           onOpenExercise={onOpenExercise}
         />
       )}
@@ -2213,8 +1663,6 @@ function ExercisesSection({
   completedExercises,
   isExerciseUnlocked,
   onCompleteExercise,
-  isLecturer,
-  onEditExercise,
   onOpenExercise,
 }) {
   return (
@@ -2222,32 +1670,16 @@ function ExercisesSection({
       <div className="challenge-introduction">
         <h2>Exercises</h2>
 
-        {isLecturer ? (
-          <>
-            <p>
-              You are viewing this section as a
-              lecturer.
-            </p>
+        <p>
+          All exercises are open and
+          available from the beginning of
+          the lesson.
+        </p>
 
-            <p>
-              You can view and edit the exercises
-              at any time.
-            </p>
-          </>
-        ) : (
-          <>
-            <p>
-              All exercises are open and
-              available from the beginning of
-              the lesson.
-            </p>
-
-            <p>
-              Complete the exercises in any
-              order you choose and earn XP.
-            </p>
-          </>
-        )}
+        <p>
+          Complete the exercises in any
+          order you choose and earn XP.
+        </p>
       </div>
 
       <div className="challenge-list">
@@ -2256,8 +1688,8 @@ function ExercisesSection({
             <h3>No exercises yet</h3>
 
             <p>
-              Your lecturer has not added any
-              exercises to this section yet.
+              There are no exercises in this
+              section yet.
             </p>
           </div>
         )}
@@ -2279,14 +1711,10 @@ function ExercisesSection({
               exercise={exercise}
               unlocked={unlocked}
               completed={completed}
-              isLecturer={isLecturer}
               onComplete={() =>
                 onCompleteExercise(
                   exercise.id
                 )
-              }
-              onEdit={() =>
-                onEditExercise(exercise)
               }
               onOpen={() =>
                 onOpenExercise(exercise)
@@ -2315,9 +1743,7 @@ function ExerciseCard({
   exercise,
   unlocked,
   completed,
-  isLecturer,
   onComplete,
-  onEdit,
   onOpen,
 }) {
   const [hintVisible, setHintVisible] =
@@ -2333,7 +1759,7 @@ function ExerciseCard({
         (completed
           ? "challenge-completed"
           : "") +
-        (isQuiz && !isLecturer
+        (isQuiz
           ? " quiz-clickable"
           : "")
       }
@@ -2345,7 +1771,7 @@ function ExerciseCard({
       <div
         className="challenge-details"
         onClick={() => {
-          if (isQuiz && !isLecturer) {
+          if (isQuiz) {
             onOpen();
           }
         }}
@@ -2354,7 +1780,7 @@ function ExerciseCard({
 
         <p>{exercise.description}</p>
 
-        {isQuiz && !isLecturer && (
+        {isQuiz && (
           <span className="quiz-open-message">
             Click to open Quiz →
           </span>
@@ -2390,16 +1816,7 @@ function ExerciseCard({
             : "💡 Hint"}
         </button>
 
-        {isLecturer && (
-          <button
-            className="challenge-edit-button"
-            onClick={onEdit}
-          >
-            ✎ Edit
-          </button>
-        )}
-
-        {!isLecturer && !isQuiz && (
+        {!isQuiz && (
           <button
             className="challenge-action"
             disabled={completed}
@@ -2411,7 +1828,7 @@ function ExerciseCard({
           </button>
         )}
 
-        {!isLecturer && isQuiz && (
+        {isQuiz && (
           <button
             className="challenge-action quiz-open-button"
             onClick={onOpen}
@@ -2553,7 +1970,7 @@ function QuizModal({
             <strong>✓ Correct!</strong>
             <p>
               Well done. You selected the answer
-              marked as correct by the lecturer.
+              marked as correct.
             </p>
           </div>
         )}
@@ -2580,779 +1997,6 @@ function QuizModal({
         </div>
       </div>
     </div>
-  );
-}
-
-/* =========================================================
-   ADD SECTION MODAL
-========================================================= */
-
-function AddSectionModal({
-  section,
-  setSection,
-  onClose,
-  onAdd,
-  onUploadPdf,
-  onRemovePdf,
-}) {
-  return (
-    <div className="modal-background">
-      <div className="add-modal">
-        <div className="modal-heading">
-          <div>
-            <h2>Add New Section</h2>
-
-            <p>
-              Create a new Java learning section.
-            </p>
-          </div>
-
-          <button
-            className="modal-close"
-            onClick={onClose}
-          >
-            ×
-          </button>
-        </div>
-
-        <form onSubmit={onAdd}>
-          <div className="form-field">
-            <label>Section Name</label>
-
-            <input
-              type="text"
-              value={section.title}
-              onChange={(event) =>
-                setSection({
-                  ...section,
-                  title:
-                    event.target.value,
-                })
-              }
-              placeholder="e.g. Object Oriented Programming"
-            />
-          </div>
-
-          <div className="form-field">
-            <label>Reading</label>
-
-            <textarea
-              value={section.reading}
-              onChange={(event) =>
-                setSection({
-                  ...section,
-                  reading:
-                    event.target.value,
-                })
-              }
-              placeholder="Enter the reading material..."
-            />
-
-            <span className="form-help-text">
-              You can type the reading above,
-              or upload a PDF below.
-            </span>
-          </div>
-
-          <div className="form-field">
-            <label>Reading PDF</label>
-
-            <div className="pdf-upload-box">
-              <input
-                type="file"
-                accept="application/pdf"
-                onChange={onUploadPdf}
-                className="pdf-upload-input"
-              />
-
-              {section.readingPdfName && (
-                <div className="pdf-upload-selected">
-                  <span>
-                    📄{" "}
-                    {section.readingPdfName}
-                  </span>
-
-                  <button
-                    type="button"
-                    className="pdf-remove-button"
-                    onClick={
-                      onRemovePdf
-                    }
-                  >
-                    Remove
-                  </button>
-                </div>
-              )}
-            </div>
-          </div>
-
-          <div className="form-field">
-            <label>Video Link</label>
-
-            <input
-              type="url"
-              value={section.video}
-              onChange={(event) =>
-                setSection({
-                  ...section,
-                  video:
-                    event.target.value,
-                })
-              }
-              placeholder="https://..."
-            />
-          </div>
-
-          <div className="form-field">
-            <label>Examples</label>
-
-            <textarea
-              className="code-input"
-              value={section.examples}
-              onChange={(event) =>
-                setSection({
-                  ...section,
-                  examples:
-                    event.target.value,
-                })
-              }
-              placeholder="Enter Java examples..."
-            />
-          </div>
-
-          <div className="modal-actions">
-            <button
-              type="button"
-              className="cancel-button"
-              onClick={onClose}
-            >
-              Cancel
-            </button>
-
-            <button
-              type="submit"
-              className="confirm-button"
-            >
-              Add Section
-            </button>
-          </div>
-        </form>
-      </div>
-    </div>
-  );
-}
-
-/* =========================================================
-   ADD EXERCISE MODAL
-========================================================= */
-
-function AddExerciseModal({
-  section,
-  exercise,
-  setExercise,
-  onClose,
-  onAdd,
-}) {
-  const isQuiz =
-    exercise.type === "quiz";
-
-  const updateAnswer = (index, value) => {
-    const updatedAnswers = [
-      ...exercise.answers,
-    ];
-
-    updatedAnswers[index] = value;
-
-    setExercise({
-      ...exercise,
-      answers: updatedAnswers,
-    });
-  };
-
-  return (
-    <div className="modal-background">
-      <div className="add-modal quiz-create-modal">
-        <div className="modal-heading">
-          <div>
-            <h2>Add New Exercise</h2>
-
-            <p>Add an exercise to:</p>
-
-            <strong className="selected-section-name">
-              {section.title}
-            </strong>
-          </div>
-
-          <button
-            className="modal-close"
-            onClick={onClose}
-          >
-            ×
-          </button>
-        </div>
-
-        <div className="gold-section-notice">
-          If you select Quiz, you must provide
-          four answers and mark one as correct.
-        </div>
-
-        <form onSubmit={onAdd}>
-          <div className="form-field">
-            <label>Exercise Type</label>
-
-            <select
-              value={exercise.type}
-              onChange={(event) =>
-                setExercise({
-                  ...exercise,
-                  type: event.target.value,
-                })
-              }
-            >
-              <option value="standard">
-                Standard Exercise
-              </option>
-
-              <option value="quiz">
-                Quiz
-              </option>
-            </select>
-          </div>
-
-          <div className="form-field">
-            <label>Exercise Name</label>
-
-            <input
-              type="text"
-              value={exercise.title}
-              onChange={(event) =>
-                setExercise({
-                  ...exercise,
-                  title:
-                    event.target.value,
-                })
-              }
-              placeholder="e.g. Java Variables Quiz"
-            />
-          </div>
-
-          {isQuiz && (
-            <>
-              <div className="form-field">
-                <label>Quiz Question</label>
-
-                <textarea
-                  value={exercise.question}
-                  onChange={(event) =>
-                    setExercise({
-                      ...exercise,
-                      question:
-                        event.target.value,
-                    })
-                  }
-                  placeholder="Enter the question the learner must answer..."
-                />
-              </div>
-
-              <div className="quiz-answer-builder">
-                <h3>
-                  Four Answer Options
-                </h3>
-
-                <p>
-                  Enter all four answers and
-                  select the radio button next
-                  to the correct answer.
-                </p>
-
-                {exercise.answers.map(
-                  (answer, index) => (
-                    <div
-                      className="lecturer-answer-row"
-                      key={index}
-                    >
-                      <input
-                        type="radio"
-                        name="correct-answer-add"
-                        checked={
-                          Number(
-                            exercise.correctAnswer
-                          ) === index
-                        }
-                        onChange={() =>
-                          setExercise({
-                            ...exercise,
-                            correctAnswer:
-                              index,
-                          })
-                        }
-                      />
-
-                      <span className="answer-builder-letter">
-                        {String.fromCharCode(
-                          65 + index
-                        )}
-                      </span>
-
-                      <input
-                        type="text"
-                        value={answer}
-                        onChange={(event) =>
-                          updateAnswer(
-                            index,
-                            event.target
-                              .value
-                          )
-                        }
-                        placeholder={
-                          "Answer " +
-                          (index + 1)
-                        }
-                      />
-
-                      {Number(
-                        exercise.correctAnswer
-                      ) === index && (
-                        <span className="correct-marker">
-                          ✓ Correct
-                        </span>
-                      )}
-                    </div>
-                  )
-                )}
-              </div>
-            </>
-          )}
-
-          <div className="form-field">
-            <label>Description</label>
-
-            <textarea
-              value={exercise.description}
-              onChange={(event) =>
-                setExercise({
-                  ...exercise,
-                  description:
-                    event.target.value,
-                })
-              }
-              placeholder="Describe the exercise..."
-            />
-          </div>
-
-          <div className="form-field">
-            <label>Hint</label>
-
-            <textarea
-              value={exercise.hint}
-              onChange={(event) =>
-                setExercise({
-                  ...exercise,
-                  hint: event.target.value,
-                })
-              }
-              placeholder="Enter a helpful hint for students..."
-            />
-          </div>
-
-          <div className="form-field">
-            <label>XP Reward</label>
-
-            <input
-              type="number"
-              min="1"
-              max="100"
-              value={exercise.xp}
-              onChange={(event) =>
-                setExercise({
-                  ...exercise,
-                  xp: event.target.value,
-                })
-              }
-            />
-          </div>
-
-          <div className="modal-actions">
-            <button
-              type="button"
-              className="cancel-button"
-              onClick={onClose}
-            >
-              Cancel
-            </button>
-
-            <button
-              type="submit"
-              className="confirm-button"
-            >
-              Add Exercise
-            </button>
-          </div>
-        </form>
-      </div>
-    </div>
-  );
-}
-
-/* =========================================================
-   EDIT EXERCISE MODAL
-========================================================= */
-
-function EditExerciseModal({
-  exercise,
-  setExercise,
-  onClose,
-  onSave,
-}) {
-  const isQuiz =
-    exercise.type === "quiz";
-
-  const updateAnswer = (index, value) => {
-    const updatedAnswers = [
-      ...exercise.answers,
-    ];
-
-    updatedAnswers[index] = value;
-
-    setExercise({
-      ...exercise,
-      answers: updatedAnswers,
-    });
-  };
-
-  return (
-    <div className="modal-background">
-      <div className="add-modal quiz-create-modal">
-        <div className="modal-heading">
-          <div>
-            <h2>Edit Exercise</h2>
-
-            <p>
-              Change the exercise details.
-            </p>
-          </div>
-
-          <button
-            className="modal-close"
-            onClick={onClose}
-          >
-            ×
-          </button>
-        </div>
-
-        <form onSubmit={onSave}>
-          <div className="form-field">
-            <label>Exercise Type</label>
-
-            <select
-              value={
-                exercise.type ||
-                "standard"
-              }
-              onChange={(event) =>
-                setExercise({
-                  ...exercise,
-                  type: event.target.value,
-                  answers:
-                    event.target.value ===
-                    "quiz"
-                      ? exercise.answers &&
-                        exercise.answers
-                          .length === 4
-                        ? exercise.answers
-                        : [
-                            "",
-                            "",
-                            "",
-                            "",
-                          ]
-                      : exercise.answers,
-                })
-              }
-            >
-              <option value="standard">
-                Standard Exercise
-              </option>
-
-              <option value="quiz">
-                Quiz
-              </option>
-            </select>
-          </div>
-
-          <div className="form-field">
-            <label>Exercise Name</label>
-
-            <input
-              type="text"
-              value={exercise.title}
-              onChange={(event) =>
-                setExercise({
-                  ...exercise,
-                  title:
-                    event.target.value,
-                })
-              }
-            />
-          </div>
-
-          {isQuiz && (
-            <>
-              <div className="form-field">
-                <label>Quiz Question</label>
-
-                <textarea
-                  value={
-                    exercise.question ||
-                    ""
-                  }
-                  onChange={(event) =>
-                    setExercise({
-                      ...exercise,
-                      question:
-                        event.target.value,
-                    })
-                  }
-                  placeholder="Enter the quiz question..."
-                />
-              </div>
-
-              <div className="quiz-answer-builder">
-                <h3>
-                  Four Answer Options
-                </h3>
-
-                <p>
-                  Select the radio button
-                  beside the answer that is
-                  correct.
-                </p>
-
-                {exercise.answers.map(
-                  (answer, index) => (
-                    <div
-                      className="lecturer-answer-row"
-                      key={index}
-                    >
-                      <input
-                        type="radio"
-                        name="correct-answer-edit"
-                        checked={
-                          Number(
-                            exercise.correctAnswer
-                          ) === index
-                        }
-                        onChange={() =>
-                          setExercise({
-                            ...exercise,
-                            correctAnswer:
-                              index,
-                          })
-                        }
-                      />
-
-                      <span className="answer-builder-letter">
-                        {String.fromCharCode(
-                          65 + index
-                        )}
-                      </span>
-
-                      <input
-                        type="text"
-                        value={answer}
-                        onChange={(event) =>
-                          updateAnswer(
-                            index,
-                            event.target
-                              .value
-                          )
-                        }
-                        placeholder={
-                          "Answer " +
-                          (index + 1)
-                        }
-                      />
-
-                      {Number(
-                        exercise.correctAnswer
-                      ) === index && (
-                        <span className="correct-marker">
-                          ✓ Correct
-                        </span>
-                      )}
-                    </div>
-                  )
-                )}
-              </div>
-            </>
-          )}
-
-          <div className="form-field">
-            <label>Description</label>
-
-            <textarea
-              value={
-                exercise.description
-              }
-              onChange={(event) =>
-                setExercise({
-                  ...exercise,
-                  description:
-                    event.target.value,
-                })
-              }
-            />
-          </div>
-
-          <div className="form-field">
-            <label>Hint</label>
-
-            <textarea
-              value={exercise.hint}
-              onChange={(event) =>
-                setExercise({
-                  ...exercise,
-                  hint:
-                    event.target.value,
-                })
-              }
-            />
-          </div>
-
-          <div className="form-field">
-            <label>XP Reward</label>
-
-            <input
-              type="number"
-              min="1"
-              max="100"
-              value={exercise.xp}
-              onChange={(event) =>
-                setExercise({
-                  ...exercise,
-                  xp: event.target.value,
-                })
-              }
-            />
-          </div>
-
-          <div className="modal-actions">
-            <button
-              type="button"
-              className="cancel-button"
-              onClick={onClose}
-            >
-              Cancel
-            </button>
-
-            <button
-              type="submit"
-              className="confirm-button"
-            >
-              Save Changes
-            </button>
-          </div>
-        </form>
-      </div>
-    </div>
-  );
-}
-
-/* =========================================================
-   LEADERBOARD
-========================================================= */
-
-function LeaderboardPage({
-  username,
-  xp,
-  isLecturer,
-}) {
-  const students = [
-    {
-      rank: 1,
-      name: "Java Master",
-      xp: 1250,
-    },
-    {
-      rank: 2,
-      name: "Code Champion",
-      xp: 1100,
-    },
-    {
-      rank: 3,
-      name: "Java Expert",
-      xp: 950,
-    },
-  ];
-
-  if (!isLecturer) {
-    students.push({
-      rank: 4,
-      name: username,
-      xp: xp,
-      currentUser: true,
-    });
-  }
-
-  return (
-    <main className="leaderboard-container">
-      <div className="leaderboard-heading">
-        <h1>Leaderboard</h1>
-
-        <p>
-          Students are ranked according to
-          their XP.
-        </p>
-
-        {isLecturer && (
-          <p className="lecturer-leaderboard-note">
-            Lecturer accounts can view the
-            leaderboard but are not included in
-            the student rankings.
-          </p>
-        )}
-      </div>
-
-      <div className="leaderboard-card">
-        <div className="leaderboard-header-row">
-          <span>Rank</span>
-          <span>Student</span>
-          <span>XP</span>
-        </div>
-
-        {students.map((student) => (
-          <div
-            className={
-              "leaderboard-student-row " +
-              (student.currentUser
-                ? "current-user"
-                : "")
-            }
-            key={
-              student.rank +
-              "-" +
-              student.name
-            }
-          >
-            <span className="rank-number">
-              {student.rank}
-            </span>
-
-            <span className="student-name">
-              {student.name}
-
-              {student.currentUser && (
-                <small> You</small>
-              )}
-            </span>
-
-            <span className="student-xp">
-              {student.xp} XP
-            </span>
-          </div>
-        ))}
-      </div>
-    </main>
   );
 }
 
