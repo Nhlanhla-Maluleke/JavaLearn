@@ -98,19 +98,30 @@ System.out.println(numbers[0]);`,
 ];
 
 /*
-  Every quiz has:
-  - question
-  - answers: exactly 4 answers
-  - correctAnswer: index 0-3
+  Every lesson section has exactly 4 exercises, always in this order:
+    1. Quiz               (type: "quiz")
+    2. True or False      (type: "standard")
+    3. Fill in the Blank  (type: "fillBlank")
+    4. Identify the Error (type: "standard")
+
+  Quiz exercises have:
+  - question, answers (exactly 4), correctAnswer (index 0-3)
+
+  Fill in the Blank exercises have:
+  - code   : the snippet shown to the student, with ____ marking the blank
+  - answer : the expected word, letters only (checked case-insensitively)
+
+  XP is set so every lesson always adds up to exactly 100 XP
+  (20 + 20 + 30 + 30), matching the "100 XP" total shown per lesson.
 */
 const DEFAULT_EXERCISES = [
+  // ---------------- Lesson 1: Basics of Programming ----------------
   {
     id: 1,
     sectionId: 1,
     title: "Quiz",
     type: "quiz",
-    description:
-      "Test your understanding with multiple-choice questions.",
+    description: "Test your understanding with multiple-choice questions.",
     xp: 20,
     hint:
       "Read the question carefully and remember the basic Java concepts covered in this lesson.",
@@ -129,8 +140,7 @@ const DEFAULT_EXERCISES = [
     sectionId: 1,
     title: "True or False",
     type: "standard",
-    description:
-      "Test your knowledge with True or False questions.",
+    description: "Decide whether statements about Java basics are true or false.",
     xp: 20,
     hint:
       "Think about whether the statement follows the Java rules you learned in the lesson.",
@@ -139,31 +149,32 @@ const DEFAULT_EXERCISES = [
     id: 3,
     sectionId: 1,
     title: "Fill in the Blank",
-    type: "standard",
-    description:
-      "Complete the missing parts of Java code.",
+    type: "fillBlank",
+    description: "Complete the missing part of the Java code below.",
     xp: 30,
     hint:
-      "Look at the code around the blank and identify which Java keyword, variable, operator or value belongs there.",
+      "This is the method used to print a line of text followed by a new line.",
+    code: `System.out.____("Hello Java");`,
+    answer: "println",
   },
   {
     id: 4,
     sectionId: 1,
     title: "Identify the Error",
     type: "standard",
-    description:
-      "Find and correct errors in Java code.",
+    description: "Find and correct errors in Java code.",
     xp: 30,
     hint:
       "Check the code carefully for syntax errors, incorrect keywords, missing symbols and incorrect variable usage.",
   },
+
+  // ---------------- Lesson 2: Selection ----------------
   {
     id: 5,
     sectionId: 2,
     title: "Quiz",
     type: "quiz",
-    description:
-      "Test your understanding with multiple-choice questions.",
+    description: "Test your understanding with multiple-choice questions.",
     xp: 20,
     hint:
       "Java's && and || operators are short-circuit operators — the right-hand side is only evaluated if it is actually needed.",
@@ -177,21 +188,50 @@ if (x != 0 && (10 / x) > 1) {
 } else {
     System.out.println("no");
 }`,
-    answers: [
-      "yes",
-      "no",
-      "ArithmeticException is thrown",
-      "Compilation error",
-    ],
+    answers: ["yes", "no", "ArithmeticException is thrown", "Compilation error"],
     correctAnswer: 1,
   },
   {
     id: 6,
+    sectionId: 2,
+    title: "True or False",
+    type: "standard",
+    description: "Decide whether statements about if/else selection are true or false.",
+    xp: 20,
+    hint: "Remember that an if/else chain only ever runs one of its branches.",
+  },
+  {
+    id: 7,
+    sectionId: 2,
+    title: "Fill in the Blank",
+    type: "fillBlank",
+    description: "Complete the missing part of the Java code below.",
+    xp: 30,
+    hint: "This keyword introduces the branch that runs when the if condition is false.",
+    code: `if (score >= 50) {
+    System.out.println("Pass");
+} ____ {
+    System.out.println("Fail");
+}`,
+    answer: "else",
+  },
+  {
+    id: 8,
+    sectionId: 2,
+    title: "Identify the Error",
+    type: "standard",
+    description: "Find and correct errors in Java selection code.",
+    xp: 30,
+    hint: "Look closely at the condition syntax and the placement of curly braces.",
+  },
+
+  // ---------------- Lesson 3: Iteration ----------------
+  {
+    id: 9,
     sectionId: 3,
     title: "Quiz",
     type: "quiz",
-    description:
-      "Test your understanding with multiple-choice questions.",
+    description: "Test your understanding with multiple-choice questions.",
     xp: 20,
     hint:
       "The continue statement skips straight to the next loop iteration without running the rest of the loop body.",
@@ -206,21 +246,49 @@ for (int i = 1; i <= 5; i++) {
 }
 
 System.out.println(total);`,
-    answers: [
-      "9",
-      "15",
-      "6",
-      "Compilation error",
-    ],
+    answers: ["9", "15", "6", "Compilation error"],
     correctAnswer: 0,
   },
   {
-    id: 7,
+    id: 10,
+    sectionId: 3,
+    title: "True or False",
+    type: "standard",
+    description: "Decide whether statements about loops are true or false.",
+    xp: 20,
+    hint: "Think about how many times the loop body actually runs for each loop type.",
+  },
+  {
+    id: 11,
+    sectionId: 3,
+    title: "Fill in the Blank",
+    type: "fillBlank",
+    description: "Complete the missing part of the Java code below.",
+    xp: 30,
+    hint:
+      "This keyword starts a loop that has an initialiser, a condition, and an update all in one line.",
+    code: `____ (int i = 0; i < 10; i++) {
+    System.out.println(i);
+}`,
+    answer: "for",
+  },
+  {
+    id: 12,
+    sectionId: 3,
+    title: "Identify the Error",
+    type: "standard",
+    description: "Find and correct errors in Java loop code.",
+    xp: 30,
+    hint: "Check the loop's initialiser, condition and update statement carefully.",
+  },
+
+  // ---------------- Lesson 4: Strings ----------------
+  {
+    id: 13,
     sectionId: 4,
     title: "Quiz",
     type: "quiz",
-    description:
-      "Test your understanding with multiple-choice questions.",
+    description: "Test your understanding with multiple-choice questions.",
     xp: 20,
     hint:
       "== compares object references, while .equals() compares the actual character contents of two Strings.",
@@ -232,21 +300,48 @@ String b = new String("java");
 
 System.out.println(a == b);
 System.out.println(a.equals(b));`,
-    answers: [
-      "true then true",
-      "false then true",
-      "false then false",
-      "true then false",
-    ],
+    answers: ["true then true", "false then true", "false then false", "true then false"],
     correctAnswer: 1,
   },
   {
-    id: 8,
+    id: 14,
+    sectionId: 4,
+    title: "True or False",
+    type: "standard",
+    description: "Decide whether statements about Strings are true or false.",
+    xp: 20,
+    hint: "Remember that Strings in Java are immutable once created.",
+  },
+  {
+    id: 15,
+    sectionId: 4,
+    title: "Fill in the Blank",
+    type: "fillBlank",
+    description: "Complete the missing part of the Java code below.",
+    xp: 30,
+    hint: "This method returns how many characters are in a String.",
+    code: `String name = "Java";
+System.out.println(name.____());`,
+    answer: "length",
+  },
+  {
+    id: 16,
+    sectionId: 4,
+    title: "Identify the Error",
+    type: "standard",
+    description: "Find and correct errors in Java String code.",
+    xp: 30,
+    hint:
+      "Check whether Strings are being compared correctly and whether method names are spelled correctly.",
+  },
+
+  // ---------------- Lesson 5: Functions ----------------
+  {
+    id: 17,
     sectionId: 5,
     title: "Quiz",
     type: "quiz",
-    description:
-      "Test your understanding with multiple-choice questions.",
+    description: "Test your understanding with multiple-choice questions.",
     xp: 20,
     hint:
       "Java passes primitive parameters by value — the method receives a copy, so changes inside it don't affect the caller's variable.",
@@ -262,22 +357,49 @@ public static void main(String[] args) {
     update(num);
     System.out.println(num);
 }`,
-    answers: [
-      "5",
-      "15",
-      "10",
-      "Compilation error",
-    ],
+    answers: ["5", "15", "10", "Compilation error"],
     correctAnswer: 0,
   },
   {
-    id: 9,
+    id: 18,
+    sectionId: 5,
+    title: "True or False",
+    type: "standard",
+    description: "Decide whether statements about methods are true or false.",
+    xp: 20,
+    hint: "Think about what a method needs in its signature to send a value back to the caller.",
+  },
+  {
+    id: 19,
+    sectionId: 5,
+    title: "Fill in the Blank",
+    type: "fillBlank",
+    description: "Complete the missing part of the Java code below.",
+    xp: 30,
+    hint: "This keyword sends a value back to whatever called the method.",
+    code: `public static int add(int a, int b) {
+    ____ a + b;
+}`,
+    answer: "return",
+  },
+  {
+    id: 20,
+    sectionId: 5,
+    title: "Identify the Error",
+    type: "standard",
+    description: "Find and correct errors in Java method code.",
+    xp: 30,
+    hint: "Check the method's return type against what it actually returns.",
+  },
+
+  // ---------------- Lesson 6: Testing ----------------
+  {
+    id: 21,
     sectionId: 6,
     title: "Quiz",
     type: "quiz",
-    description:
-      "Test your understanding with multiple-choice questions.",
-    xp: 25,
+    description: "Test your understanding with multiple-choice questions.",
+    xp: 20,
     hint:
       "Statement coverage only guarantees every line has run at least once — it says nothing about every combination of inputs being tested.",
     question:
@@ -291,15 +413,46 @@ public static void main(String[] args) {
     correctAnswer: 1,
   },
   {
-    id: 10,
+    id: 22,
+    sectionId: 6,
+    title: "True or False",
+    type: "standard",
+    description: "Decide whether statements about testing are true or false.",
+    xp: 20,
+    hint: "Think about the difference between a test passing and a program actually being correct.",
+  },
+  {
+    id: 23,
+    sectionId: 6,
+    title: "Fill in the Blank",
+    type: "fillBlank",
+    description: "Complete the missing part of the Java code below.",
+    xp: 30,
+    hint: "This is the word that should appear when the test's expected result matches the actual result.",
+    code: `if (result == 15) {
+    System.out.println("Test ____");
+}`,
+    answer: "passed",
+  },
+  {
+    id: 24,
+    sectionId: 6,
+    title: "Identify the Error",
+    type: "standard",
+    description: "Find and correct errors in Java test code.",
+    xp: 30,
+    hint: "Check the comparison being used and whether the expected value is correct.",
+  },
+
+  // ---------------- Lesson 7: Arrays ----------------
+  {
+    id: 25,
     sectionId: 7,
     title: "Quiz",
     type: "quiz",
-    description:
-      "Test your understanding with multiple-choice questions.",
+    description: "Test your understanding with multiple-choice questions.",
     xp: 20,
-    hint:
-      "An array of length 5 has valid indices 0 through 4 only. Index 5 is one past the end.",
+    hint: "An array of length 5 has valid indices 0 through 4 only. Index 5 is one past the end.",
     question:
       `What happens when this code runs?
 
@@ -313,6 +466,36 @@ System.out.println(numbers[5]);`,
       "Compilation error",
     ],
     correctAnswer: 2,
+  },
+  {
+    id: 26,
+    sectionId: 7,
+    title: "True or False",
+    type: "standard",
+    description: "Decide whether statements about arrays are true or false.",
+    xp: 20,
+    hint: "Remember that array indices in Java always start at 0.",
+  },
+  {
+    id: 27,
+    sectionId: 7,
+    title: "Fill in the Blank",
+    type: "fillBlank",
+    description: "Complete the missing part of the Java code below.",
+    xp: 30,
+    hint: "This field tells you how many elements an array holds.",
+    code: `int[] numbers = {10, 20, 30};
+int total = numbers.____;`,
+    answer: "length",
+  },
+  {
+    id: 28,
+    sectionId: 7,
+    title: "Identify the Error",
+    type: "standard",
+    description: "Find and correct errors in Java array code.",
+    xp: 30,
+    hint: "Check the array's declared size against the indices being used.",
   },
 ];
 
@@ -343,30 +526,22 @@ function App() {
   const lessons = DEFAULT_LESSONS;
   const exercises = DEFAULT_EXERCISES;
 
-  const [lessonContentTab, setLessonContentTab] =
-    useState("Reading");
+  const [lessonContentTab, setLessonContentTab] = useState("Reading");
   const [lessonTab, setLessonTab] = useState("lessons");
 
   const [xp, setXp] = useState(0);
-  const [completedExercises, setCompletedExercises] =
-    useState({});
+  const [completedExercises, setCompletedExercises] = useState({});
 
   /*
     Quiz state
   */
-  const [selectedExercise, setSelectedExercise] =
-    useState(null);
-
-  const [quizAnswerStatus, setQuizAnswerStatus] =
-    useState(null);
-
-  const [selectedQuizAnswer, setSelectedQuizAnswer] =
-    useState(null);
+  const [selectedExercise, setSelectedExercise] = useState(null);
+  const [quizAnswerStatus, setQuizAnswerStatus] = useState(null);
+  const [selectedQuizAnswer, setSelectedQuizAnswer] = useState(null);
 
   const [profileOpen, setProfileOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
-  const [accountSettingsOpen, setAccountSettingsOpen] =
-    useState(false);
+  const [accountSettingsOpen, setAccountSettingsOpen] = useState(false);
   const [confirmation, setConfirmation] = useState(null);
 
   /* =========================================================
@@ -380,9 +555,7 @@ function App() {
 
     if (value.length > MAX_USERNAME_LENGTH) {
       setUsernameError(
-        "Username cannot be more than " +
-          MAX_USERNAME_LENGTH +
-          " characters."
+        "Username cannot be more than " + MAX_USERNAME_LENGTH + " characters."
       );
     } else {
       setUsernameError("");
@@ -394,14 +567,9 @@ function App() {
 
     setPassword(value);
 
-    if (
-      value.length > 0 &&
-      value.length < MIN_PASSWORD_LENGTH
-    ) {
+    if (value.length > 0 && value.length < MIN_PASSWORD_LENGTH) {
       setPasswordError(
-        "Password must be at least " +
-          MIN_PASSWORD_LENGTH +
-          " characters."
+        "Password must be at least " + MIN_PASSWORD_LENGTH + " characters."
       );
     } else {
       setPasswordError("");
@@ -418,9 +586,7 @@ function App() {
 
     if (username.length > MAX_USERNAME_LENGTH) {
       setUsernameError(
-        "Username cannot be more than " +
-          MAX_USERNAME_LENGTH +
-          " characters."
+        "Username cannot be more than " + MAX_USERNAME_LENGTH + " characters."
       );
       return;
     }
@@ -432,9 +598,7 @@ function App() {
 
     if (password.length < MIN_PASSWORD_LENGTH) {
       setPasswordError(
-        "Password must be at least " +
-          MIN_PASSWORD_LENGTH +
-          " characters."
+        "Password must be at least " + MIN_PASSWORD_LENGTH + " characters."
       );
       return;
     }
@@ -456,9 +620,7 @@ function App() {
 
     if (value.length > MAX_USERNAME_LENGTH) {
       setNewUsernameError(
-        "Username cannot be more than " +
-          MAX_USERNAME_LENGTH +
-          " characters."
+        "Username cannot be more than " + MAX_USERNAME_LENGTH + " characters."
       );
     } else {
       setNewUsernameError("");
@@ -470,23 +632,16 @@ function App() {
 
     setNewPassword(value);
 
-    if (
-      value.length > 0 &&
-      value.length < MIN_PASSWORD_LENGTH
-    ) {
+    if (value.length > 0 && value.length < MIN_PASSWORD_LENGTH) {
       setNewPasswordError(
-        "Password must be at least " +
-          MIN_PASSWORD_LENGTH +
-          " characters."
+        "Password must be at least " + MIN_PASSWORD_LENGTH + " characters."
       );
     } else {
       setNewPasswordError("");
     }
 
     if (confirmPassword && value !== confirmPassword) {
-      setConfirmPasswordError(
-        "Passwords do not match."
-      );
+      setConfirmPasswordError("Passwords do not match.");
     } else {
       setConfirmPasswordError("");
     }
@@ -497,13 +652,8 @@ function App() {
 
     setConfirmPassword(value);
 
-    if (
-      value.length > 0 &&
-      value !== newPassword
-    ) {
-      setConfirmPasswordError(
-        "Passwords do not match."
-      );
+    if (value.length > 0 && value !== newPassword) {
+      setConfirmPasswordError("Passwords do not match.");
     } else {
       setConfirmPasswordError("");
     }
@@ -535,9 +685,7 @@ function App() {
 
     if (newUsername.length > MAX_USERNAME_LENGTH) {
       setNewUsernameError(
-        "Username cannot be more than " +
-          MAX_USERNAME_LENGTH +
-          " characters."
+        "Username cannot be more than " + MAX_USERNAME_LENGTH + " characters."
       );
       return;
     }
@@ -549,24 +697,18 @@ function App() {
 
     if (newPassword.length < MIN_PASSWORD_LENGTH) {
       setNewPasswordError(
-        "Password must be at least " +
-          MIN_PASSWORD_LENGTH +
-          " characters."
+        "Password must be at least " + MIN_PASSWORD_LENGTH + " characters."
       );
       return;
     }
 
     if (!confirmPassword) {
-      setConfirmPasswordError(
-        "Please confirm your password."
-      );
+      setConfirmPasswordError("Please confirm your password.");
       return;
     }
 
     if (confirmPassword !== newPassword) {
-      setConfirmPasswordError(
-        "Passwords do not match."
-      );
+      setConfirmPasswordError("Passwords do not match.");
       return;
     }
 
@@ -630,30 +772,19 @@ function App() {
       return;
     }
 
-    const alreadyCompleted =
-      completedExercises[selectedLesson.id] || [];
+    const alreadyCompleted = completedExercises[selectedLesson.id] || [];
 
     // Once this quiz has already been completed correctly,
     // ignore further clicks so a solved quiz can't be re-triggered.
-    if (
-      alreadyCompleted.includes(
-        selectedExercise.id
-      )
-    ) {
+    if (alreadyCompleted.includes(selectedExercise.id)) {
       return;
     }
 
     setSelectedQuizAnswer(answerIndex);
 
-    if (
-      answerIndex ===
-      Number(selectedExercise.correctAnswer)
-    ) {
+    if (answerIndex === Number(selectedExercise.correctAnswer)) {
       setQuizAnswerStatus("correct");
-
-      completeExercise(
-        selectedExercise.id
-      );
+      completeExercise(selectedExercise.id);
     } else {
       // Wrong pick: show the incorrect state, but leave the quiz
       // open and every answer clickable so the learner can try again.
@@ -720,6 +851,9 @@ function App() {
 
   /* =========================================================
      COMPLETE EXERCISE
+     Shared by: standard "Complete" button, correct quiz answers,
+     and correct Fill in the Blank submissions. Guards against
+     double-crediting XP if something is already marked done.
   ========================================================= */
 
   const completeExercise = (exerciseId) => {
@@ -728,33 +862,24 @@ function App() {
     }
 
     const key = selectedLesson.id;
-    const currentProgress =
-      completedExercises[key] || [];
+    const currentProgress = completedExercises[key] || [];
 
     if (currentProgress.includes(exerciseId)) {
       return;
     }
 
-    const updatedProgress = [
-      ...currentProgress,
-      exerciseId,
-    ];
+    const updatedProgress = [...currentProgress, exerciseId];
 
     setCompletedExercises((previous) => ({
       ...previous,
       [key]: updatedProgress,
     }));
 
-    const exercise = exercises.find(
-      (item) => item.id === exerciseId
-    );
+    const exercise = exercises.find((item) => item.id === exerciseId);
 
     if (exercise) {
       setXp((previous) =>
-        Math.min(
-          previous + Number(exercise.xp),
-          lessons.length * 100
-        )
+        Math.min(previous + Number(exercise.xp), lessons.length * 100)
       );
     }
   };
@@ -799,10 +924,7 @@ function App() {
       return;
     }
 
-    if (
-      confirmation.type === "logout" ||
-      confirmation.type === "disable"
-    ) {
+    if (confirmation.type === "logout" || confirmation.type === "disable") {
       setLoggedIn(false);
       setSelectedLesson(null);
       setSelectedExercise(null);
@@ -844,24 +966,14 @@ function App() {
           setDarkMode={setDarkMode}
           newUsername={newUsername}
           newUsernameError={newUsernameError}
-          handleNewUsernameChange={
-            handleNewUsernameChange
-          }
+          handleNewUsernameChange={handleNewUsernameChange}
           newPassword={newPassword}
           newPasswordError={newPasswordError}
-          handleNewPasswordChange={
-            handleNewPasswordChange
-          }
+          handleNewPasswordChange={handleNewPasswordChange}
           confirmPassword={confirmPassword}
-          confirmPasswordError={
-            confirmPasswordError
-          }
-          handleConfirmPasswordChange={
-            handleConfirmPasswordChange
-          }
-          handleCreateAccount={
-            handleCreateAccount
-          }
+          confirmPasswordError={confirmPasswordError}
+          handleConfirmPasswordChange={handleConfirmPasswordChange}
+          handleCreateAccount={handleCreateAccount}
           onBackToLogin={goToLoginPage}
         />
       );
@@ -875,12 +987,8 @@ function App() {
         password={password}
         usernameError={usernameError}
         passwordError={passwordError}
-        handleUsernameChange={
-          handleUsernameChange
-        }
-        handlePasswordChange={
-          handlePasswordChange
-        }
+        handleUsernameChange={handleUsernameChange}
+        handlePasswordChange={handlePasswordChange}
         handleLogin={handleLogin}
         onCreateAccount={goToCreateAccount}
       />
@@ -892,27 +1000,11 @@ function App() {
   ========================================================= */
 
   return (
-    <div
-      className={
-        "app " +
-        (darkMode
-          ? "dark-mode"
-          : "light-mode")
-      }
-    >
-      <Header
-        username={username}
-        xp={xp}
-        onBack={goBack}
-        onProfile={openProfile}
-      />
+    <div className={"app " + (darkMode ? "dark-mode" : "light-mode")}>
+      <Header username={username} xp={xp} onBack={goBack} onProfile={openProfile} />
 
       {profileOpen && (
-        <ProfilePanel
-          username={username}
-          xp={xp}
-          onSettings={openSettings}
-        />
+        <ProfilePanel username={username} xp={xp} onSettings={openSettings} />
       )}
 
       {settingsOpen && (
@@ -920,31 +1012,18 @@ function App() {
           darkMode={darkMode}
           setDarkMode={setDarkMode}
           onBack={goBack}
-          onAccountSettings={
-            openAccountSettings
-          }
+          onAccountSettings={openAccountSettings}
           onLogout={requestLogout}
         />
       )}
 
       {accountSettingsOpen && (
-        <AccountSettings
-          onBack={goBack}
-          onDisable={requestDisable}
-          onDelete={requestDelete}
-        />
+        <AccountSettings onBack={goBack} onDisable={requestDisable} onDelete={requestDelete} />
       )}
 
-      {!profileOpen &&
-        !settingsOpen &&
-        !accountSettingsOpen &&
-        currentPage === "home" && (
-          <HomePage
-            lessons={lessons}
-            xp={xp}
-            onLesson={openLesson}
-          />
-        )}
+      {!profileOpen && !settingsOpen && !accountSettingsOpen && currentPage === "home" && (
+        <HomePage lessons={lessons} xp={xp} onLesson={openLesson} />
+      )}
 
       {!profileOpen &&
         !settingsOpen &&
@@ -955,42 +1034,22 @@ function App() {
             <LessonPage
               lesson={selectedLesson}
               exercises={exercises}
-              completedExercises={
-                completedExercises[
-                  selectedLesson.id
-                ] || []
-              }
+              completedExercises={completedExercises[selectedLesson.id] || []}
               lessonTab={lessonTab}
               setLessonTab={setLessonTab}
-              lessonContentTab={
-                lessonContentTab
-              }
-              setLessonContentTab={
-                setLessonContentTab
-              }
-              isExerciseUnlocked={
-                isExerciseUnlocked
-              }
-              onCompleteExercise={
-                completeExercise
-              }
-              onOpenExercise={
-                openExercise
-              }
+              lessonContentTab={lessonContentTab}
+              setLessonContentTab={setLessonContentTab}
+              isExerciseUnlocked={isExerciseUnlocked}
+              onCompleteExercise={completeExercise}
+              onOpenExercise={openExercise}
             />
 
             {selectedExercise && (
               <QuizModal
                 exercise={selectedExercise}
-                selectedAnswer={
-                  selectedQuizAnswer
-                }
-                answerStatus={
-                  quizAnswerStatus
-                }
-                onAnswer={
-                  handleQuizAnswer
-                }
+                selectedAnswer={selectedQuizAnswer}
+                answerStatus={quizAnswerStatus}
+                onAnswer={handleQuizAnswer}
                 onClose={closeExercise}
               />
             )}
@@ -1001,9 +1060,7 @@ function App() {
         <ConfirmationModal
           title={confirmation.title}
           message={confirmation.message}
-          onCancel={() =>
-            setConfirmation(null)
-          }
+          onCancel={() => setConfirmation(null)}
           onConfirm={confirmAction}
         />
       )}
@@ -1028,104 +1085,62 @@ function LoginPage({
   onCreateAccount,
 }) {
   return (
-    <div
-      className={
-        "app login-page " +
-        (darkMode
-          ? "dark-mode"
-          : "light-mode")
-      }
-    >
-      <button
-        className="theme-toggle login-theme-toggle"
-        onClick={() =>
-          setDarkMode(!darkMode)
-        }
-      >
+    <div className={"app login-page " + (darkMode ? "dark-mode" : "light-mode")}>
+      <button className="theme-toggle login-theme-toggle" onClick={() => setDarkMode(!darkMode)}>
         {darkMode ? "☀ Light" : "☾ Dark"}
       </button>
 
       <div className="floating-code">
-        {Array.from({ length: 7 }).map(
-          (_, index) => (
-            <span key={index}>
-              System.out.println(Ctrl_Alt_Elite);
-            </span>
-          )
-        )}
+        {Array.from({ length: 7 }).map((_, index) => (
+          <span key={index}>System.out.println(Ctrl_Alt_Elite);</span>
+        ))}
       </div>
 
       <div className="login-card">
         <h1>Java Learning</h1>
 
-        <p className="login-description">
-          Learn Java, complete exercises and
-          earn XP.
-        </p>
+        <p className="login-description">Learn Java, complete exercises and earn XP.</p>
 
         <form onSubmit={handleLogin}>
           <div className="input-group">
             <div className="input-label-row">
               <label>Username</label>
-              <span className="field-hint">
-                Max 15 characters
-              </span>
+              <span className="field-hint">Max 15 characters</span>
             </div>
 
             <input
               type="text"
               value={username}
               maxLength={16}
-              onChange={
-                handleUsernameChange
-              }
+              onChange={handleUsernameChange}
               placeholder="Enter username"
             />
 
-            {usernameError && (
-              <p className="username-error">
-                {usernameError}
-              </p>
-            )}
+            {usernameError && <p className="username-error">{usernameError}</p>}
           </div>
 
           <div className="input-group">
             <div className="input-label-row">
               <label>Password</label>
-              <span className="field-hint">
-                Min 4 characters
-              </span>
+              <span className="field-hint">Min 4 characters</span>
             </div>
 
             <input
               type="password"
               value={password}
-              onChange={
-                handlePasswordChange
-              }
+              onChange={handlePasswordChange}
               placeholder="Enter password"
             />
 
-            {passwordError && (
-              <p className="username-error">
-                {passwordError}
-              </p>
-            )}
+            {passwordError && <p className="username-error">{passwordError}</p>}
           </div>
 
-          <button
-            type="submit"
-            className="main-login-button"
-          >
+          <button type="submit" className="main-login-button">
             Login
           </button>
         </form>
 
-        <button
-          type="button"
-          className="create-account-button"
-          onClick={onCreateAccount}
-        >
+        <button type="button" className="create-account-button" onClick={onCreateAccount}>
           Create Account
         </button>
       </div>
@@ -1153,130 +1168,78 @@ function CreateAccountPage({
   onBackToLogin,
 }) {
   return (
-    <div
-      className={
-        "app login-page " +
-        (darkMode
-          ? "dark-mode"
-          : "light-mode")
-      }
-    >
-      <button
-        className="theme-toggle login-theme-toggle"
-        onClick={() =>
-          setDarkMode(!darkMode)
-        }
-      >
+    <div className={"app login-page " + (darkMode ? "dark-mode" : "light-mode")}>
+      <button className="theme-toggle login-theme-toggle" onClick={() => setDarkMode(!darkMode)}>
         {darkMode ? "☀ Light" : "☾ Dark"}
       </button>
 
       <div className="floating-code">
-        {Array.from({ length: 7 }).map(
-          (_, index) => (
-            <span key={index}>
-              System.out.println(Ctrl_Alt_Elite);
-            </span>
-          )
-        )}
+        {Array.from({ length: 7 }).map((_, index) => (
+          <span key={index}>System.out.println(Ctrl_Alt_Elite);</span>
+        ))}
       </div>
 
       <div className="login-card">
         <h1>Create Account</h1>
 
-        <p className="login-description">
-          Set up a new account to start learning
-          Java.
-        </p>
+        <p className="login-description">Set up a new account to start learning Java.</p>
 
-        <form
-          onSubmit={handleCreateAccount}
-        >
+        <form onSubmit={handleCreateAccount}>
           <div className="input-group">
             <div className="input-label-row">
               <label>Username</label>
-              <span className="field-hint">
-                Max 15 characters
-              </span>
+              <span className="field-hint">Max 15 characters</span>
             </div>
 
             <input
               type="text"
               value={newUsername}
               maxLength={16}
-              onChange={
-                handleNewUsernameChange
-              }
+              onChange={handleNewUsernameChange}
               placeholder="Choose a username"
             />
 
-            {newUsernameError && (
-              <p className="username-error">
-                {newUsernameError}
-              </p>
-            )}
+            {newUsernameError && <p className="username-error">{newUsernameError}</p>}
           </div>
 
           <div className="input-group">
             <div className="input-label-row">
               <label>Create Password</label>
-              <span className="field-hint">
-                Min 4 characters
-              </span>
+              <span className="field-hint">Min 4 characters</span>
             </div>
 
             <input
               type="password"
               value={newPassword}
-              onChange={
-                handleNewPasswordChange
-              }
+              onChange={handleNewPasswordChange}
               placeholder="Create a password"
             />
 
-            {newPasswordError && (
-              <p className="username-error">
-                {newPasswordError}
-              </p>
-            )}
+            {newPasswordError && <p className="username-error">{newPasswordError}</p>}
           </div>
 
           <div className="input-group">
             <div className="input-label-row">
               <label>Confirm Password</label>
-              <span className="field-hint">
-                Must match
-              </span>
+              <span className="field-hint">Must match</span>
             </div>
 
             <input
               type="password"
               value={confirmPassword}
-              onChange={
-                handleConfirmPasswordChange
-              }
+              onChange={handleConfirmPasswordChange}
               placeholder="Re-enter your password"
             />
 
-            {confirmPasswordError && (
-              <p className="username-error">
-                {confirmPasswordError}
-              </p>
-            )}
+            {confirmPasswordError && <p className="username-error">{confirmPasswordError}</p>}
           </div>
 
-          <button
-            type="submit"
-            className="main-login-button"
-          >
+          <button type="submit" className="main-login-button">
             Create Account
           </button>
         </form>
 
-        <button
-          type="button"
-          className="create-account-button"
-          onClick={onBackToLogin}
-        >
+        <button type="button" className="create-account-button" onClick={onBackToLogin}>
           Back to Login
         </button>
       </div>
@@ -1288,24 +1251,14 @@ function CreateAccountPage({
    HEADER
 ========================================================= */
 
-function Header({
-  username,
-  xp,
-  onBack,
-  onProfile,
-}) {
+function Header({ username, xp, onBack, onProfile }) {
   return (
     <header className="top-header">
-      <button
-        className="back-button"
-        onClick={onBack}
-      >
+      <button className="back-button" onClick={onBack}>
         ← Back
       </button>
 
-      <div className="header-center-title">
-        Java Learning
-      </div>
+      <div className="header-center-title">Java Learning</div>
 
       <div className="header-actions">
         <div className="user-xp-display">
@@ -1313,16 +1266,9 @@ function Header({
           <span>{xp} XP</span>
         </div>
 
-        <button
-          className="profile-button"
-          onClick={onProfile}
-        >
-          <span className="person-icon">
-            ●
-          </span>
-          <span className="person-body">
-            ◢
-          </span>
+        <button className="profile-button" onClick={onProfile}>
+          <span className="person-icon">●</span>
+          <span className="person-body">◢</span>
         </button>
       </div>
     </header>
@@ -1333,28 +1279,18 @@ function Header({
    HOME
 ========================================================= */
 
-function HomePage({
-  lessons,
-  xp,
-  onLesson,
-}) {
+function HomePage({ lessons, xp, onLesson }) {
   return (
     <main className="home-container">
       <div className="home-top-section">
         <div>
-          <h1 className="page-title">
-            Java Learning
-          </h1>
-
-          <p className="page-subtitle">
-            Choose a lesson to begin learning.
-          </p>
+          <h1 className="page-title">Java Learning</h1>
+          <p className="page-subtitle">Choose a lesson to begin learning.</p>
         </div>
       </div>
 
       <div className="xp-summary">
         <span>Your Progress</span>
-
         <strong>
           {xp} / {lessons.length * 100} XP
         </strong>
@@ -1363,25 +1299,12 @@ function HomePage({
       <div className="lesson-sequence">
         {lessons.map((lesson, index) => (
           <React.Fragment key={lesson.id}>
-            <button
-              className="lesson-gold-box"
-              onClick={() =>
-                onLesson(lesson)
-              }
-            >
-              <span className="lesson-number">
-                {index + 1}
-              </span>
-
-              <span className="lesson-name">
-                {lesson.title}
-              </span>
+            <button className="lesson-gold-box" onClick={() => onLesson(lesson)}>
+              <span className="lesson-number">{index + 1}</span>
+              <span className="lesson-name">{lesson.title}</span>
             </button>
 
-            {index <
-              lessons.length - 1 && (
-              <div className="sequence-line" />
-            )}
+            {index < lessons.length - 1 && <div className="sequence-line" />}
           </React.Fragment>
         ))}
       </div>
@@ -1405,33 +1328,21 @@ function LessonPage({
   onCompleteExercise,
   onOpenExercise,
 }) {
-  const sectionExercises =
-    exercises.filter(
-      (exercise) =>
-        exercise.sectionId === lesson.id
-    );
+  const sectionExercises = exercises.filter(
+    (exercise) => exercise.sectionId === lesson.id
+  );
 
   return (
     <main className="lesson-container">
       <div className="lesson-header">
         <h1>{lesson.title}</h1>
-
-        <p>
-          Complete the exercises to earn XP from
-          this lesson.
-        </p>
+        <p>Complete the exercises to earn XP from this lesson.</p>
       </div>
 
       <div className="lesson-main-tabs">
         <button
-          className={
-            lessonTab === "lessons"
-              ? "lesson-main-tab active"
-              : "lesson-main-tab"
-          }
-          onClick={() =>
-            setLessonTab("lessons")
-          }
+          className={lessonTab === "lessons" ? "lesson-main-tab active" : "lesson-main-tab"}
+          onClick={() => setLessonTab("lessons")}
         >
           Lessons
         </button>
@@ -1439,13 +1350,9 @@ function LessonPage({
         <div className="challenge-tab-wrapper">
           <button
             className={
-              lessonTab === "exercises"
-                ? "lesson-main-tab active"
-                : "lesson-main-tab"
+              lessonTab === "exercises" ? "lesson-main-tab active" : "lesson-main-tab"
             }
-            onClick={() =>
-              setLessonTab("exercises")
-            }
+            onClick={() => setLessonTab("exercises")}
           >
             Exercises
           </button>
@@ -1456,24 +1363,16 @@ function LessonPage({
         <LessonsSection
           lesson={lesson}
           contentTab={lessonContentTab}
-          setContentTab={
-            setLessonContentTab
-          }
+          setContentTab={setLessonContentTab}
         />
       )}
 
       {lessonTab === "exercises" && (
         <ExercisesSection
           exercises={sectionExercises}
-          completedExercises={
-            completedExercises
-          }
-          isExerciseUnlocked={
-            isExerciseUnlocked
-          }
-          onCompleteExercise={
-            onCompleteExercise
-          }
+          completedExercises={completedExercises}
+          isExerciseUnlocked={isExerciseUnlocked}
+          onCompleteExercise={onCompleteExercise}
           onOpenExercise={onOpenExercise}
         />
       )}
@@ -1485,51 +1384,29 @@ function LessonPage({
    LESSON CONTENT
 ========================================================= */
 
-function LessonsSection({
-  lesson,
-  contentTab,
-  setContentTab,
-}) {
+function LessonsSection({ lesson, contentTab, setContentTab }) {
   return (
     <section className="lessons-section">
       <div className="content-dropdown-tabs">
         <button
-          className={
-            contentTab === "Reading"
-              ? "content-dropdown active"
-              : "content-dropdown"
-          }
-          onClick={() =>
-            setContentTab("Reading")
-          }
+          className={contentTab === "Reading" ? "content-dropdown active" : "content-dropdown"}
+          onClick={() => setContentTab("Reading")}
         >
           Reading
           <span>⌄</span>
         </button>
 
         <button
-          className={
-            contentTab === "Video"
-              ? "content-dropdown active"
-              : "content-dropdown"
-          }
-          onClick={() =>
-            setContentTab("Video")
-          }
+          className={contentTab === "Video" ? "content-dropdown active" : "content-dropdown"}
+          onClick={() => setContentTab("Video")}
         >
           Video
           <span>⌄</span>
         </button>
 
         <button
-          className={
-            contentTab === "Examples"
-              ? "content-dropdown active"
-              : "content-dropdown"
-          }
-          onClick={() =>
-            setContentTab("Examples")
-          }
+          className={contentTab === "Examples" ? "content-dropdown active" : "content-dropdown"}
+          onClick={() => setContentTab("Examples")}
         >
           Examples
         </button>
@@ -1543,16 +1420,10 @@ function LessonsSection({
             {lesson.readingPdfUrl ? (
               <div className="pdf-reading-container">
                 <div className="pdf-reading-toolbar">
-                  <span>
-                    📄{" "}
-                    {lesson.readingPdfName ||
-                      "Reading.pdf"}
-                  </span>
+                  <span>📄 {lesson.readingPdfName || "Reading.pdf"}</span>
 
                   <a
-                    href={
-                      lesson.readingPdfUrl
-                    }
+                    href={lesson.readingPdfUrl}
                     target="_blank"
                     rel="noreferrer"
                     className="video-link"
@@ -1561,13 +1432,7 @@ function LessonsSection({
                   </a>
                 </div>
 
-                <iframe
-                  src={
-                    lesson.readingPdfUrl
-                  }
-                  title="Lesson reading PDF"
-                  className="pdf-viewer"
-                />
+                <iframe src={lesson.readingPdfUrl} title="Lesson reading PDF" className="pdf-viewer" />
               </div>
             ) : (
               <p>{lesson.reading}</p>
@@ -1577,29 +1442,11 @@ function LessonsSection({
               <h3>What you will learn</h3>
 
               <ul>
-                <li>
-                  Understand the main
-                  concepts.
-                </li>
-
-                <li>
-                  Learn how the concepts work
-                  in Java.
-                </li>
-
-                <li>
-                  Apply the concepts to
-                  programming problems.
-                </li>
-
-                <li>
-                  Recognise common programming
-                  mistakes.
-                </li>
-
-                <li>
-                  Prepare for the exercises.
-                </li>
+                <li>Understand the main concepts.</li>
+                <li>Learn how the concepts work in Java.</li>
+                <li>Apply the concepts to programming problems.</li>
+                <li>Recognise common programming mistakes.</li>
+                <li>Prepare for the exercises.</li>
               </ul>
             </div>
           </>
@@ -1613,24 +1460,14 @@ function LessonsSection({
               <div className="video-link-container">
                 <p>Video available:</p>
 
-                <a
-                  href={lesson.video}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="video-link"
-                >
+                <a href={lesson.video} target="_blank" rel="noreferrer" className="video-link">
                   Open Lesson Video
                 </a>
               </div>
             ) : (
               <div className="video-placeholder">
-                <div className="video-play">
-                  ▶
-                </div>
-
-                <span>
-                  No video has been added yet.
-                </span>
+                <div className="video-play">▶</div>
+                <span>No video has been added yet.</span>
               </div>
             )}
           </>
@@ -1639,14 +1476,8 @@ function LessonsSection({
         {contentTab === "Examples" && (
           <>
             <h2>Examples</h2>
-
-            <p>
-              Study the Java example below:
-            </p>
-
-            <pre className="java-code">
-              {lesson.examples}
-            </pre>
+            <p>Study the Java example below:</p>
+            <pre className="java-code">{lesson.examples}</pre>
           </>
         )}
       </div>
@@ -1669,66 +1500,40 @@ function ExercisesSection({
     <section className="challenges-section">
       <div className="challenge-introduction">
         <h2>Exercises</h2>
-
-        <p>
-          All exercises are open and
-          available from the beginning of
-          the lesson.
-        </p>
-
-        <p>
-          Complete the exercises in any
-          order you choose and earn XP.
-        </p>
+        <p>All exercises are open and available from the beginning of the lesson.</p>
+        <p>Complete the exercises in any order you choose and earn XP.</p>
       </div>
 
       <div className="challenge-list">
         {exercises.length === 0 && (
           <div className="lesson-content-card">
             <h3>No exercises yet</h3>
-
-            <p>
-              There are no exercises in this
-              section yet.
-            </p>
+            <p>There are no exercises in this section yet.</p>
           </div>
         )}
 
-        {exercises.map((exercise) => {
-          const unlocked =
-            isExerciseUnlocked(
-              exercise.id
-            );
-
-          const completed =
-            completedExercises.includes(
-              exercise.id
-            );
+        {exercises.map((exercise, index) => {
+          const unlocked = isExerciseUnlocked(exercise.id);
+          const completed = completedExercises.includes(exercise.id);
 
           return (
             <ExerciseCard
               key={exercise.id}
               exercise={exercise}
+              // Exercises are numbered 1-4 within their own section,
+              // not by the exercise's globally unique id.
+              displayNumber={index + 1}
               unlocked={unlocked}
               completed={completed}
-              onComplete={() =>
-                onCompleteExercise(
-                  exercise.id
-                )
-              }
-              onOpen={() =>
-                onOpenExercise(exercise)
-              }
+              onComplete={() => onCompleteExercise(exercise.id)}
+              onOpen={() => onOpenExercise(exercise)}
             />
           );
         })}
       </div>
 
       <div className="lesson-xp-total">
-        <span>
-          Standard XP from one lesson
-        </span>
-
+        <span>Standard XP from one lesson</span>
         <strong>100 XP</strong>
       </div>
     </section>
@@ -1739,34 +1544,21 @@ function ExercisesSection({
    EXERCISE CARD
 ========================================================= */
 
-function ExerciseCard({
-  exercise,
-  unlocked,
-  completed,
-  onComplete,
-  onOpen,
-}) {
-  const [hintVisible, setHintVisible] =
-    useState(false);
+function ExerciseCard({ exercise, displayNumber, completed, onComplete, onOpen }) {
+  const [hintVisible, setHintVisible] = useState(false);
 
-  const isQuiz =
-    exercise.type === "quiz";
+  const isQuiz = exercise.type === "quiz";
+  const isFillBlank = exercise.type === "fillBlank";
 
   return (
     <div
       className={
         "challenge-card " +
-        (completed
-          ? "challenge-completed"
-          : "") +
-        (isQuiz
-          ? " quiz-clickable"
-          : "")
+        (completed ? "challenge-completed" : "") +
+        (isQuiz ? " quiz-clickable" : "")
       }
     >
-      <div className="challenge-number">
-        {exercise.id}
-      </div>
+      <div className="challenge-number">{displayNumber}</div>
 
       <div
         className="challenge-details"
@@ -1777,65 +1569,44 @@ function ExerciseCard({
         }}
       >
         <h3>{exercise.title}</h3>
-
         <p>{exercise.description}</p>
 
-        {isQuiz && (
-          <span className="quiz-open-message">
-            Click to open Quiz →
-          </span>
-        )}
+        {isQuiz && <span className="quiz-open-message">Click to open Quiz →</span>}
 
-        <span className="challenge-xp">
-          +{exercise.xp} XP
-        </span>
+        <span className="challenge-xp">+{exercise.xp} XP</span>
 
         {hintVisible && (
           <div className="challenge-hint">
             <strong>💡 Hint</strong>
-
             <p>
               {exercise.hint ||
                 "Review the lesson material carefully and try to identify the key concept being tested."}
             </p>
           </div>
         )}
+
+        {isFillBlank && (
+          <FillBlankExercise exercise={exercise} completed={completed} onComplete={onComplete} />
+        )}
       </div>
 
       <div className="challenge-actions">
         <button
           className="challenge-hint-button"
-          onClick={() =>
-            setHintVisible(
-              (previous) => !previous
-            )
-          }
+          onClick={() => setHintVisible((previous) => !previous)}
         >
-          {hintVisible
-            ? "Hide Hint"
-            : "💡 Hint"}
+          {hintVisible ? "Hide Hint" : "💡 Hint"}
         </button>
 
-        {!isQuiz && (
-          <button
-            className="challenge-action"
-            disabled={completed}
-            onClick={onComplete}
-          >
-            {completed
-              ? "Completed"
-              : "Complete"}
+        {!isQuiz && !isFillBlank && (
+          <button className="challenge-action" disabled={completed} onClick={onComplete}>
+            {completed ? "Completed" : "Complete"}
           </button>
         )}
 
         {isQuiz && (
-          <button
-            className="challenge-action quiz-open-button"
-            onClick={onOpen}
-          >
-            {completed
-              ? "Completed"
-              : "Open Quiz"}
+          <button className="challenge-action quiz-open-button" onClick={onOpen}>
+            {completed ? "Completed" : "Open Quiz"}
           </button>
         )}
       </div>
@@ -1844,16 +1615,109 @@ function ExerciseCard({
 }
 
 /* =========================================================
+   FILL IN THE BLANK
+
+   Requirements this component enforces:
+   - The student must type in a real text box (not just click a button).
+   - Only letters (a-z, A-Z) can ever end up in the box — anything else
+     typed (digits, symbols, spaces) is stripped out immediately.
+   - Pressing Enter does NOT submit the answer. The input isn't wrapped
+     in a <form>, and Enter is explicitly prevented in onKeyDown, so the
+     only way to submit is clicking the Submit button.
+   - Once answered correctly, the box locks so XP can't be farmed by
+     resubmitting.
+========================================================= */
+
+function FillBlankExercise({ exercise, completed, onComplete }) {
+  const [answer, setAnswer] = useState("");
+  const [status, setStatus] = useState(null); // null | "correct" | "incorrect"
+
+  const isLocked = completed || status === "correct";
+
+  const handleChange = (event) => {
+    // Strip anything that isn't a letter as the user types, so the
+    // field can never contain digits, punctuation or spaces.
+    const lettersOnly = event.target.value.replace(/[^a-zA-Z]/g, "");
+    setAnswer(lettersOnly);
+
+    // Let the student try again after a wrong guess without a stuck
+    // error message once they start editing the answer.
+    if (status === "incorrect") {
+      setStatus(null);
+    }
+  };
+
+  const handleKeyDown = (event) => {
+    if (event.key === "Enter") {
+      // Block the Enter key from doing anything at all — submission is
+      // only ever possible via an explicit click on the Submit button.
+      event.preventDefault();
+    }
+  };
+
+  const handleSubmit = () => {
+    if (isLocked) {
+      return;
+    }
+
+    const trimmedAnswer = answer.trim();
+
+    if (!trimmedAnswer) {
+      return;
+    }
+
+    const isCorrect = trimmedAnswer.toLowerCase() === exercise.answer.toLowerCase();
+
+    if (isCorrect) {
+      setStatus("correct");
+      onComplete();
+    } else {
+      setStatus("incorrect");
+    }
+  };
+
+  return (
+    <div className="fill-blank-box">
+      <pre className="fill-blank-code">{exercise.code}</pre>
+
+      <div className="fill-blank-input-row">
+        <input
+          type="text"
+          className="fill-blank-input"
+          value={answer}
+          onChange={handleChange}
+          onKeyDown={handleKeyDown}
+          disabled={isLocked}
+          placeholder="Type your answer (letters only)"
+          aria-label={`Answer for ${exercise.title}`}
+        />
+
+        <button
+          type="button"
+          className="fill-blank-submit"
+          onClick={handleSubmit}
+          disabled={isLocked || !answer.trim()}
+        >
+          {isLocked ? "Completed" : "Submit"}
+        </button>
+      </div>
+
+      {isLocked && <p className="fill-blank-feedback fill-blank-correct">✓ Correct!</p>}
+
+      {!isLocked && status === "incorrect" && (
+        <p className="fill-blank-feedback fill-blank-incorrect">
+          ✕ Not quite — check the hint and try again.
+        </p>
+      )}
+    </div>
+  );
+}
+
+/* =========================================================
    QUIZ MODAL
 ========================================================= */
 
-function QuizModal({
-  exercise,
-  selectedAnswer,
-  answerStatus,
-  onAnswer,
-  onClose,
-}) {
+function QuizModal({ exercise, selectedAnswer, answerStatus, onAnswer, onClose }) {
   // Once the correct answer has been found, the quiz is solved —
   // lock the answer tabs so the learner can't keep re-clicking.
   const isSolved = answerStatus === "correct";
@@ -1863,135 +1727,80 @@ function QuizModal({
       <div className="quiz-modal">
         <div className="quiz-modal-heading">
           <div>
-            <span className="quiz-label">
-              QUIZ
-            </span>
-
+            <span className="quiz-label">QUIZ</span>
             <h2>{exercise.title}</h2>
           </div>
 
-          <button
-            className="modal-close"
-            onClick={onClose}
-          >
+          <button className="modal-close" onClick={onClose}>
             ×
           </button>
         </div>
 
         <div className="quiz-question-box">
           <h3>Question</h3>
-
           <p>{exercise.question}</p>
         </div>
 
         <div className="quiz-answers">
-          {exercise.answers.map(
-            (answer, index) => {
-              const isSelected =
-                selectedAnswer === index;
+          {exercise.answers.map((answer, index) => {
+            const isSelected = selectedAnswer === index;
+            const isCorrect = index === Number(exercise.correctAnswer);
 
-              const isCorrect =
-                index ===
-                Number(
-                  exercise.correctAnswer
-                );
+            let answerClass = "quiz-answer-gold-tab";
 
-              let answerClass =
-                "quiz-answer-gold-tab";
-
-              if (
-                answerStatus === "correct" &&
-                isSelected
-              ) {
-                answerClass +=
-                  " quiz-answer-correct";
-              }
-
-              if (
-                answerStatus === "incorrect" &&
-                isSelected
-              ) {
-                answerClass +=
-                  " quiz-answer-incorrect";
-              }
-
-              return (
-                <button
-                  key={index}
-                  type="button"
-                  className={answerClass}
-                  disabled={isSolved}
-                  onClick={() =>
-                    onAnswer(index)
-                  }
-                >
-                  <span className="answer-letter">
-                    {String.fromCharCode(
-                      65 + index
-                    )}
-                  </span>
-
-                  <span className="answer-text">
-                    {answer}
-                  </span>
-
-                  {answerStatus ===
-                    "correct" &&
-                    isSelected && (
-                      <span className="answer-result">
-                        ✓ Correct
-                      </span>
-                    )}
-
-                  {answerStatus ===
-                    "incorrect" &&
-                    isSelected && (
-                      <span className="answer-result">
-                        ✕ Incorrect
-                      </span>
-                    )}
-
-                  {answerStatus ===
-                    "correct" &&
-                    isCorrect &&
-                    !isSelected && (
-                      <span className="answer-result">
-                        ✓ Correct Answer
-                      </span>
-                    )}
-                </button>
-              );
+            if (answerStatus === "correct" && isSelected) {
+              answerClass += " quiz-answer-correct";
             }
-          )}
+
+            if (answerStatus === "incorrect" && isSelected) {
+              answerClass += " quiz-answer-incorrect";
+            }
+
+            return (
+              <button
+                key={index}
+                type="button"
+                className={answerClass}
+                disabled={isSolved}
+                onClick={() => onAnswer(index)}
+              >
+                <span className="answer-letter">{String.fromCharCode(65 + index)}</span>
+                <span className="answer-text">{answer}</span>
+
+                {answerStatus === "correct" && isSelected && (
+                  <span className="answer-result">✓ Correct</span>
+                )}
+
+                {answerStatus === "incorrect" && isSelected && (
+                  <span className="answer-result">✕ Incorrect</span>
+                )}
+
+                {answerStatus === "correct" && isCorrect && !isSelected && (
+                  <span className="answer-result">✓ Correct Answer</span>
+                )}
+              </button>
+            );
+          })}
         </div>
 
         {answerStatus === "correct" && (
           <div className="quiz-feedback quiz-feedback-correct">
             <strong>✓ Correct!</strong>
-            <p>
-              Well done. You selected the answer
-              marked as correct.
-            </p>
+            <p>Well done. You selected the answer marked as correct.</p>
           </div>
         )}
 
         {answerStatus === "incorrect" && (
           <div className="quiz-feedback quiz-feedback-incorrect">
             <strong>✕ Incorrect</strong>
-            <p>
-              That answer is not correct. Pick
-              another answer to try again.
-            </p>
+            <p>That answer is not correct. Pick another answer to try again.</p>
           </div>
         )}
 
         <div className="quiz-bottom">
           <span>Reward: +{exercise.xp} XP</span>
 
-          <button
-            className="cancel-button"
-            onClick={onClose}
-          >
+          <button className="cancel-button" onClick={onClose}>
             Close Quiz
           </button>
         </div>
@@ -2004,22 +1813,13 @@ function QuizModal({
    PROFILE
 ========================================================= */
 
-function ProfilePanel({
-  username,
-  xp,
-  onSettings,
-}) {
+function ProfilePanel({ username, xp, onSettings }) {
   return (
     <div className="profile-panel">
       <div className="profile-panel-header">
         <div className="large-profile-icon">
-          <span className="large-person-head">
-            ●
-          </span>
-
-          <span className="large-person-body">
-            ◢
-          </span>
+          <span className="large-person-head">●</span>
+          <span className="large-person-body">◢</span>
         </div>
 
         <div>
@@ -2028,10 +1828,7 @@ function ProfilePanel({
         </div>
       </div>
 
-      <button
-        className="profile-gold-option"
-        onClick={onSettings}
-      >
+      <button className="profile-gold-option" onClick={onSettings}>
         Settings
       </button>
     </div>
@@ -2042,49 +1839,27 @@ function ProfilePanel({
    SETTINGS
 ========================================================= */
 
-function SettingsPanel({
-  darkMode,
-  setDarkMode,
-  onBack,
-  onAccountSettings,
-  onLogout,
-}) {
+function SettingsPanel({ darkMode, setDarkMode, onBack, onAccountSettings, onLogout }) {
   return (
     <main className="settings-container">
       <div className="settings-heading">
         <h1>Settings</h1>
 
-        <button
-          className="small-back-button"
-          onClick={onBack}
-        >
+        <button className="small-back-button" onClick={onBack}>
           ← Back
         </button>
       </div>
 
       <div className="settings-options">
-        <button
-          className="settings-gold-tab"
-          onClick={() =>
-            setDarkMode(!darkMode)
-          }
-        >
-          {darkMode
-            ? "☀ Light Mode"
-            : "☾ Dark Mode"}
+        <button className="settings-gold-tab" onClick={() => setDarkMode(!darkMode)}>
+          {darkMode ? "☀ Light Mode" : "☾ Dark Mode"}
         </button>
 
-        <button
-          className="settings-gold-tab"
-          onClick={onAccountSettings}
-        >
+        <button className="settings-gold-tab" onClick={onAccountSettings}>
           Account Settings
         </button>
 
-        <button
-          className="settings-gold-tab logout-settings-tab"
-          onClick={onLogout}
-        >
+        <button className="settings-gold-tab logout-settings-tab" onClick={onLogout}>
           Log Out
         </button>
       </div>
@@ -2096,18 +1871,11 @@ function SettingsPanel({
    ACCOUNT SETTINGS
 ========================================================= */
 
-function AccountSettings({
-  onBack,
-  onDisable,
-  onDelete,
-}) {
+function AccountSettings({ onBack, onDisable, onDelete }) {
   return (
     <main className="account-settings-container">
       <div className="account-settings-heading">
-        <button
-          className="small-back-button"
-          onClick={onBack}
-        >
+        <button className="small-back-button" onClick={onBack}>
           ← Back
         </button>
 
@@ -2115,17 +1883,11 @@ function AccountSettings({
       </div>
 
       <div className="account-action-tabs">
-        <button
-          className="account-gold-tab"
-          onClick={onDisable}
-        >
+        <button className="account-gold-tab" onClick={onDisable}>
           Disable Account
         </button>
 
-        <button
-          className="account-gold-tab delete-tab"
-          onClick={onDelete}
-        >
+        <button className="account-gold-tab delete-tab" onClick={onDelete}>
           Delete Account
         </button>
       </div>
@@ -2133,37 +1895,25 @@ function AccountSettings({
       <div className="account-information">
         <section>
           <h2>Disable Account</h2>
-
           <p>
-            Disabling your account will
-            temporarily stop you from
-            accessing your account. Your
+            Disabling your account will temporarily stop you from accessing your account. Your
             information will remain stored.
           </p>
-
           <p>
-            Your XP, completed lessons and
-            learning progress will also be
-            saved so you can continue when you
-            return.
+            Your XP, completed lessons and learning progress will also be saved so you can
+            continue when you return.
           </p>
         </section>
 
         <section>
           <h2>Delete Account</h2>
-
           <p>
-            Deleting your account is a
-            permanent action. Your account
-            information will be removed from
-            the database.
+            Deleting your account is a permanent action. Your account information will be removed
+            from the database.
           </p>
-
           <p>
-            Your XP, learning progress,
-            completed lessons and other account
-            information will also be deleted
-            and cannot be recovered.
+            Your XP, learning progress, completed lessons and other account information will also
+            be deleted and cannot be recovered.
           </p>
         </section>
       </div>
@@ -2175,35 +1925,21 @@ function AccountSettings({
    CONFIRMATION
 ========================================================= */
 
-function ConfirmationModal({
-  title,
-  message,
-  onCancel,
-  onConfirm,
-}) {
+function ConfirmationModal({ title, message, onCancel, onConfirm }) {
   return (
     <div className="modal-background">
       <div className="confirmation-modal">
-        <div className="modal-gold-symbol">
-          !
-        </div>
+        <div className="modal-gold-symbol">!</div>
 
         <h2>{title}</h2>
-
         <p>{message}</p>
 
         <div className="confirmation-buttons">
-          <button
-            className="cancel-button"
-            onClick={onCancel}
-          >
+          <button className="cancel-button" onClick={onCancel}>
             Cancel
           </button>
 
-          <button
-            className="confirm-button"
-            onClick={onConfirm}
-          >
+          <button className="confirm-button" onClick={onConfirm}>
             Yes, Continue
           </button>
         </div>
