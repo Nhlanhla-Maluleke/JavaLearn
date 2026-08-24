@@ -15,14 +15,11 @@ import App from "./App";
 
 /* =========================================================
    TEST HELPERS
-
-   Almost every test needs a logged-in app to do anything useful,
-   so this helper drives the real login form (not a shortcut) and
-   returns the `user` object so the test can keep interacting.
-   Driving the actual form means every test also incidentally
-   re-verifies that login works, which is good — it mirrors how
-   a real student would reach any other screen.
 ========================================================= */
+
+// Drives the real login form (not a shortcut) and returns the `user` object
+// so the test can keep interacting. This also incidentally re-verifies
+// login works on every test that uses it.
 async function loginAsStudent(usernameValue = "testuser", passwordValue = "pass1234") {
   const user = userEvent.setup();
   render(<App />);
@@ -34,13 +31,18 @@ async function loginAsStudent(usernameValue = "testuser", passwordValue = "pass1
   return user;
 }
 
+// Logs in and navigates straight to a given lesson's Exercises tab.
+async function openLessonExercises(lessonTitle) {
+  const user = await loginAsStudent();
+
+  await user.click(screen.getByText(lessonTitle));
+  await user.click(screen.getByRole("button", { name: /^exercises$/i }));
+
+  return user;
+}
+
 /* =========================================================
    1. LOGIN PAGE
-   Why: this is the first thing every user sees. If validation is
-   too strict, real users get locked out; if it's too loose, bad
-   data gets into the app. These tests pin down the exact rules
-   (required fields, 15-char username cap, 4-char password floor)
-   so a future edit can't silently loosen or break them.
 ========================================================= */
 describe("Login page", () => {
   it("renders the login form", () => {
@@ -59,7 +61,6 @@ describe("Login page", () => {
     await user.click(screen.getByRole("button", { name: /^login$/i }));
 
     expect(screen.getByText("Username is required.")).toBeInTheDocument();
-    // Still on the login page — the home page heading must not appear.
     expect(screen.queryByText("Choose a lesson to begin learning.")).not.toBeInTheDocument();
   });
 
@@ -67,8 +68,6 @@ describe("Login page", () => {
     const user = userEvent.setup();
     render(<App />);
 
-    // 16 characters — the input's maxLength allows it to be typed so the
-    // inline validation message is what has to catch it, not the browser.
     await user.type(screen.getByPlaceholderText("Enter username"), "sixteencharacter");
 
     expect(
@@ -91,18 +90,12 @@ describe("Login page", () => {
     await loginAsStudent("nhlanhla", "javarocks");
 
     expect(screen.getByText("Choose a lesson to begin learning.")).toBeInTheDocument();
-    // The header should reflect the username that was just typed in.
     expect(screen.getByText("nhlanhla")).toBeInTheDocument();
   });
 });
 
 /* =========================================================
    2. CREATE ACCOUNT PAGE
-   Why: account creation has its own, separate validation state
-   (newUsername/newPassword/confirmPassword) from login. It's easy
-   for a bug fix on the login form to accidentally miss this
-   parallel form, so it needs its own coverage — especially the
-   password-confirmation match, which login doesn't have at all.
 ========================================================= */
 describe("Create account page", () => {
   it("navigates from login to create account and back", async () => {
@@ -128,7 +121,6 @@ describe("Create account page", () => {
     await user.click(screen.getByRole("button", { name: /create account/i }));
 
     expect(screen.getByText("Passwords do not match.")).toBeInTheDocument();
-    // Should still be on the create-account form, not logged in.
     expect(screen.getByRole("heading", { name: "Create Account" })).toBeInTheDocument();
   });
 
@@ -150,10 +142,6 @@ describe("Create account page", () => {
 
 /* =========================================================
    3. HOME PAGE
-   Why: the home page is the hub — it must list every lesson and
-   show accurate overall progress. This also locks in the removal
-   of the Leaderboard and "+ Add Section" lecturer controls, so
-   they can't quietly reappear in a future change.
 ========================================================= */
 describe("Home page", () => {
   it("lists all 7 lessons and shows starting XP as 0 / 700", async () => {
@@ -172,11 +160,7 @@ describe("Home page", () => {
 });
 
 /* =========================================================
-   4. LESSON PAGE — CONTENT TABS
-   Why: each lesson has three content views (Reading/Video/Examples)
-   controlled by one piece of tab state. These tests make sure
-   switching tabs actually swaps the visible content instead of
-   just changing the active button styling.
+   4. LESSON CONTENT TABS
 ========================================================= */
 describe("Lesson content tabs", () => {
   it("shows the Reading tab by default with the lesson's reading text", async () => {
@@ -213,18 +197,53 @@ describe("Lesson content tabs", () => {
 });
 
 /* =========================================================
-   5. STANDARD EXERCISES
-   Why: non-quiz exercises just need a Complete button that (a)
-   awards XP once and (b) can't be clicked again afterwards, so a
-   student can't farm infinite XP from one exercise.
+   5. EXERCISE STRUCTURE — 4 exercises per section, numbered 1-4
+   Why: this is the core requirement from the last change. It's tested
+   across every single lesson (not just one) because the data is
+   hand-written per lesson, so a typo or missing entry in any one of
+   them wouldn't be caught by checking just one lesson.
 ========================================================= */
-describe("Standard (non-quiz) exercises", () => {
-  it("completing a standard exercise disables its button and adds XP to the header", async () => {
-    const user = userEvent.setup();
-    await loginAsStudent();
+describe("Exercise structure (4 per section, numbered 1-4)", () => {
+  const allLessonTitles = [
+    "Basics of Programming",
+    "Selection",
+    "Iteration",
+    "Strings",
+    "Functions",
+    "Testing",
+    "Arrays",
+  ];
 
-    await user.click(screen.getByText("Basics of Programming"));
-    await user.click(screen.getByRole("button", { name: /^exercises$/i }));
+  it.each(allLessonTitles)(
+    "shows exactly 4 exercises numbered 1-4 in '%s', in Quiz / True or False / Fill in the Blank / Identify the Error order",
+    async (lessonTitle) => {
+      await openLessonExercises(lessonTitle);
+
+      const cards = document.querySelectorAll(".challenge-card");
+      expect(cards).toHaveLength(4);
+
+      const numbers = Array.from(cards).map(
+        (card) => card.querySelector(".challenge-number").textContent
+      );
+      expect(numbers).toEqual(["1", "2", "3", "4"]);
+
+      const titles = Array.from(cards).map((card) => card.querySelector("h3").textContent);
+      expect(titles).toEqual([
+        "Quiz",
+        "True or False",
+        "Fill in the Blank",
+        "Identify the Error",
+      ]);
+    }
+  );
+});
+
+/* =========================================================
+   6. STANDARD EXERCISES (True or False / Identify the Error)
+========================================================= */
+describe("Standard (non-quiz, non-fill-blank) exercises", () => {
+  it("completing a standard exercise disables its button and adds XP to the header", async () => {
+    const user = await openLessonExercises("Basics of Programming");
 
     const trueFalseCard = screen.getByText("True or False").closest(".challenge-card");
     const completeButton = within(trueFalseCard).getByRole("button", { name: "Complete" });
@@ -232,25 +251,113 @@ describe("Standard (non-quiz) exercises", () => {
     await user.click(completeButton);
 
     expect(within(trueFalseCard).getByRole("button", { name: "Completed" })).toBeDisabled();
-    // "True or False" is worth 20 XP in the default data.
     expect(screen.getByText("20 XP")).toBeInTheDocument();
   });
 });
 
 /* =========================================================
-   6. QUIZ EXERCISES
-   Why: quizzes are the most stateful piece of the app — right vs
-   wrong feedback, XP-on-first-correct-answer only, and locking the
-   answers once solved so a student can't reset a correct score.
-   Each of those behaviours gets its own test.
+   7. FILL IN THE BLANK
+   Why: this is a real interactive input, not just a "Complete" button,
+   so it needs its own dedicated coverage:
+   - it actually requires typed input (no free XP from just clicking)
+   - only letters can ever land in the box
+   - Enter does nothing — Submit is the only way to answer
+   - right vs wrong answers behave differently, same as the quiz
+========================================================= */
+describe("Fill in the Blank exercises", () => {
+  it("shows the code snippet and a disabled-until-typed Submit button", async () => {
+    await openLessonExercises("Basics of Programming");
+
+    const card = screen.getByText("Fill in the Blank").closest(".challenge-card");
+
+    expect(within(card).getByText(/System\.out\.____\("Hello Java"\);/)).toBeInTheDocument();
+
+    const submitButton = within(card).getByRole("button", { name: "Submit" });
+    // Nothing typed yet, so Submit must not be clickable — this is what
+    // stops a student from getting XP without answering anything.
+    expect(submitButton).toBeDisabled();
+  });
+
+  it("strips out anything that isn't a letter as the user types", async () => {
+    const user = await openLessonExercises("Basics of Programming");
+
+    const card = screen.getByText("Fill in the Blank").closest(".challenge-card");
+    const input = within(card).getByPlaceholderText("Type your answer (letters only)");
+
+    await user.type(input, "pri1n2t!ln 99");
+
+    // Digits, punctuation and spaces should all have been filtered out,
+    // leaving only the letters the user typed, in order.
+    expect(input).toHaveValue("println");
+  });
+
+  it("does nothing when Enter is pressed — only the Submit button can answer", async () => {
+    const user = await openLessonExercises("Basics of Programming");
+
+    const card = screen.getByText("Fill in the Blank").closest(".challenge-card");
+    const input = within(card).getByPlaceholderText("Type your answer (letters only)");
+
+    await user.type(input, "println{Enter}");
+
+    // Correct answer was typed, but Enter must not submit it — the
+    // exercise should still be open/incomplete, and no XP awarded.
+    expect(within(card).queryByText("✓ Correct!")).not.toBeInTheDocument();
+    expect(within(card).getByRole("button", { name: "Submit" })).not.toBeDisabled();
+    expect(screen.getByText("0 XP")).toBeInTheDocument();
+  });
+
+  it("shows incorrect feedback and awards no XP when the wrong word is submitted", async () => {
+    const user = await openLessonExercises("Basics of Programming");
+
+    const card = screen.getByText("Fill in the Blank").closest(".challenge-card");
+    const input = within(card).getByPlaceholderText("Type your answer (letters only)");
+
+    await user.type(input, "print");
+    await user.click(within(card).getByRole("button", { name: "Submit" }));
+
+    expect(within(card).getByText(/Not quite/i)).toBeInTheDocument();
+    expect(screen.getByText("0 XP")).toBeInTheDocument();
+    // Still editable — a wrong guess must not lock the exercise.
+    expect(input).not.toBeDisabled();
+  });
+
+  it("awards XP and locks the input when the correct word is submitted", async () => {
+    const user = await openLessonExercises("Basics of Programming");
+
+    const card = screen.getByText("Fill in the Blank").closest(".challenge-card");
+    const input = within(card).getByPlaceholderText("Type your answer (letters only)");
+
+    await user.type(input, "println");
+    await user.click(within(card).getByRole("button", { name: "Submit" }));
+
+    expect(within(card).getByText("✓ Correct!")).toBeInTheDocument();
+    // "Fill in the Blank" is worth 30 XP in the default data.
+    expect(screen.getByText("30 XP")).toBeInTheDocument();
+
+    expect(input).toBeDisabled();
+    expect(within(card).getByRole("button", { name: "Completed" })).toBeDisabled();
+  });
+
+  it("accepts the answer case-insensitively", async () => {
+    const user = await openLessonExercises("Basics of Programming");
+
+    const card = screen.getByText("Fill in the Blank").closest(".challenge-card");
+    const input = within(card).getByPlaceholderText("Type your answer (letters only)");
+
+    await user.type(input, "PRINTLN");
+    await user.click(within(card).getByRole("button", { name: "Submit" }));
+
+    expect(within(card).getByText("✓ Correct!")).toBeInTheDocument();
+  });
+});
+
+/* =========================================================
+   8. QUIZ EXERCISES
 ========================================================= */
 describe("Quiz exercises", () => {
   it("opens the quiz modal with the question and four answers", async () => {
-    const user = userEvent.setup();
-    await loginAsStudent();
+    const user = await openLessonExercises("Basics of Programming");
 
-    await user.click(screen.getByText("Basics of Programming"));
-    await user.click(screen.getByRole("button", { name: /^exercises$/i }));
     await user.click(screen.getByRole("button", { name: /open quiz/i }));
 
     expect(
@@ -261,20 +368,14 @@ describe("Quiz exercises", () => {
   });
 
   it("picking the correct answer shows success feedback, awards XP, and locks the answers", async () => {
-    const user = userEvent.setup();
-    await loginAsStudent();
+    const user = await openLessonExercises("Basics of Programming");
 
-    await user.click(screen.getByText("Basics of Programming"));
-    await user.click(screen.getByRole("button", { name: /^exercises$/i }));
     await user.click(screen.getByRole("button", { name: /open quiz/i }));
-
     await user.click(screen.getByText("System.out.println()"));
 
     expect(screen.getByText("✓ Correct!")).toBeInTheDocument();
-    // This quiz is worth 20 XP and was the first thing completed.
     expect(screen.getByText("20 XP")).toBeInTheDocument();
 
-    // Every answer button should now be disabled so the result can't change.
     const answerButtons = screen.getAllByRole("button", {
       name: /System\.out\.println|console\.log|print\.console|System\.printText/,
     });
@@ -282,37 +383,26 @@ describe("Quiz exercises", () => {
   });
 
   it("picking a wrong answer shows an incorrect message but leaves the quiz open to retry", async () => {
-    const user = userEvent.setup();
-    await loginAsStudent();
+    const user = await openLessonExercises("Basics of Programming");
 
-    await user.click(screen.getByText("Basics of Programming"));
-    await user.click(screen.getByRole("button", { name: /^exercises$/i }));
     await user.click(screen.getByRole("button", { name: /open quiz/i }));
-
     await user.click(screen.getByText("console.log()"));
 
-    // "✕ Incorrect" appears twice on screen at once — once as a small label
-    // on the answer button itself, and again in the feedback banner below.
-    // Scoping to the banner's class avoids the "multiple elements found"
-    // error that a plain getByText("✕ Incorrect") would throw here.
+    // "✕ Incorrect" appears twice at once — as a small label on the answer
+    // button, and again in the feedback banner below — so the assertion is
+    // scoped to the banner's own class to avoid a "multiple elements" error.
     const feedbackBanner = document.querySelector(".quiz-feedback-incorrect");
     expect(feedbackBanner).toBeInTheDocument();
     expect(feedbackBanner).toHaveTextContent("Incorrect");
 
-    // No XP should have been awarded for a wrong pick.
     expect(screen.getByText("0 XP")).toBeInTheDocument();
-    // The answer should still be clickable — quiz isn't locked on a wrong guess.
     expect(screen.getByText("console.log()").closest("button")).not.toBeDisabled();
   });
 
   it("closes the quiz modal via the Close Quiz button", async () => {
-    const user = userEvent.setup();
-    await loginAsStudent();
+    const user = await openLessonExercises("Basics of Programming");
 
-    await user.click(screen.getByText("Basics of Programming"));
-    await user.click(screen.getByRole("button", { name: /^exercises$/i }));
     await user.click(screen.getByRole("button", { name: /open quiz/i }));
-
     await user.click(screen.getByRole("button", { name: /close quiz/i }));
 
     expect(
@@ -322,12 +412,7 @@ describe("Quiz exercises", () => {
 });
 
 /* =========================================================
-   7. NAVIGATION (Back button, Profile, Settings)
-   Why: goBack() is one function handling many different "modes"
-   (inside a quiz, inside account settings, inside a lesson, etc).
-   Because it's a single shared function, a change meant for one
-   screen can easily break the back button on a totally different
-   screen — so each context needs its own explicit test.
+   9. NAVIGATION
 ========================================================= */
 describe("Navigation", () => {
   it("returns to the home page from a lesson when Back is clicked", async () => {
@@ -364,8 +449,7 @@ describe("Navigation", () => {
     await user.click(document.querySelector(".profile-button"));
     await user.click(screen.getByRole("button", { name: "Settings" }));
 
-    const darkModeButton = screen.getByText(/dark mode/i);
-    await user.click(darkModeButton);
+    await user.click(screen.getByText(/dark mode/i));
 
     expect(screen.getByText(/light mode/i)).toBeInTheDocument();
     expect(document.querySelector(".app.dark-mode")).toBeInTheDocument();
@@ -373,11 +457,7 @@ describe("Navigation", () => {
 });
 
 /* =========================================================
-   8. LOGOUT / ACCOUNT ACTIONS
-   Why: these actions are destructive (or semi-destructive), so the
-   app asks for confirmation first. The tests check both halves of
-   that contract: cancelling must do nothing, and confirming must
-   actually perform the action (log out, or wipe XP on delete).
+   10. LOGOUT / ACCOUNT ACTIONS
 ========================================================= */
 describe("Logout and account actions", () => {
   it("logging out requires confirmation, and cancelling keeps the user logged in", async () => {
@@ -392,7 +472,6 @@ describe("Logout and account actions", () => {
 
     await user.click(screen.getByRole("button", { name: /cancel/i }));
 
-    // Still logged in — home page content should be visible again.
     expect(screen.queryByRole("heading", { name: "Log Out" })).not.toBeInTheDocument();
   });
 
@@ -409,27 +488,21 @@ describe("Logout and account actions", () => {
   });
 
   it("deleting the account wipes XP/progress and returns to the login page", async () => {
-    const user = userEvent.setup();
-    await loginAsStudent();
+    const user = await openLessonExercises("Basics of Programming");
 
-    // Earn some XP first so we can prove it gets wiped.
-    await user.click(screen.getByText("Basics of Programming"));
-    await user.click(screen.getByRole("button", { name: /^exercises$/i }));
     await user.click(screen.getByRole("button", { name: /open quiz/i }));
     await user.click(screen.getByText("System.out.println()"));
     expect(screen.getByText("20 XP")).toBeInTheDocument();
 
-    await user.click(screen.getByRole("button", { name: /back/i })); // close quiz-context back to lesson
+    await user.click(screen.getByRole("button", { name: /back/i })); // closes the quiz modal
     await user.click(document.querySelector(".profile-button"));
     await user.click(screen.getByRole("button", { name: "Settings" }));
     await user.click(screen.getByRole("button", { name: /account settings/i }));
     await user.click(screen.getByRole("button", { name: /delete account/i }));
     await user.click(screen.getByRole("button", { name: /yes, continue/i }));
 
-    // Back at login.
     expect(screen.getByPlaceholderText("Enter username")).toBeInTheDocument();
 
-    // Logging back in as a "new" session should show 0 XP again.
     await user.type(screen.getByPlaceholderText("Enter username"), "testuser");
     await user.type(screen.getByPlaceholderText("Enter password"), "pass1234");
     await user.click(screen.getByRole("button", { name: /^login$/i }));
