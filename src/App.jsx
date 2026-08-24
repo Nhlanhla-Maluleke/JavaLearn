@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import "./App.css";
 
+
 const DEFAULT_LESSONS = [
   {
     id: 1,
@@ -999,9 +1000,26 @@ function App() {
      MAIN APP
   ========================================================= */
 
+  // The back button only makes sense when there's actually somewhere to
+  // go back to: inside a lesson, or with the profile/settings/account
+  // panels open. On the plain home screen (lesson list) there's nothing
+  // "back" of it, so it's hidden there.
+  const isAtHomeRoot =
+    currentPage === "home" &&
+    !selectedLesson &&
+    !profileOpen &&
+    !settingsOpen &&
+    !accountSettingsOpen;
+
   return (
     <div className={"app " + (darkMode ? "dark-mode" : "light-mode")}>
-      <Header username={username} xp={xp} onBack={goBack} onProfile={openProfile} />
+      <Header
+        username={username}
+        xp={xp}
+        onBack={goBack}
+        onProfile={openProfile}
+        showBack={!isAtHomeRoot}
+      />
 
       {profileOpen && (
         <ProfilePanel username={username} xp={xp} onSettings={openSettings} />
@@ -1251,12 +1269,21 @@ function CreateAccountPage({
    HEADER
 ========================================================= */
 
-function Header({ username, xp, onBack, onProfile }) {
+function Header({ username, xp, onBack, onProfile, showBack }) {
   return (
     <header className="top-header">
-      <button className="back-button" onClick={onBack}>
-        ← Back
-      </button>
+      {showBack ? (
+        <button className="back-button" onClick={onBack}>
+          ← Back
+        </button>
+      ) : (
+        // Reserves the same layout space as the real button (so the
+        // centered title doesn't jump left) without showing a control
+        // that has nowhere to navigate back to.
+        <span className="back-button" style={{ visibility: "hidden" }} aria-hidden="true">
+          ← Back
+        </span>
+      )}
 
       <div className="header-center-title">Java Learning</div>
 
