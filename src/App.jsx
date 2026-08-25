@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import "./App.css";
+import "./index.css"
 
 
 const DEFAULT_LESSONS = [
@@ -1645,97 +1646,313 @@ function ExerciseCard({ exercise, displayNumber, completed, onComplete, onOpen }
    FILL IN THE BLANK
 
    Requirements this component enforces:
-   - The student must type in a real text box (not just click a button).
-   - Only letters (a-z, A-Z) can ever end up in the box — anything else
-     typed (digits, symbols, spaces) is stripped out immediately.
-   - Pressing Enter does NOT submit the answer. The input isn't wrapped
-     in a <form>, and Enter is explicitly prevented in onKeyDown, so the
-     only way to submit is clicking the Submit button.
-   - Once answered correctly, the box locks so XP can't be farmed by
-     resubmitting.
+
+   - The student must type an answer into a real text box.
+   - Only letters (a-z, A-Z) are allowed in the answer.
+     Digits, spaces and symbols are removed immediately.
+   - Pressing Enter attempts to submit the answer.
+   - If Enter is pressed with an empty answer, the student is
+     told to enter a valid response instead of silently doing nothing.
+   - Clicking the Submit button uses the exact same validation.
+   - A wrong answer allows the student to try again.
+   - Once the answer is correct, the exercise becomes locked.
+   - A completed exercise cannot be submitted again to farm XP.
 ========================================================= */
 
 function FillBlankExercise({ exercise, completed, onComplete }) {
-  const [answer, setAnswer] = useState("");
-  const [status, setStatus] = useState(null); // null | "correct" | "incorrect"
 
+  // Stores whatever the student has currently typed.
+  const [answer, setAnswer] = useState("");
+
+  // Stores the current state of the exercise.
+  // null       = no answer submitted yet
+  // correct    = correct answer
+  // incorrect  = wrong answer
+  const [status, setStatus] = useState(null);
+
+  // Stores a message when the student tries to submit
+  // without entering a valid answer.
+  const [errorMessage, setErrorMessage] = useState("");
+
+  /*
+   * The exercise becomes locked when:
+   *
+   * 1. It was already completed before this component loaded, OR
+   * 2. The student has just answered it correctly.
+   *
+   * This prevents the student from submitting the same correct
+   * answer repeatedly and earning XP multiple times.
+   */
   const isLocked = completed || status === "correct";
 
+  /*
+   * Handles changes to the text box.
+   *
+   * The regular expression:
+   *
+   * /[^a-zA-Z]/g
+   *
+   * means "find anything that is NOT a letter from A-Z or a-z."
+   *
+   * Those characters are immediately removed.
+   *
+   * For example:
+   *
+   * "Hel123lo!" -> "Hello"
+   * "hello world" -> "helloworld"
+   * "test@" -> "test"
+   */
   const handleChange = (event) => {
-    // Strip anything that isn't a letter as the user types, so the
-    // field can never contain digits, punctuation or spaces.
+
     const lettersOnly = event.target.value.replace(/[^a-zA-Z]/g, "");
+
     setAnswer(lettersOnly);
 
-    // Let the student try again after a wrong guess without a stuck
-    // error message once they start editing the answer.
+    /*
+     * If the previous attempt was incorrect, remove the
+     * incorrect status as soon as the student starts typing
+     * a new answer.
+     */
     if (status === "incorrect") {
       setStatus(null);
     }
-  };
 
-  const handleKeyDown = (event) => {
-    if (event.key === "Enter") {
-      // Block the Enter key from doing anything at all — submission is
-      // only ever possible via an explicit click on the Submit button.
-      event.preventDefault();
+    /*
+     * Remove the "enter a valid response" message once the
+     * student starts entering a new answer.
+     */
+    if (errorMessage) {
+      setErrorMessage("");
     }
   };
 
+  /*
+   * Handles keyboard input.
+   *
+   * Enter is NOT completely disabled anymore.
+   *
+   * Instead, pressing Enter behaves like pressing Submit.
+   *
+   * This gives the student a natural way to submit their answer
+   * while still allowing us to validate the answer first.
+   */
+  const handleKeyDown = (event) => {
+
+    if (event.key === "Enter") {
+
+      /*
+       * Prevent the browser from performing any default
+       * Enter-key behaviour.
+       *
+       * We will manually call handleSubmit() instead.
+       */
+      event.preventDefault();
+
+      /*
+       * Attempt to submit the student's answer.
+       *
+       * handleSubmit() will check whether the answer is valid.
+       */
+      handleSubmit();
+    }
+  };
+
+  /*
+   * Handles both:
+   *
+   * - Clicking the Submit button
+   * - Pressing Enter
+   *
+   * Keeping the validation in one function prevents the
+   * keyboard and button submission from behaving differently.
+   */
   const handleSubmit = () => {
+
+    /*
+     * Do nothing if the exercise has already been completed.
+     *
+     * This protects the XP system from repeated submissions.
+     */
     if (isLocked) {
       return;
     }
 
+    /*
+     * Remove whitespace from the beginning and end.
+     *
+     * Normally the input already contains letters only, but
+     * trim() provides an additional safety check.
+     */
     const trimmedAnswer = answer.trim();
 
+    /*
+     * If the student hasn't entered anything, do NOT silently
+     * ignore the Enter key or button click.
+     *
+     * Instead, tell them exactly what they need to do.
+     */
     if (!trimmedAnswer) {
+      setErrorMessage("Please enter a valid response.");
+      setStatus(null);
       return;
     }
 
-    const isCorrect = trimmedAnswer.toLowerCase() === exercise.answer.toLowerCase();
+    /*
+     * Compare the student's answer with the correct answer.
+     *
+     * toLowerCase() means the comparison is not case-sensitive.
+     *
+     * For example:
+     *
+     * "String"
+     * "string"
+     * "STRING"
+     *
+     * would all be treated as the same answer.
+     */
+    const isCorrect =
+      trimmedAnswer.toLowerCase() ===
+      exercise.answer.toLowerCase();
 
+    /*
+     * The student entered the correct answer.
+     */
     if (isCorrect) {
+
       setStatus("correct");
+
+      // Remove any previous validation message.
+      setErrorMessage("");
+
+      /*
+       * Tell the parent component that the exercise has
+       * been completed so that XP/progress can be updated.
+       */
       onComplete();
+
     } else {
+
+      /*
+       * The answer was not correct.
+       *
+       * The student is allowed to try again.
+       */
       setStatus("incorrect");
+
+      // Make sure an old validation message is removed.
+      setErrorMessage("");
     }
   };
 
   return (
     <div className="fill-blank-box">
-      <pre className="fill-blank-code">{exercise.code}</pre>
+
+      {/* =====================================================
+          QUESTION / CODE
+      ====================================================== */}
+
+      <pre className="fill-blank-code">
+        {exercise.code}
+      </pre>
+
+      {/* =====================================================
+          ANSWER INPUT
+      ====================================================== */}
 
       <div className="fill-blank-input-row">
+
         <input
           type="text"
           className="fill-blank-input"
+
+          /*
+           * The value displayed in the input is controlled
+           * by the answer state.
+           */
           value={answer}
+
+          /*
+           * Every time the student types something,
+           * handleChange removes invalid characters.
+           */
           onChange={handleChange}
+
+          /*
+           * Pressing Enter attempts to submit the answer.
+           */
           onKeyDown={handleKeyDown}
+
+          /*
+           * Once completed, the answer box becomes locked.
+           */
           disabled={isLocked}
+
           placeholder="Type your answer (letters only)"
+
+          /*
+           * Provides an accessible description of the input.
+           */
           aria-label={`Answer for ${exercise.title}`}
         />
+
+        {/* =================================================
+            SUBMIT BUTTON
+        ================================================== */}
 
         <button
           type="button"
           className="fill-blank-submit"
+
+          /*
+           * Clicking the button uses the exact same
+           * validation as pressing Enter.
+           */
           onClick={handleSubmit}
-          disabled={isLocked || !answer.trim()}
+
+          /*
+           * Disable the button after completion.
+           *
+           * We also disable it when there is no answer,
+           * but the student can still press Enter and receive
+           * the "Please enter a valid response" message.
+           */
+          disabled={isLocked}
         >
           {isLocked ? "Completed" : "Submit"}
         </button>
+
       </div>
 
-      {isLocked && <p className="fill-blank-feedback fill-blank-correct">✓ Correct!</p>}
+      {/* =====================================================
+          EMPTY / INVALID RESPONSE MESSAGE
+      ====================================================== */}
+
+      {errorMessage && (
+        <p className="fill-blank-feedback fill-blank-error">
+          {errorMessage}
+        </p>
+      )}
+
+      {/* =====================================================
+          CORRECT ANSWER
+      ====================================================== */}
+
+      {isLocked && (
+        <p className="fill-blank-feedback fill-blank-correct">
+          ✓ Correct!
+        </p>
+      )}
+
+      {/* =====================================================
+          INCORRECT ANSWER
+      ====================================================== */}
 
       {!isLocked && status === "incorrect" && (
         <p className="fill-blank-feedback fill-blank-incorrect">
           ✕ Not quite — check the hint and try again.
         </p>
       )}
+
     </div>
   );
 }

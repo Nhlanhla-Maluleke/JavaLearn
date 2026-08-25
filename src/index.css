@@ -950,6 +950,147 @@ button:disabled {
   border-color: var(--gold-light);
 }
 
+/* =========================================================
+   FILL IN THE BLANK
+   Styles for the interactive Fill in the Blank exercise card
+   (see FillBlankExercise in App.jsx). Grouped here alongside
+   the other .challenge-* exercise-card styles since it renders
+   inside a .challenge-card's .challenge-details.
+
+   Reuses the same visual language already established above:
+   - Gold border/background language from .challenge-hint
+   - Dark-navy monospace code block from .java-code
+   - Gold button from .challenge-action
+   - --success-green / --error-red feedback colors and the
+     light-mode/dark-mode background split used later by
+     .quiz-feedback-correct / .quiz-feedback-incorrect
+========================================================= */
+
+.fill-blank-box {
+  margin-top: 15px;
+  padding: 18px;
+  border: 2px solid var(--gold);
+  border-radius: 10px;
+}
+
+.light-mode .fill-blank-box {
+  background: #c9c9c9;
+}
+
+.dark-mode .fill-blank-box {
+  background: #071a3d;
+}
+
+.fill-blank-code {
+  width: 100%;
+  margin: 0 0 15px;
+  padding: 18px;
+  border-radius: 10px;
+  background: #071a3d;
+  color: var(--gold);
+  font-family: "Courier New", monospace;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-x: auto;
+}
+
+.fill-blank-input-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.fill-blank-input {
+  flex: 1 1 220px;
+  min-width: 160px;
+  height: 52px;
+  padding: 0 15px;
+  border: 2px solid #777777;
+  border-radius: 8px;
+  background: #f1f1f1;
+  color: #000000;
+  outline: none;
+  font-size: 16px;
+  transition: border-color 0.2s ease;
+}
+
+.fill-blank-input:focus {
+  border-color: var(--gold);
+}
+
+.fill-blank-input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.fill-blank-submit {
+  min-width: 125px;
+  min-height: 52px;
+  padding: 0 20px;
+  border: 2px solid var(--gold-dark);
+  border-radius: 8px;
+  background: var(--gold);
+  color: #000000;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.fill-blank-submit:hover:not(:disabled) {
+  background: var(--gold-light);
+}
+
+.fill-blank-submit:disabled {
+  opacity: 0.5;
+}
+
+.fill-blank-feedback {
+  margin-top: 15px;
+  padding: 14px 18px;
+  border-radius: 10px;
+  border-left: 5px solid;
+  line-height: 1.5;
+  font-weight: 800;
+}
+
+.fill-blank-correct {
+  border-left-color: var(--success-green);
+  color: var(--success-green) !important;
+}
+
+.light-mode .fill-blank-correct {
+  background: var(--success-green-bg);
+}
+
+.dark-mode .fill-blank-correct {
+  background: var(--success-green-bg-dark);
+}
+
+.fill-blank-incorrect {
+  border-left-color: var(--error-red);
+  color: var(--error-red) !important;
+}
+
+.light-mode .fill-blank-incorrect {
+  background: var(--error-red-bg);
+}
+
+.dark-mode .fill-blank-incorrect {
+  background: var(--error-red-bg-dark);
+}
+
+@media (max-width: 700px) {
+  .fill-blank-input-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .fill-blank-submit {
+    width: 100%;
+  }
+}
+
 .lesson-xp-total {
   min-height: 65px;
   margin-top: 25px;
@@ -1990,4 +2131,6 @@ button:disabled {
     width: 45px;
     height: 45px;
   }
+
+  
 }
