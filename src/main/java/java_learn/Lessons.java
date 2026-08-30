@@ -1,4 +1,4 @@
-package src.main.java.java_learn;
+package java_learn;
 
 // AI-assisted declaration: Constructor and getter methods in this class were generated with GitHub Copilot by Matimba Chauke.
 public class Lessons 

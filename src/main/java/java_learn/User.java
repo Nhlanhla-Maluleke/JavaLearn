@@ -1,4 +1,4 @@
-package src.main.java.java_learn;
+package java_learn;
 
 public class User 
 {

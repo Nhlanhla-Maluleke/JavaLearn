@@ -1,22 +1,20 @@
-package src.main.java.java_learn;
+package java_learn;
 
 // AI-assisted declaration: Constructor and getter methods in this class were generated with GitHub Copilot by Matimba Chauke.
 public class Achievement 
 {
-    private final int achievementId;
+    private final long achievementId;
     private final String title;
     private final String description;
-    private final String dateEarned;
 
-    public Achievement(int achievementId, String title, String description, String dateEarned)
+    public Achievement(long achievementId, String title, String description)
     {
         this.achievementId = achievementId;
         this.title = title;
         this.description = description;
-        this.dateEarned = dateEarned;
     }
 
-    public int getAchievementId() 
+    public long getAchievementId() 
     {
         return achievementId;
     }
@@ -31,8 +29,5 @@ public class Achievement
         return description;
     }
 
-    public String getDateEarned() 
-    {
-        return dateEarned;
-    }
+    
 }

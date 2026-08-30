@@ -1,8 +1,10 @@
+package java_learn;
+
 import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;
 import javax.sql.DataSource;
 import java.sql.*;
-package src.main.java.java_learn;
+
 
 // This is the Factory design pattern to reduce the complexity of establishing a new connection for queries. 
 
@@ -29,8 +31,8 @@ public class DataSourceFactory
 
         // Tells the driver: what server, what port, what database name. Devine, you will change this to whatever server you want to use.
         config.setJdbcUrl("jdbc:mysql://localhost:3306/java_learn?useSSL=false&serverTimezone=UTC");
-        config.setUsername();
-        config.setPassword();
+        config.setUsername("root");
+        config.setPassword("Davidb12345@mmno");
         config.setMaximumPoolSize(5); // max number of connections opened at once test speed when app is more complete
 
         return new HikariDataSource(config);

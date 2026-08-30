@@ -1,4 +1,4 @@
-package src.main.java.java_learn;
+package java_learn;
 import java.sql.*;
 import java.util.Optional;
 import javax.sql.DataSource;
@@ -38,16 +38,14 @@ public class UserRepository
                 
                     return Optional.of(user);    
                 }
+                return Optional.empty();
 
 
-            } catch (Exception e) 
-            {
-                // TODO: handle exception
-            }
+            } 
 
         } catch (SQLException e) 
         {
-            // TODO: handle exception
+            throw new RuntimeException("User not found " , e);
         }
     }
 

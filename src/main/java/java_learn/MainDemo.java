@@ -1,4 +1,4 @@
-package src.main.java.java_learn;
+package java_learn;
 // This class serves the purpose to show Devine how the to Use the DataSorce Factory and how he should design/alter his DAO 
 import java.util.Optional;
 import javax.sql.DataSource;
