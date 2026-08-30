@@ -1,0 +1,345 @@
+{
+  "title": "ARRAYS",
+  "description": "Store and process collections of values of the same type using Java arrays and indexed variables.",
+  "headings": [
+    {
+      "heading": "Why Arrays Are Needed",
+      "lessonContent": [
+        "An array is useful when a program needs to store multiple values of the same type.",
+        "Without an array, five scores would require five separately named variables.",
+        "Managing many individual variables becomes impractical when the number of values increases.",
+        "An array provides a single name for a collection of variables and uses an index to identify each individual value.",
+        "An array therefore provides a uniform mechanism for storing and accessing a sequence of values."
+      ],
+      "examples": [
+        {
+          "description": "Five values stored in an array",
+          "code": "double[] score = new double[5];"
+        }
+      ]
+    },
+    {
+      "heading": "What an Array Is",
+      "lessonContent": [
+        "In Java, an *array is a special kind of object*.",
+        "An array can be understood as a collection of variables that all have the same type.",
+        "The type shared by the elements is called the *base type* of the array.",
+        "An array has a fixed length once it has been created.",
+        "The array itself can be referred to using its array variable name.",
+        "The individual values are accessed using an index in square brackets."
+      ],
+      "examples": [
+        {
+          "description": "An array of doubles",
+          "code": "double[] score = new double[5];"
+        }
+      ]
+    },
+    {
+      "heading": "Declaring an Array",
+      "lessonContent": [
+        "An array declaration specifies the base type followed by square brackets and an array variable name.",
+        "The form Base_Type[] Array_Name; declares an array variable.",
+        "The declaration alone does not create the array object.",
+        "The new operator is used to create the array object."
+      ],
+      "examples": [
+        {
+          "description": "Declaration without creation",
+          "code": "double[] score;"
+        },
+        {
+          "description": "Declaration and creation",
+          "code": "double[] score = new double[5];"
+        }
+      ]
+    },
+    {
+      "heading": "Creating an Array",
+      "lessonContent": [
+        "The general form for creating an array is new Base_Type[Length].",
+        "The length specifies the number of indexed variables in the array.",
+        "The length must be a nonnegative integer.",
+        "The length can be stored in an int variable, allowing the program to determine the array size during execution.",
+        "Once created, the array's length cannot be changed."
+      ],
+      "examples": [
+        {
+          "description": "Arrays of different lengths",
+          "code": "char[] line = new char[80];\ndouble[] readings = new double[300];\nint[] scores = new int[100];"
+        },
+        {
+          "description": "Runtime-defined array length",
+          "code": "int size = 10;\nint[] values = new int[size];"
+        }
+      ]
+    },
+    {
+      "heading": "Array Indices",
+      "lessonContent": [
+        "The individual variables in an array are called *indexed variables*, *subscripted variables*, or *elements*.",
+        "The number inside square brackets is called the *index* or *subscript*.",
+        "Java array indices begin at *0*.",
+        "For an array of length 5, the valid indices are 0, 1, 2, 3, and 4.",
+        "The final valid index is always one less than the array's length.",
+        "Attempting to access an index outside the valid range produces an ArrayIndexOutOfBoundsException."
+      ],
+      "examples": [
+        {
+          "description": "Accessing elements",
+          "code": "double[] score = new double[5];\nscore[0] = 90;\nscore[1] = 80;\nscore[4] = 70;"
+        }
+      ]
+    },
+    {
+      "heading": "Array Length",
+      "lessonContent": [
+        "The number of elements in an array is called its *length*.",
+        "Java provides the length field for obtaining an array's length.",
+        "For an array called score, score.length gives the number of elements.",
+        "Because indices begin at zero, the last valid index is score.length - 1.",
+        "The length field is especially useful for loops because it prevents the loop from depending on a hard-coded array size."
+      ],
+      "examples": [
+        {
+          "description": "Using length",
+          "code": "int[] scores = new int[5];\nSystem.out.println(scores.length);"
+        },
+        {
+          "description": "Looping through an entire array",
+          "code": "for (int index = 0; index < scores.length; index++) {\n    System.out.println(scores[index]);\n}"
+        }
+      ]
+    },
+    {
+      "heading": "Assigning Array Elements",
+      "lessonContent": [
+        "An indexed variable can be used like an ordinary variable of the array's base type.",
+        "A value can be assigned to an element using its index.",
+        "An element can be used in an expression.",
+        "An element can be printed, compared, modified, or passed to a method."
+      ],
+      "examples": [
+        {
+          "description": "Using indexed variables",
+          "code": "double[] score = new double[5];\nscore[3] = 32;\nscore[0] = score[3] + 10;\nSystem.out.println(score[0]);"
+        }
+      ]
+    },
+    {
+      "heading": "Computed Indices",
+      "lessonContent": [
+        "The index does not have to be a literal number.",
+        "Any expression that evaluates to an appropriate nonnegative int can be used as an index.",
+        "A variable is commonly used as an index inside a loop.",
+        "Computed indices allow a program to process an array systematically."
+      ],
+      "examples": [
+        {
+          "description": "Using a variable as an index",
+          "code": "int index = 3;\ndouble[] score = new double[5];\nscore[index] = 75;"
+        },
+        {
+          "description": "Using a loop variable as an index",
+          "code": "for (int index = 0; index < score.length; index++) {\n    System.out.println(score[index]);\n}"
+        }
+      ]
+    },
+    {
+      "heading": "Array Initialization",
+      "lessonContent": [
+        "Array elements can be assigned individually after the array is created.",
+        "Java also provides array initializer syntax for supplying values when an array is declared.",
+        "When an initializer is used, Java determines the array length from the number of supplied elements.",
+        "The values in an array initializer must be compatible with the array's base type."
+      ],
+      "examples": [
+        {
+          "description": "Array initializer",
+          "code": "int[] scores = {80, 75, 90, 65, 88};"
+        }
+      ]
+    },
+    {
+      "heading": "Default Array Values",
+      "lessonContent": [
+        "When an array is created, its elements are automatically initialized to default values.",
+        "Numeric primitive elements are initialized to zero.",
+        "boolean elements are initialized to false.",
+        "char elements are initialized to the null character.",
+        "Reference-type elements are initialized to null.",
+        "The default value is different from an explicit value supplied by the programmer."
+      ],
+      "examples": [
+        {
+          "description": "Default numeric values",
+          "code": "int[] numbers = new int[3];\nSystem.out.println(numbers[0]);\nSystem.out.println(numbers[1]);\nSystem.out.println(numbers[2]);"
+        }
+      ]
+    },
+    {
+      "heading": "Arrays of Different Base Types",
+      "lessonContent": [
+        "The base type of an array can be any Java type.",
+        "Arrays can contain int, double, char, boolean, String, or other reference types.",
+        "All elements in one array must have the same declared base type.",
+        "The type determines what values each indexed variable can hold."
+      ],
+      "examples": [
+        {
+          "description": "Different array types",
+          "code": "int[] numbers = new int[10];\ndouble[] prices = new double[10];\nchar[] letters = new char[10];\nString[] names = new String[10];"
+        }
+      ]
+    },
+    {
+      "heading": "Arrays of Objects",
+      "lessonContent": [
+        "An array can have a class type as its base type.",
+        "Creating an array of a class type creates the array object but does not automatically create a separate object for every element.",
+        "The elements initially contain null references.",
+        "Each object must be created separately before an element can refer to that object."
+      ],
+      "examples": [
+        {
+          "description": "Creating an array of references",
+          "code": "Person[] people = new Person[3];"
+        },
+        {
+          "description": "Creating objects for the elements",
+          "code": "people[0] = new Person();\npeople[1] = new Person();\npeople[2] = new Person();"
+        }
+      ]
+    },
+    {
+      "heading": "Processing Arrays with for Loops",
+      "lessonContent": [
+        "A for loop is commonly used to process every element of an array.",
+        "The loop index normally begins at 0.",
+        "The loop continues while the index is less than the array's length.",
+        "The index is increased after each iteration.",
+        "Using array.length rather than a hard-coded length allows the same code to work with arrays of different sizes."
+      ],
+      "examples": [
+        {
+          "description": "Printing all elements",
+          "code": "for (int index = 0; index < score.length; index++) {\n    System.out.println(score[index]);\n}"
+        }
+      ]
+    },
+    {
+      "heading": "Finding a Maximum",
+      "lessonContent": [
+        "An array can retain a group of values so they can be processed after all values have been stored.",
+        "To find a maximum, initialize the current maximum using an appropriate array element.",
+        "Compare each remaining element with the current maximum.",
+        "Replace the maximum when a larger value is found.",
+        "The final maximum is the largest value encountered."
+      ],
+      "examples": [
+        {
+          "description": "Finding the largest value",
+          "code": "int[] scores = {70, 85, 91, 64, 88};\nint max = scores[0];\n\nfor (int index = 1; index < scores.length; index++) {\n    if (scores[index] > max) {\n        max = scores[index];\n    }\n}\n\nSystem.out.println(max);"
+        }
+      ]
+    },
+    {
+      "heading": "Summing Array Elements",
+      "lessonContent": [
+        "An accumulator variable can be used to calculate the sum of all elements in an array.",
+        "The accumulator should be initialized before the loop.",
+        "Each element is added to the accumulator during an iteration.",
+        "After the loop, the accumulator contains the total."
+      ],
+      "examples": [
+        {
+          "description": "Calculating a sum",
+          "code": "int[] values = {10, 20, 30, 40};\nint sum = 0;\n\nfor (int index = 0; index < values.length; index++) {\n    sum += values[index];\n}\n\nSystem.out.println(sum);"
+        }
+      ]
+    },
+    {
+      "heading": "Calculating an Average",
+      "lessonContent": [
+        "An average can be calculated by dividing the sum of the values by the number of values.",
+        "The number of values is represented by the array length.",
+        "When using integer values, cast or convert the sum or length to a floating-point type if a fractional average is required.",
+        "An empty array must be handled carefully because division by zero is not valid."
+      ],
+      "examples": [
+        {
+          "description": "Calculating an average",
+          "code": "int[] scores = {80, 70, 90};\nint sum = 0;\n\nfor (int score : scores) {\n    sum += score;\n}\n\ndouble average = (double) sum / scores.length;"
+        }
+      ]
+    },
+    {
+      "heading": "Enhanced for Loop",
+      "lessonContent": [
+        "Java provides an enhanced for loop for processing each element of an array or other iterable collection.",
+        "The enhanced for loop does not require an explicit index.",
+        "It is useful when the program needs each element but does not need to know its position.",
+        "When an index is required, a traditional for loop is more appropriate."
+      ],
+      "examples": [
+        {
+          "description": "Enhanced for loop",
+          "code": "int[] scores = {80, 70, 90};\nfor (int score : scores) {\n    System.out.println(score);\n}"
+        }
+      ]
+    },
+    {
+      "heading": "Arrays and Methods",
+      "lessonContent": [
+        "An array can be passed to a method as an argument.",
+        "The method parameter is declared using the array type.",
+        "A method can return an array by using an array type as its return type.",
+        "Because arrays are objects, a method receiving an array reference can modify the elements of the original array."
+      ],
+      "examples": [
+        {
+          "description": "Passing an array to a method",
+          "code": "public static int sum(int[] values) {\n    int total = 0;\n    for (int value : values) {\n        total += value;\n    }\n    return total;\n}"
+        }
+      ]
+    },
+    {
+      "heading": "Two-Dimensional Arrays",
+      "lessonContent": [
+        "Java supports arrays whose elements are themselves arrays.",
+        "A two-dimensional array can be used to represent rows and columns of data.",
+        "The first index identifies the row and the second index identifies the column.",
+        "Nested loops are commonly used to process two-dimensional arrays."
+      ],
+      "examples": [
+        {
+          "description": "Creating and accessing a two-dimensional array",
+          "code": "int[][] matrix = new int[3][4];\nmatrix[0][0] = 10;\nmatrix[2][3] = 20;"
+        },
+        {
+          "description": "Processing rows and columns",
+          "code": "for (int row = 0; row < matrix.length; row++) {\n    for (int column = 0; column < matrix[row].length; column++) {\n        System.out.println(matrix[row][column]);\n    }\n}"
+        }
+      ]
+    },
+    {
+      "heading": "Common Array Errors",
+      "lessonContent": [
+        "An array index must be between 0 and length - 1.",
+        "Using a negative index or an index greater than or equal to the array length causes an ArrayIndexOutOfBoundsException.",
+        "Confusing an array's length with its final index is a common programming error.",
+        "An array variable that contains null cannot be used to access elements until it refers to an actual array object.",
+        "An array of objects may contain null elements even though the array itself exists."
+      ],
+      "examples": [
+        {
+          "description": "Correct index boundary",
+          "code": "int[] values = new int[5];\nfor (int index = 0; index < values.length; index++) {\n    System.out.println(values[index]);\n}"
+        }
+      ]
+    }
+  ],
+  "reference": {
+    "book": "Absolute Java by Walter Savitch"
+  }
+}

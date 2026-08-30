@@ -1,0 +1,349 @@
+{
+  "title": "INPUT & OUTPUT",
+  "description": "Allow Java programs to communicate with users by displaying output and reading input from the keyboard.",
+  "headings": [
+    {
+      "heading": "What Input and Output Mean",
+      "lessonContent": [
+        "*Input* is information supplied to a program.",
+        "*Output* is information produced by a program.",
+        "A Java program can receive input from sources such as the keyboard and can send output to destinations such as the console.",
+        "Input and output allow a program to interact with users and external data.",
+        "The Scanner class provides a convenient way to read keyboard input from System.in."
+      ],
+      "examples": [
+        {
+          "description": "Basic console interaction",
+          "code": "Scanner keyboard = new Scanner(System.in);\nSystem.out.println(\"Enter your name:\");\nString name = keyboard.nextLine();\nSystem.out.println(\"Hello, \" + name);"
+        }
+      ]
+    },
+    {
+      "heading": "System.out",
+      "lessonContent": [
+        "Java's System.out object is commonly used to display output in the console.",
+        "System.out.println displays a value followed by a new line.",
+        "System.out.print displays a value without automatically moving to the next line.",
+        "Output methods can display Strings, numbers, characters, Boolean values, and the results of expressions.",
+        "The + operator can concatenate text with other values."
+      ],
+      "examples": [
+        {
+          "description": "println",
+          "code": "System.out.println(\"Hello\");\nSystem.out.println(25);"
+        },
+        {
+          "description": "print",
+          "code": "System.out.print(\"Hello \");\nSystem.out.print(\"Java\");"
+        },
+        {
+          "description": "Combining text and values",
+          "code": "int score = 85;\nSystem.out.println(\"Your score is \" + score);"
+        }
+      ]
+    },
+    {
+      "heading": "Escape Sequences",
+      "lessonContent": [
+        "Special characters can be represented inside String literals using escape sequences.",
+        "\\n represents a new line.",
+        "\\t represents a tab.",
+        "\\\" represents a double quotation mark inside a String.",
+        "\\\\ represents a backslash.",
+        "Escape sequences allow output to contain characters that would otherwise have special meaning."
+      ],
+      "examples": [
+        {
+          "description": "Using escape sequences",
+          "code": "System.out.println(\"Name:\\tAlex\");\nSystem.out.println(\"First line\\nSecond line\");"
+        }
+      ]
+    },
+    {
+      "heading": "The Scanner Class",
+      "lessonContent": [
+        "The *Scanner* class can be used to read input from the keyboard.",
+        "Scanner belongs to the java.util package and normally must be imported before it is used.",
+        "System.in represents standard input, which is commonly connected to the keyboard.",
+        "A Scanner object can be connected to System.in to read values entered by the user."
+      ],
+      "examples": [
+        {
+          "description": "Creating a Scanner",
+          "code": "import java.util.Scanner;\n\nScanner keyboard = new Scanner(System.in);"
+        }
+      ]
+    },
+    {
+      "heading": "Reading Integers",
+      "lessonContent": [
+        "The nextInt method reads the next input token as an int.",
+        "The input must contain a valid integer for nextInt to successfully read it.",
+        "The returned integer can be assigned directly to an int variable.",
+        "After reading an integer, subsequent Scanner operations can continue reading from the input."
+      ],
+      "examples": [
+        {
+          "description": "Reading an integer",
+          "code": "Scanner keyboard = new Scanner(System.in);\nSystem.out.print(\"Enter your age: \");\nint age = keyboard.nextInt();"
+        }
+      ]
+    },
+    {
+      "heading": "Reading Decimal Numbers",
+      "lessonContent": [
+        "The nextDouble method reads the next input token as a double.",
+        "The input must be compatible with the expected numeric format.",
+        "The resulting double can be assigned to a double variable or used directly in an expression."
+      ],
+      "examples": [
+        {
+          "description": "Reading a decimal number",
+          "code": "System.out.print(\"Enter the price: \");\ndouble price = keyboard.nextDouble();"
+        }
+      ]
+    },
+    {
+      "heading": "Reading Strings",
+      "lessonContent": [
+        "The next method reads the next input token as a String.",
+        "The nextLine method reads the remainder of the current input line as a String.",
+        "next is appropriate when input is separated into individual tokens.",
+        "nextLine is appropriate when spaces within the complete line should be included.",
+        "When switching from nextInt or nextDouble to nextLine, the remaining line terminator may need to be consumed first."
+      ],
+      "examples": [
+        {
+          "description": "Reading a token",
+          "code": "String name = keyboard.next();"
+        },
+        {
+          "description": "Reading a complete line",
+          "code": "String sentence = keyboard.nextLine();"
+        }
+      ]
+    },
+    {
+      "heading": "Reading Characters",
+      "lessonContent": [
+        "Scanner does not provide a dedicated nextChar method.",
+        "A character can be obtained by reading a String and accessing one of its characters.",
+        "The charAt method returns the character at a specified index.",
+        "String indices begin at zero."
+      ],
+      "examples": [
+        {
+          "description": "Reading a character",
+          "code": "String input = keyboard.next();\nchar firstCharacter = input.charAt(0);"
+        }
+      ]
+    },
+    {
+      "heading": "Prompting the User",
+      "lessonContent": [
+        "A prompt is output displayed to tell the user what input is expected.",
+        "A clear prompt should identify the required type or purpose of the input.",
+        "The program should normally display a prompt before attempting to read user input.",
+        "Prompts improve usability by making the expected interaction explicit."
+      ],
+      "examples": [
+        {
+          "description": "A clear input prompt",
+          "code": "System.out.print(\"Enter a positive integer: \");\nint number = keyboard.nextInt();"
+        }
+      ]
+    },
+    {
+      "heading": "Input Validation",
+      "lessonContent": [
+        "A program should not assume that every input value is valid.",
+        "Input can be checked using conditional statements before it is processed.",
+        "When input must satisfy a condition, a loop can repeatedly request input until valid data is supplied.",
+        "The condition used for validation should describe what constitutes acceptable input."
+      ],
+      "examples": [
+        {
+          "description": "Validating a positive number",
+          "code": "System.out.print(\"Enter a positive number: \");\nint number = keyboard.nextInt();\n\nwhile (number <= 0) {\n    System.out.print(\"Invalid. Enter a positive number: \");\n    number = keyboard.nextInt();\n}"
+        }
+      ]
+    },
+    {
+      "heading": "Sentinel Input",
+      "lessonContent": [
+        "A sentinel is a special value used to signal that input has ended.",
+        "The sentinel must not be confused with valid data.",
+        "The program should check whether an input value is the sentinel before processing it as ordinary data.",
+        "Sentinel-controlled input commonly uses a while loop.",
+        "The sentinel is normally not included in calculations such as sums or averages."
+      ],
+      "examples": [
+        {
+          "description": "Reading until a sentinel",
+          "code": "double next;\ndouble sum = 0;\nint count = 0;\n\nnext = keyboard.nextDouble();\nwhile (next >= 0) {\n    sum += next;\n    count++;\n    next = keyboard.nextDouble();\n}\n\nif (count > 0) {\n    System.out.println(\"Average: \" + (sum / count));\n}"
+        }
+      ]
+    },
+    {
+      "heading": "Reading Multiple Values",
+      "lessonContent": [
+        "A program can read multiple values by repeatedly calling Scanner methods.",
+        "A loop can be used when the number of inputs is known or when input continues until a sentinel or other condition occurs.",
+        "Each input value can be stored in a variable or processed immediately.",
+        "When values need to be used later, they can be stored in variables or an array."
+      ],
+      "examples": [
+        {
+          "description": "Reading five scores",
+          "code": "int[] scores = new int[5];\n\nfor (int index = 0; index < scores.length; index++) {\n    System.out.print(\"Enter score \" + (index + 1) + \": \");\n    scores[index] = keyboard.nextInt();\n}"
+        }
+      ]
+    },
+    {
+      "heading": "Input and Flow of Control",
+      "lessonContent": [
+        "Input is frequently combined with flow-of-control statements.",
+        "A program can use input to determine which branch of an if statement executes.",
+        "Input can also determine whether a loop continues.",
+        "A do-while loop is useful when a program must prompt the user at least once before deciding whether to continue."
+      ],
+      "examples": [
+        {
+          "description": "Input-controlled loop",
+          "code": "String answer;\n\ndo {\n    System.out.print(\"Continue? \");\n    answer = keyboard.next();\n} while (answer.equals(\"yes\"));"
+        }
+      ]
+    },
+    {
+      "heading": "Formatting Output",
+      "lessonContent": [
+        "Output should present information clearly so the user can understand the result.",
+        "Text can be combined with variables using String concatenation.",
+        "For more controlled formatting, Java provides System.out.printf.",
+        "Formatted output can specify how numerical values should be displayed."
+      ],
+      "examples": [
+        {
+          "description": "Formatted output",
+          "code": "double average = 72.4567;\nSystem.out.printf(\"Average: %.2f%n\", average);"
+        }
+      ]
+    },
+    {
+      "heading": "printf Format Specifiers",
+      "lessonContent": [
+        "The printf method uses format specifiers to control output.",
+        "%d is commonly used for integer values.",
+        "%f is used for floating-point values.",
+        "%.2f displays a floating-point value with two digits after the decimal point.",
+        "%s is used for Strings.",
+        "%c is used for characters.",
+        "%n produces a platform-independent line separator."
+      ],
+      "examples": [
+        {
+          "description": "Formatted values",
+          "code": "int score = 85;\ndouble average = 72.4567;\nString name = \"Alex\";\n\nSystem.out.printf(\"%s scored %d and has an average of %.2f%n\", name, score, average);"
+        }
+      ]
+    },
+    {
+      "heading": "The main Method",
+      "lessonContent": [
+        "A Java application commonly begins execution in a main method.",
+        "The standard main method declaration is public static void main(String[] args).",
+        "public allows the Java runtime to access the method.",
+        "static allows the method to be invoked without first creating an object of the class.",
+        "void indicates that the method does not return a value.",
+        "String[] args is an array containing command-line arguments supplied to the program."
+      ],
+      "examples": [
+        {
+          "description": "A basic Java program",
+          "code": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"Hello, Java!\");\n    }\n}"
+        }
+      ]
+    },
+    {
+      "heading": "Command-Line Arguments",
+      "lessonContent": [
+        "The main method receives command-line arguments through its String[] args parameter.",
+        "Each argument is stored as a String.",
+        "The first argument is args[0].",
+        "The number of supplied arguments is obtained using args.length.",
+        "A String argument can be converted to a numeric type when necessary."
+      ],
+      "examples": [
+        {
+          "description": "Accessing command-line arguments",
+          "code": "public static void main(String[] args) {\n    if (args.length > 0) {\n        System.out.println(\"First argument: \" + args[0]);\n    }\n}"
+        }
+      ]
+    },
+    {
+      "heading": "Closing a Scanner",
+      "lessonContent": [
+        "A Scanner connected to System.in can be closed when the program no longer needs it.",
+        "Closing a Scanner connected to System.in also closes the underlying input stream.",
+        "For simple programs, a Scanner can remain open until the program terminates.",
+        "In larger applications, resource management should be handled deliberately."
+      ],
+      "examples": [
+        {
+          "description": "Closing the Scanner",
+          "code": "Scanner keyboard = new Scanner(System.in);\n\nint number = keyboard.nextInt();\n\nkeyboard.close();"
+        }
+      ]
+    },
+    {
+      "heading": "Handling Invalid Numeric Input",
+      "lessonContent": [
+        "Scanner methods such as nextInt and nextDouble expect input compatible with the requested type.",
+        "If the next input cannot be interpreted as the requested type, Java can throw an InputMismatchException.",
+        "Programs that need robust user interaction should validate or handle potentially invalid input rather than assuming that users always enter the expected type.",
+        "Exception handling can be used when a program needs to recover from invalid input."
+      ],
+      "examples": [
+        {
+          "description": "Checking whether an integer is available",
+          "code": "if (keyboard.hasNextInt()) {\n    int number = keyboard.nextInt();\n    System.out.println(number);\n} else {\n    System.out.println(\"Invalid integer input.\");\n}"
+        }
+      ]
+    },
+    {
+      "heading": "Combining Input, Processing, and Output",
+      "lessonContent": [
+        "A typical interactive Java program follows the pattern *input → processing → output*.",
+        "Input supplies the data required by the algorithm.",
+        "Processing applies calculations, decisions, or other operations to the data.",
+        "Output communicates the resulting information to the user.",
+        "Loops can repeat the input and processing stages when multiple values must be handled."
+      ],
+      "examples": [
+        {
+          "description": "Complete input-processing-output example",
+          "code": "import java.util.Scanner;\n\npublic class Average {\n    public static void main(String[] args) {\n        Scanner keyboard = new Scanner(System.in);\n\n        System.out.print(\"Enter first score: \");\n        double first = keyboard.nextDouble();\n\n        System.out.print(\"Enter second score: \");\n        double second = keyboard.nextDouble();\n\n        double average = (first + second) / 2;\n\n        System.out.println(\"Average: \" + average);\n    }\n}"
+        }
+      ]
+    },
+    {
+      "heading": "Input, Arrays, and Loops",
+      "lessonContent": [
+        "Arrays, loops, and input can be combined to store and process an arbitrary number of values.",
+        "The array length determines how many values can be stored.",
+        "A loop can use the array index to determine where each input value is stored.",
+        "After input is complete, another loop can process the stored values.",
+        "This pattern is useful when values must be retained for later calculations such as finding a maximum, minimum, sum, or average."
+      ],
+      "examples": [
+        {
+          "description": "Reading and processing an array",
+          "code": "Scanner keyboard = new Scanner(System.in);\nint[] scores = new int[5];\n\nfor (int index = 0; index < scores.length; index++) {\n    System.out.print(\"Enter score \" + (index + 1) + \": \");\n    scores[index] = keyboard.nextInt();\n}\n\nint sum = 0;\nfor (int score : scores) {\n    sum += score;\n}\n\nSystem.out.println(\"Total: \" + sum);"
+        }
+      ]
+    }
+  ],
+  "reference": {
+    "book": "Absolute Java by Walter Savitch"
+  }
+}

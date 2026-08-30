@@ -1,0 +1,590 @@
+{
+  "title": "FLOW OF CONTROL",
+  "sections": [
+    {
+      "type": "heading",
+      "content": "Introduction to Flow of Control"
+    },
+    {
+      "type": "content",
+      "content": "Flow of control determines the order in which statements in a Java program are executed. By default, Java executes statements sequentially from top to bottom. Flow control statements allow a program to make decisions, repeat operations, and select different actions based on conditions."
+    },
+    {
+      "type": "important",
+      "content": "*Flow of control allows a program to choose which statements to execute and how many times to execute them.*"
+    },
+    {
+      "type": "content",
+      "content": "The main categories of flow control are branching statements and looping statements. Branching statements choose between alternative paths of execution. Looping statements repeat a block of code while a condition remains true or until a required condition is reached."
+    },
+    {
+      "type": "heading",
+      "content": "Boolean Expressions"
+    },
+    {
+      "type": "content",
+      "content": "A Boolean expression is an expression that evaluates to one of two values: true or false. Boolean expressions are used to control branching and looping statements."
+    },
+    {
+      "type": "important",
+      "content": "*A condition used by an if statement or loop must evaluate to a Boolean value.*"
+    },
+    {
+      "type": "content",
+      "content": "Boolean expressions commonly use relational operators to compare values. The result of a comparison is either true or false."
+    },
+    {
+      "type": "example",
+      "language": "java",
+      "code": "int score = 75;\nboolean passed = score >= 50;"
+    },
+    {
+      "type": "content",
+      "content": "In this example, the expression score >= 50 evaluates to true because 75 is greater than or equal to 50."
+    },
+    {
+      "type": "heading",
+      "content": "Relational Operators"
+    },
+    {
+      "type": "content",
+      "content": "Relational operators compare two values and produce a Boolean result."
+    },
+    {
+      "type": "instruction",
+      "content": "Use == to test whether two values are equal."
+    },
+    {
+      "type": "example",
+      "language": "java",
+      "code": "x == y"
+    },
+    {
+      "type": "instruction",
+      "content": "Use != to test whether two values are not equal."
+    },
+    {
+      "type": "example",
+      "language": "java",
+      "code": "x != y"
+    },
+    {
+      "type": "instruction",
+      "content": "Use > to test whether the value on the left is greater than the value on the right."
+    },
+    {
+      "type": "instruction",
+      "content": "Use < to test whether the value on the left is less than the value on the right."
+    },
+    {
+      "type": "instruction",
+      "content": "Use >= to test whether the value on the left is greater than or equal to the value on the right."
+    },
+    {
+      "type": "instruction",
+      "content": "Use <= to test whether the value on the left is less than or equal to the value on the right."
+    },
+    {
+      "type": "important",
+      "content": "*Do not confuse == with =. The == operator compares values, while = assigns a value to a variable.*"
+    },
+    {
+      "type": "example",
+      "language": "java",
+      "code": "int number = 10;\nif (number == 10)\n{\n    System.out.println(\"The number is 10\");\n}"
+    },
+    {
+      "type": "heading",
+      "content": "Logical Operators"
+    },
+    {
+      "type": "content",
+      "content": "Logical operators combine or modify Boolean expressions. They allow multiple conditions to be evaluated together."
+    },
+    {
+      "type": "instruction",
+      "content": "Use && for logical AND. The complete expression is true only when both conditions are true."
+    },
+    {
+      "type": "example",
+      "language": "java",
+      "code": "age >= 18 && hasLicense == true"
+    },
+    {
+      "type": "instruction",
+      "content": "Use || for logical OR. The complete expression is true when at least one condition is true."
+    },
+    {
+      "type": "example",
+      "language": "java",
+      "code": "day.equals(\"Saturday\") || day.equals(\"Sunday\")"
+    },
+    {
+      "type": "instruction",
+      "content": "Use ! for logical NOT. The operator reverses a Boolean value."
+    },
+    {
+      "type": "example",
+      "language": "java",
+      "code": "!isLoggedIn"
+    },
+    {
+      "type": "important",
+      "content": "*&& requires both conditions to be true. || requires at least one condition to be true. ! reverses a Boolean value.*"
+    },
+    {
+      "type": "heading",
+      "content": "The if Statement"
+    },
+    {
+      "type": "content",
+      "content": "The if statement executes a statement or block of statements only when its condition evaluates to true. If the condition evaluates to false, the controlled statement is skipped."
+    },
+    {
+      "type": "syntax",
+      "content": "if (Boolean_Expression)\n{\n    Statement_List\n}"
+    },
+    {
+      "type": "instruction",
+      "content": "Place the condition inside parentheses after the keyword if."
+    },
+    {
+      "type": "instruction",
+      "content": "Use braces to group multiple statements into a single block."
+    },
+    {
+      "type": "example",
+      "language": "java",
+      "code": "int score = 80;\n\nif (score >= 50)\n{\n    System.out.println(\"You passed\");\n}"
+    },
+    {
+      "type": "content",
+      "content": "The message is printed only when the condition score >= 50 evaluates to true."
+    },
+    {
+      "type": "heading",
+      "content": "Blocks and Compound Statements"
+    },
+    {
+      "type": "content",
+      "content": "A block, also called a compound statement, is a group of Java statements enclosed in braces. A block allows multiple statements to be controlled by a single if statement, loop, or other control structure."
+    },
+    {
+      "type": "example",
+      "language": "java",
+      "code": "if (score >= 50)\n{\n    System.out.println(\"Passed\");\n    System.out.println(\"Well done\");\n}"
+    },
+    {
+      "type": "important",
+      "content": "*Without braces, an if statement normally controls only the next single statement.*"
+    },
+    {
+      "type": "example",
+      "language": "java",
+      "code": "if (score >= 50)\n    System.out.println(\"Passed\");\n\nSystem.out.println(\"Program complete\");"
+    },
+    {
+      "type": "content",
+      "content": "In this example, only the first println statement belongs to the if statement. The second println statement executes regardless of the condition."
+    },
+    {
+      "type": "heading",
+      "content": "The if-else Statement"
+    },
+    {
+      "type": "content",
+      "content": "The if-else statement provides two alternative execution paths. One block executes when the condition is true, and the other block executes when the condition is false."
+    },
+    {
+      "type": "syntax",
+      "content": "if (Boolean_Expression)\n{\n    Statements_When_True\n}\nelse\n{\n    Statements_When_False\n}"
+    },
+    {
+      "type": "example",
+      "language": "java",
+      "code": "int score = 45;\n\nif (score >= 50)\n{\n    System.out.println(\"Passed\");\n}\nelse\n{\n    System.out.println(\"Failed\");\n}"
+    },
+    {
+      "type": "important",
+      "content": "*Exactly one branch of an if-else statement is executed.*"
+    },
+    {
+      "type": "heading",
+      "content": "Multiple Branches with else if"
+    },
+    {
+      "type": "content",
+      "content": "An if statement can test multiple conditions by using else if clauses. Conditions are tested from top to bottom. Once a condition evaluates to true, its associated block executes and the remaining conditions are skipped."
+    },
+    {
+      "type": "syntax",
+      "content": "if (Condition_1)\n{\n    Statements_1\n}\nelse if (Condition_2)\n{\n    Statements_2\n}\nelse if (Condition_3)\n{\n    Statements_3\n}\nelse\n{\n    Default_Statements\n}"
+    },
+    {
+      "type": "example",
+      "language": "java",
+      "code": "int mark = 72;\n\nif (mark >= 75)\n{\n    System.out.println(\"Distinction\");\n}\nelse if (mark >= 50)\n{\n    System.out.println(\"Pass\");\n}\nelse\n{\n    System.out.println(\"Fail\");\n}"
+    },
+    {
+      "type": "important",
+      "content": "*Order conditions carefully in an else-if chain because Java stops testing after the first true condition.*"
+    },
+    {
+      "type": "heading",
+      "content": "Nested if Statements"
+    },
+    {
+      "type": "content",
+      "content": "A nested if statement is an if statement placed inside another if statement. Nested conditions are useful when a second decision should only be made after an earlier condition is satisfied."
+    },
+    {
+      "type": "example",
+      "language": "java",
+      "code": "if (age >= 18)\n{\n    if (hasLicense)\n    {\n        System.out.println(\"Eligible to drive\");\n    }\n}"
+    },
+    {
+      "type": "content",
+      "content": "The inner condition is evaluated only when the outer condition is true."
+    },
+    {
+      "type": "heading",
+      "content": "Comparing Strings"
+    },
+    {
+      "type": "content",
+      "content": "Strings are objects in Java. String values should generally be compared using methods such as equals or equalsIgnoreCase rather than using ==."
+    },
+    {
+      "type": "instruction",
+      "content": "Use equals to compare the contents of two strings while considering uppercase and lowercase letters."
+    },
+    {
+      "type": "example",
+      "language": "java",
+      "code": "if (name.equals(\"Java\"))\n{\n    System.out.println(\"Correct\");\n}"
+    },
+    {
+      "type": "instruction",
+      "content": "Use equalsIgnoreCase when two strings should be considered equal regardless of letter case."
+    },
+    {
+      "type": "example",
+      "language": "java",
+      "code": "if (month.equalsIgnoreCase(\"January\"))\n{\n    System.out.println(\"First month\");\n}"
+    },
+    {
+      "type": "important",
+      "content": "*Use equals or equalsIgnoreCase to compare String contents instead of ==.*"
+    },
+    {
+      "type": "heading",
+      "content": "The switch Statement"
+    },
+    {
+      "type": "content",
+      "content": "A switch statement selects one of several possible execution paths based on the value of an expression. Each possible value is represented by a case label."
+    },
+    {
+      "type": "syntax",
+      "content": "switch (Expression)\n{\n    case Value_1:\n        Statements;\n        break;\n    case Value_2:\n        Statements;\n        break;\n    default:\n        Statements;\n}"
+    },
+    {
+      "type": "example",
+      "language": "java",
+      "code": "int month = 2;\n\nswitch (month)\n{\n    case 1:\n        System.out.println(\"January\");\n        break;\n    case 2:\n        System.out.println(\"February\");\n        break;\n    case 3:\n        System.out.println(\"March\");\n        break;\n    default:\n        System.out.println(\"Invalid month\");\n}"
+    },
+    {
+      "type": "instruction",
+      "content": "Use case labels to define alternative values."
+    },
+    {
+      "type": "instruction",
+      "content": "Use break when execution should leave the switch statement after a matching case."
+    },
+    {
+      "type": "instruction",
+      "content": "Use default to define an action when no case matches."
+    },
+    {
+      "type": "important",
+      "content": "*Without break, execution can continue into the next case. This behavior is called fall-through.*"
+    },
+    {
+      "type": "heading",
+      "content": "Introduction to Loops"
+    },
+    {
+      "type": "content",
+      "content": "A loop repeatedly executes a statement or block of statements. Loops are used when an operation must be performed multiple times."
+    },
+    {
+      "type": "content",
+      "content": "Java provides several common looping structures, including while loops, do-while loops, and for loops. The appropriate loop depends on when the condition is tested and how repetition is controlled."
+    },
+    {
+      "type": "heading",
+      "content": "The while Loop"
+    },
+    {
+      "type": "content",
+      "content": "A while loop tests its Boolean condition before executing its body. The body repeats while the condition remains true."
+    },
+    {
+      "type": "syntax",
+      "content": "while (Boolean_Expression)\n{\n    Statement_List\n}"
+    },
+    {
+      "type": "example",
+      "language": "java",
+      "code": "int count = 1;\n\nwhile (count <= 5)\n{\n    System.out.println(count);\n    count++;\n}"
+    },
+    {
+      "type": "content",
+      "content": "The condition is checked before every iteration. If the condition is initially false, the body of the while loop does not execute."
+    },
+    {
+      "type": "important",
+      "content": "*A while loop can execute zero or more times.*"
+    },
+    {
+      "type": "heading",
+      "content": "Loop Control Variables"
+    },
+    {
+      "type": "content",
+      "content": "Many loops use a control variable to track progress. The variable is initialized before the loop, tested in the condition, and changed during each iteration."
+    },
+    {
+      "type": "example",
+      "language": "java",
+      "code": "int count = 0;\n\nwhile (count < 10)\n{\n    System.out.println(count);\n    count = count + 1;\n}"
+    },
+    {
+      "type": "important",
+      "content": "*A loop must eventually reach a condition that causes it to stop unless it is intentionally designed to run indefinitely.*"
+    },
+    {
+      "type": "heading",
+      "content": "The do-while Loop"
+    },
+    {
+      "type": "content",
+      "content": "A do-while loop executes its body before testing its condition. The condition is checked after each iteration."
+    },
+    {
+      "type": "syntax",
+      "content": "do\n{\n    Statement_List\n}\nwhile (Boolean_Expression);"
+    },
+    {
+      "type": "example",
+      "language": "java",
+      "code": "int number = 1;\n\ndo\n{\n    System.out.println(number);\n    number++;\n}\nwhile (number <= 5);"
+    },
+    {
+      "type": "important",
+      "content": "*A do-while loop always executes its body at least once.*"
+    },
+    {
+      "type": "content",
+      "content": "Use a do-while loop when an action must occur before it is possible to decide whether the action should be repeated."
+    },
+    {
+      "type": "heading",
+      "content": "The for Loop"
+    },
+    {
+      "type": "content",
+      "content": "A for loop combines initialization, condition testing, and updating in a single control statement. It is commonly used when the number of repetitions can be controlled by a counter."
+    },
+    {
+      "type": "syntax",
+      "content": "for (Initialization; Boolean_Expression; Update)\n{\n    Statement_List\n}"
+    },
+    {
+      "type": "example",
+      "language": "java",
+      "code": "for (int i = 0; i < 5; i++)\n{\n    System.out.println(i);\n}"
+    },
+    {
+      "type": "content",
+      "content": "The initialization executes once before the loop begins. The Boolean expression is checked before each iteration. The update expression executes after each iteration."
+    },
+    {
+      "type": "important",
+      "content": "*The typical order of execution is initialization, condition test, loop body, update, and then another condition test.*"
+    },
+    {
+      "type": "heading",
+      "content": "Variables Declared in a for Loop"
+    },
+    {
+      "type": "content",
+      "content": "A variable can be declared in the initialization portion of a for loop. When declared there, its scope is limited to the loop."
+    },
+    {
+      "type": "example",
+      "language": "java",
+      "code": "for (int n = 1; n < 10; n++)\n{\n    System.out.println(n);\n}"
+    },
+    {
+      "type": "important",
+      "content": "*A variable declared inside the for loop control statement cannot be used outside that loop.*"
+    },
+    {
+      "type": "heading",
+      "content": "Infinite Loops"
+    },
+    {
+      "type": "content",
+      "content": "An infinite loop is a loop that never reaches a stopping condition. Infinite loops usually occur when the condition always evaluates to true or when the loop control variable is not updated correctly."
+    },
+    {
+      "type": "example",
+      "language": "java",
+      "code": "int count = 1;\n\nwhile (count <= 5)\n{\n    System.out.println(count);\n}"
+    },
+    {
+      "type": "content",
+      "content": "This loop does not change count, so count remains equal to 1 and the condition remains true."
+    },
+    {
+      "type": "instruction",
+      "content": "Check that every loop has a valid termination condition and that the values involved in the condition are updated correctly."
+    },
+    {
+      "type": "heading",
+      "content": "Nested Loops"
+    },
+    {
+      "type": "content",
+      "content": "A nested loop is a loop placed inside another loop. For every iteration of the outer loop, the inner loop completes all of its iterations."
+    },
+    {
+      "type": "example",
+      "language": "java",
+      "code": "for (int row = 1; row <= 3; row++)\n{\n    for (int column = 1; column <= 2; column++)\n    {\n        System.out.println(\"Row \" + row + \", Column \" + column);\n    }\n}"
+    },
+    {
+      "type": "content",
+      "content": "Nested loops are useful for operations involving repeated groups, tables, patterns, and multidimensional collections."
+    },
+    {
+      "type": "heading",
+      "content": "break Statements"
+    },
+    {
+      "type": "content",
+      "content": "The break statement immediately ends the nearest enclosing loop or switch statement. Execution continues with the statement following the control structure."
+    },
+    {
+      "type": "example",
+      "language": "java",
+      "code": "for (int i = 0; i < 10; i++)\n{\n    if (i == 5)\n    {\n        break;\n    }\n    System.out.println(i);\n}"
+    },
+    {
+      "type": "content",
+      "content": "When i becomes 5, the break statement ends the loop."
+    },
+    {
+      "type": "heading",
+      "content": "continue Statements"
+    },
+    {
+      "type": "content",
+      "content": "The continue statement skips the remaining statements in the current iteration of a loop and begins the next iteration."
+    },
+    {
+      "type": "example",
+      "language": "java",
+      "code": "for (int i = 1; i <= 5; i++)\n{\n    if (i == 3)\n    {\n        continue;\n    }\n    System.out.println(i);\n}"
+    },
+    {
+      "type": "content",
+      "content": "The value 3 is not printed because continue skips the remaining statements during that iteration."
+    },
+    {
+      "type": "heading",
+      "content": "Choosing a Flow Control Structure"
+    },
+    {
+      "type": "instruction",
+      "content": "Use if when an action should execute only when a condition is true."
+    },
+    {
+      "type": "instruction",
+      "content": "Use if-else when exactly one of two alternative actions should execute."
+    },
+    {
+      "type": "instruction",
+      "content": "Use an else-if chain when multiple conditions must be tested in sequence."
+    },
+    {
+      "type": "instruction",
+      "content": "Use switch when one expression is compared against multiple discrete values."
+    },
+    {
+      "type": "instruction",
+      "content": "Use while when repetition should continue while a condition is true and the number of iterations is not necessarily known beforehand."
+    },
+    {
+      "type": "instruction",
+      "content": "Use do-while when the loop body must execute at least once."
+    },
+    {
+      "type": "instruction",
+      "content": "Use for when initialization, repetition testing, and updating can be clearly expressed together."
+    },
+    {
+      "type": "heading",
+      "content": "Common Flow Control Rules"
+    },
+    {
+      "type": "important",
+      "content": "*Conditions in if statements and loops must evaluate to true or false.*"
+    },
+    {
+      "type": "important",
+      "content": "*Use == for primitive value equality and = for assignment.*"
+    },
+    {
+      "type": "important",
+      "content": "*Use equals or equalsIgnoreCase when comparing String contents.*"
+    },
+    {
+      "type": "important",
+      "content": "*Braces group multiple statements into one block.*"
+    },
+    {
+      "type": "important",
+      "content": "*A while loop can execute zero times, while a do-while loop executes at least once.*"
+    },
+    {
+      "type": "important",
+      "content": "*A for loop is useful when repetition is controlled by initialization, a condition, and an update.*"
+    },
+    {
+      "type": "important",
+      "content": "*Conditions in an else-if chain are evaluated from top to bottom, and execution stops at the first true condition.*"
+    },
+    {
+      "type": "important",
+      "content": "*Use break to immediately exit a loop or switch statement.*"
+    },
+    {
+      "type": "important",
+      "content": "*Use continue to skip the remaining statements in the current loop iteration.*"
+    },
+    {
+      "type": "heading",
+      "content": "Flow of Control Summary"
+    },
+    {
+      "type": "content",
+      "content": "Flow of control gives Java programs the ability to make decisions and repeat operations. Boolean expressions provide true or false conditions that control branching and loops. The if statement performs conditional execution, while if-else and else-if structures select between alternative execution paths. The switch statement selects actions based on discrete values. The while, do-while, and for loops repeat statements under different control conditions. Understanding how conditions, blocks, loop variables, and execution order interact is essential for writing correct Java programs."
+    }
+  ],
+  "reference": {
+    "book": "Absolute Java",
+    "author": "Walter Savitch"
+  }
+}

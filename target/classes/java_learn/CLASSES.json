@@ -1,0 +1,322 @@
+{
+  "title": "CLASSES",
+  "description": "Define Java classes using encapsulation, information hiding, instance variables, methods, access modifiers, constructors, and APIs.",
+  "headings": [
+    {
+      "heading": "What a Class Is",
+      "lessonContent": [
+        "A *class* defines a type of object in Java.",
+        "A class can combine data and actions into one unit.",
+        "The data associated with an object is represented by variables, commonly called instance variables when they belong to an object.",
+        "The actions an object can perform are represented by methods.",
+        "An object is an instance of a class.",
+        "A class acts as a blueprint describing the data and behavior that objects of that type possess."
+      ],
+      "examples": [
+        {
+          "description": "A simple class",
+          "code": "public class Student {\n    String name;\n    int age;\n}"
+        }
+      ]
+    },
+    {
+      "heading": "Objects and Instances",
+      "lessonContent": [
+        "An object is created from a class using the new operator.",
+        "The class determines the structure and behavior of the object.",
+        "Multiple objects can be created from the same class.",
+        "Each object has its own instance variables.",
+        "A reference variable is commonly used to refer to an object."
+      ],
+      "examples": [
+        {
+          "description": "Creating an object",
+          "code": "Student student = new Student();"
+        },
+        {
+          "description": "Creating multiple objects",
+          "code": "Student first = new Student();\nStudent second = new Student();"
+        }
+      ]
+    },
+    {
+      "heading": "Instance Variables",
+      "lessonContent": [
+        "An *instance variable* is a variable declared inside a class but outside the class's methods.",
+        "Each object created from the class normally has its own copy of each instance variable.",
+        "Instance variables represent information associated with an individual object.",
+        "Instance variables should normally be declared private to support information hiding and encapsulation."
+      ],
+      "examples": [
+        {
+          "description": "Private instance variables",
+          "code": "public class Student {\n    private String name;\n    private int age;\n}"
+        }
+      ]
+    },
+    {
+      "heading": "Information Hiding",
+      "lessonContent": [
+        "*Information hiding* means separating the description of how to use a class from the implementation details of the class.",
+        "A programmer who uses a class should not need to know how its methods are implemented internally.",
+        "The implementation details can therefore be treated as hidden from the programmer using the class.",
+        "Information hiding reduces the amount of information that a programmer needs to understand when using a class.",
+        "*Abstraction* is another term associated with information hiding because abstraction removes unnecessary implementation details from what the user needs to understand.",
+        "A well-designed class exposes the information necessary to use it while hiding unnecessary implementation details."
+      ],
+      "examples": [
+        {
+          "description": "Using a class without knowing its implementation",
+          "code": "Student student = new Student();\nstudent.setName(\"Alex\");\nstudent.setAge(20);"
+        }
+      ]
+    },
+    {
+      "heading": "Encapsulation",
+      "lessonContent": [
+        "*Encapsulation* combines data and actions into a single unit, such as a class object.",
+        "Encapsulation also involves hiding implementation details behind a well-defined interface.",
+        "Information hiding and encapsulation support the same general design principle.",
+        "A programmer using a well-designed class should need to understand the class's interface rather than its internal implementation.",
+        "Encapsulation allows a class to control how its internal data is accessed and changed."
+      ],
+      "examples": [
+        {
+          "description": "Encapsulated data and behavior",
+          "code": "public class BankAccount {\n    private double balance;\n\n    public void deposit(double amount) {\n        balance += amount;\n    }\n\n    public double getBalance() {\n        return balance;\n    }\n}"
+        }
+      ]
+    },
+    {
+      "heading": "public and private",
+      "lessonContent": [
+        "Java uses access modifiers to control where class members can be accessed.",
+        "The *public* modifier means that the member can be accessed from code that has appropriate access to the object or class.",
+        "The *private* modifier restricts access to the class in which the member is declared.",
+        "A private instance variable cannot be accessed directly by name from outside its class.",
+        "A private method can be used by other methods within the same class but cannot normally be invoked directly from outside the class.",
+        "Good Java programming practice generally recommends making instance variables private."
+      ],
+      "examples": [
+        {
+          "description": "Private variables",
+          "code": "public class Date {\n    private String month;\n    private int day;\n    private int year;\n}"
+        },
+        {
+          "description": "Direct access is not allowed",
+          "code": "Date date = new Date();\n// date.day = 1;  // Compile-time error if day is private"
+        }
+      ]
+    },
+    {
+      "heading": "Accessing Private Data",
+      "lessonContent": [
+        "Making an instance variable private does not make its value inaccessible.",
+        "The class can provide public methods that read or modify the private data.",
+        "A method that returns the value of a private variable is commonly called a getter or accessor method.",
+        "A method that changes the value of a private variable is commonly called a setter or mutator method.",
+        "Methods can enforce rules before allowing an object's state to change."
+      ],
+      "examples": [
+        {
+          "description": "Getter and setter methods",
+          "code": "public class Student {\n    private String name;\n\n    public String getName() {\n        return name;\n    }\n\n    public void setName(String name) {\n        this.name = name;\n    }\n}"
+        }
+      ]
+    },
+    {
+      "heading": "Methods",
+      "lessonContent": [
+        "A *method* is a named block of code that performs an operation.",
+        "Methods can receive information through parameters and can return a value.",
+        "A method declaration specifies its access modifier, return type, name, parameters, and body.",
+        "A method whose return type is void does not return a value.",
+        "Methods can be public or private.",
+        "Public methods normally form part of the interface through which other code uses a class.",
+        "Private methods are commonly used as helper methods that support other methods in the class."
+      ],
+      "examples": [
+        {
+          "description": "A public method",
+          "code": "public void displayName() {\n    System.out.println(name);\n}"
+        },
+        {
+          "description": "A method returning a value",
+          "code": "public int getAge() {\n    return age;\n}"
+        }
+      ]
+    },
+    {
+      "heading": "Method Parameters",
+      "lessonContent": [
+        "A parameter allows a method to receive data from the code that invokes it.",
+        "Parameters are declared inside the parentheses of the method declaration.",
+        "A method can have zero, one, or multiple parameters.",
+        "Each parameter has a type and a name.",
+        "The arguments supplied during a method call must be compatible with the parameter types."
+      ],
+      "examples": [
+        {
+          "description": "A method with a parameter",
+          "code": "public void setAge(int newAge) {\n    age = newAge;\n}"
+        },
+        {
+          "description": "Calling the method",
+          "code": "student.setAge(21);"
+        }
+      ]
+    },
+    {
+      "heading": "Return Values",
+      "lessonContent": [
+        "A method can return a value using the return statement.",
+        "The return type in the method declaration must be compatible with the returned value.",
+        "A void method does not return a value.",
+        "The value returned by a method can be assigned to a variable, used in an expression, or passed to another method."
+      ],
+      "examples": [
+        {
+          "description": "Returning a calculation",
+          "code": "public int add(int a, int b) {\n    return a + b;\n}"
+        },
+        {
+          "description": "Using the returned value",
+          "code": "int result = calculator.add(5, 3);"
+        }
+      ]
+    },
+    {
+      "heading": "Constructors",
+      "lessonContent": [
+        "A *constructor* is a special class member used when an object is created.",
+        "A constructor has the same name as its class.",
+        "A constructor does not have a return type, not even void.",
+        "Constructors are commonly used to initialize an object's instance variables.",
+        "A class can have multiple constructors as long as their parameter lists differ.",
+        "If a class declares no constructor, Java can provide a default no-argument constructor under the applicable language rules."
+      ],
+      "examples": [
+        {
+          "description": "A constructor",
+          "code": "public class Student {\n    private String name;\n    private int age;\n\n    public Student(String name, int age) {\n        this.name = name;\n        this.age = age;\n    }\n}"
+        },
+        {
+          "description": "Creating an initialized object",
+          "code": "Student student = new Student(\"Alex\", 20);"
+        }
+      ]
+    },
+    {
+      "heading": "The this Reference",
+      "lessonContent": [
+        "The keyword *this* refers to the current object.",
+        "It is commonly used when a parameter has the same name as an instance variable.",
+        "this.name refers to the instance variable belonging to the current object.",
+        "name by itself can refer to the method parameter when a parameter named name is present."
+      ],
+      "examples": [
+        {
+          "description": "Using this to distinguish fields from parameters",
+          "code": "public Student(String name) {\n    this.name = name;\n}"
+        }
+      ]
+    },
+    {
+      "heading": "Class API",
+      "lessonContent": [
+        "*API* stands for Application Programming Interface.",
+        "The API of a class describes how other programmers can use that class.",
+        "A well-designed class allows a programmer to use the class by understanding its public interface rather than reading its implementation.",
+        "The public methods, constructors, and other accessible members form important parts of a class's interface.",
+        "The API should communicate what operations are available and what information those operations require or return."
+      ],
+      "examples": [
+        {
+          "description": "A simple class interface",
+          "code": "public class Account {\n    public Account(double initialBalance);\n    public void deposit(double amount);\n    public boolean withdraw(double amount);\n    public double getBalance();\n}"
+        }
+      ]
+    },
+    {
+      "heading": "Abstract Data Types",
+      "lessonContent": [
+        "*ADT* stands for Abstract Data Type.",
+        "An ADT is a data type designed using good information-hiding principles.",
+        "The user of an ADT interacts with its defined operations rather than depending on implementation details.",
+        "The implementation of an ADT can potentially change without requiring users of the ADT to change how they use it, provided its public interface remains compatible."
+      ],
+      "examples": [
+        {
+          "description": "Using an abstract data type",
+          "code": "BankAccount account = new BankAccount();\naccount.deposit(1000);\nSystem.out.println(account.getBalance());"
+        }
+      ]
+    },
+    {
+      "heading": "Private Helper Methods",
+      "lessonContent": [
+        "A method should normally be private when it is intended only to support other methods inside the same class.",
+        "Private helper methods prevent implementation-specific operations from becoming part of the class's public interface.",
+        "Keeping helper methods private reduces the number of operations a programmer using the class must understand."
+      ],
+      "examples": [
+        {
+          "description": "Private helper method",
+          "code": "private boolean validAmount(double amount) {\n    return amount > 0;\n}\n\npublic void deposit(double amount) {\n    if (validAmount(amount)) {\n        balance += amount;\n    }\n}"
+        }
+      ]
+    },
+    {
+      "heading": "Designing an Encapsulated Class",
+      "lessonContent": [
+        "A well-designed class should hide implementation details that users do not need to access.",
+        "Instance variables should normally be private.",
+        "Methods that other classes need to invoke should normally be public.",
+        "Methods used only internally should normally be private.",
+        "Public methods should provide a simple and clearly defined interface.",
+        "The class should control changes to its internal state when necessary.",
+        "Encapsulation allows the implementation to change while preserving the class's external interface."
+      ],
+      "examples": [
+        {
+          "description": "Encapsulated class",
+          "code": "public class Temperature {\n    private double celsius;\n\n    public Temperature(double celsius) {\n        this.celsius = celsius;\n    }\n\n    public double getCelsius() {\n        return celsius;\n    }\n\n    public double getFahrenheit() {\n        return celsius * 9.0 / 5.0 + 32;\n    }\n}"
+        }
+      ]
+    },
+    {
+      "heading": "Static Members",
+      "lessonContent": [
+        "A *static* member belongs to the class rather than to an individual object.",
+        "An instance variable normally has a separate value for every object.",
+        "A static variable has one class-level value shared by the class's objects.",
+        "A static method can be called using the class name and does not require an object instance.",
+        "The main method is static because Java can invoke it without first creating an object of the program's class."
+      ],
+      "examples": [
+        {
+          "description": "A static method",
+          "code": "public class MathTools {\n    public static int square(int number) {\n        return number * number;\n    }\n}\n\nint result = MathTools.square(5);"
+        }
+      ]
+    },
+    {
+      "heading": "Class Members and Object State",
+      "lessonContent": [
+        "Instance variables represent the state of an individual object.",
+        "Methods define operations that can read or modify that state.",
+        "Two objects created from the same class can have different instance-variable values.",
+        "Calling an instance method on an object operates on that object's state."
+      ],
+      "examples": [
+        {
+          "description": "Separate object state",
+          "code": "Student first = new Student(\"Alex\", 20);\nStudent second = new Student(\"Sam\", 22);"
+        }
+      ]
+    }
+  ],
+  "reference": {
+    "book": "Absolute Java by Walter Savitch"
+  }
+}

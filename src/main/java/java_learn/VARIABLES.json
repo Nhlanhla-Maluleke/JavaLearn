@@ -1,0 +1,379 @@
+{
+  "title": "VARIABLES",
+  "description": "Store, manipulate, and reference data in Java using variables, primitive data types, constants, expressions, and type conversion.",
+  "headings": [
+    {
+      "heading": "What a Variable Is",
+      "lessonContent": [
+        "A *variable* is a named storage location that holds a value during program execution.",
+        "Every Java variable has a type, a name, and a value.",
+        "The type determines what kind of value can be stored and what operations can be performed on that value.",
+        "A variable must be declared before it can normally be used.",
+        "The value stored in a variable can generally be changed by assigning a new value to it.",
+        "A variable name should describe the data represented by the variable."
+      ],
+      "examples": [
+        {
+          "description": "Declaring and assigning variables",
+          "code": "int age;\nage = 20;\n\ndouble price = 49.99;\nboolean passed = true;"
+        }
+      ]
+    },
+    {
+      "heading": "Variable Declaration",
+      "lessonContent": [
+        "A variable declaration specifies the variable's type and name.",
+        "The general form is Type variableName;.",
+        "A declaration does not necessarily assign a value.",
+        "Local variables must be assigned a value before Java allows them to be read.",
+        "Several variables of the same type can be declared in one statement, although separate declarations can improve readability."
+      ],
+      "examples": [
+        {
+          "description": "Declarations",
+          "code": "int score;\ndouble temperature;\nchar grade;\nboolean complete;"
+        }
+      ]
+    },
+    {
+      "heading": "Assignment",
+      "lessonContent": [
+        "The assignment operator is =.",
+        "Assignment stores the value on the right side of the operator in the variable named on the left side.",
+        "The right side is evaluated before the resulting value is assigned.",
+        "Assignment changes the current value of the variable.",
+        "The = operator is different from ==. A single equals sign performs assignment, while == compares two values."
+      ],
+      "examples": [
+        {
+          "description": "Assigning values",
+          "code": "int score;\nscore = 75;\nscore = 80;"
+        },
+        {
+          "description": "Assignment using an expression",
+          "code": "int x = 10;\nint y = 20;\nint total = x + y;"
+        }
+      ]
+    },
+    {
+      "heading": "Primitive Data Types",
+      "lessonContent": [
+        "Java provides several *primitive data types* for representing basic values.",
+        "The integer types are byte, short, int, and long.",
+        "The floating-point types are float and double.",
+        "The char type represents a single character.",
+        "The boolean type represents either true or false.",
+        "*int* is commonly used for ordinary integer calculations.",
+        "*double* is commonly used for decimal calculations.",
+        "*boolean* is used for logical conditions.",
+        "*char* stores a single character rather than a complete String."
+      ],
+      "examples": [
+        {
+          "description": "Common primitive variables",
+          "code": "int count = 10;\nlong population = 8000000L;\ndouble average = 72.5;\nfloat rate = 3.5F;\nchar grade = 'A';\nboolean valid = true;"
+        }
+      ]
+    },
+    {
+      "heading": "int Variables",
+      "lessonContent": [
+        "An int variable stores an integer value.",
+        "Integer literals such as 10, 25, and -7 can be assigned directly to int variables when they are within the valid int range.",
+        "Integer arithmetic involving int values normally produces an int result.",
+        "Integer division discards the fractional portion of the result.",
+        "An int is appropriate when fractional values are not required."
+      ],
+      "examples": [
+        {
+          "description": "Integer arithmetic",
+          "code": "int a = 10;\nint b = 3;\nint sum = a + b;\nint difference = a - b;\nint product = a * b;\nint quotient = a / b;"
+        }
+      ]
+    },
+    {
+      "heading": "double Variables",
+      "lessonContent": [
+        "A double variable stores a floating-point value and can represent fractional quantities.",
+        "Decimal literals such as 3.14 are normally treated as double values.",
+        "Division involving double values can produce a fractional result.",
+        "Floating-point arithmetic is an approximation and should not generally be used as an exact representation of quantities requiring perfect decimal precision."
+      ],
+      "examples": [
+        {
+          "description": "Decimal arithmetic",
+          "code": "double price = 19.95;\ndouble quantity = 3;\ndouble total = price * quantity;\ndouble average = total / quantity;"
+        }
+      ]
+    },
+    {
+      "heading": "boolean Variables",
+      "lessonContent": [
+        "A boolean variable can contain only true or false.",
+        "Boolean values are used extensively in conditional statements and loops.",
+        "Comparison expressions can be assigned to Boolean variables.",
+        "A Boolean variable can be used directly as the condition of an if or loop statement."
+      ],
+      "examples": [
+        {
+          "description": "Boolean values",
+          "code": "boolean loggedIn = true;\nboolean passed = score >= 50;\n\nif (passed) {\n    System.out.println(\"Passed\");\n}"
+        }
+      ]
+    },
+    {
+      "heading": "char Variables",
+      "lessonContent": [
+        "A char variable stores a single Unicode character.",
+        "Character literals are enclosed in single quotation marks.",
+        "A char is different from a String. A char represents one character, while a String represents a sequence of characters."
+      ],
+      "examples": [
+        {
+          "description": "Character values",
+          "code": "char grade = 'A';\nchar firstLetter = 'J';"
+        }
+      ]
+    },
+    {
+      "heading": "String Values",
+      "lessonContent": [
+        "String is a Java class used to represent sequences of characters.",
+        "String literals are enclosed in double quotation marks.",
+        "A String can be stored in a variable and combined with other Strings.",
+        "The + operator can concatenate Strings.",
+        "String is not a primitive data type."
+      ],
+      "examples": [
+        {
+          "description": "Creating and combining Strings",
+          "code": "String firstName = \"John\";\nString lastName = \"Smith\";\nString fullName = firstName + \" \" + lastName;"
+        }
+      ]
+    },
+    {
+      "heading": "Initialization",
+      "lessonContent": [
+        "*Initialization* assigns the first value to a variable when it is declared.",
+        "A variable can be declared and initialized in the same statement.",
+        "Initialization is especially important for local variables because Java does not automatically provide a usable default value for an uninitialized local variable."
+      ],
+      "examples": [
+        {
+          "description": "Initialization",
+          "code": "int count = 0;\ndouble total = 0.0;\nboolean finished = false;\nString name = \"\";"
+        }
+      ]
+    },
+    {
+      "heading": "Constants",
+      "lessonContent": [
+        "A constant is a value that should not change after it has been assigned.",
+        "Java declares constants using the *final* modifier.",
+        "A final variable can be assigned once and cannot subsequently be assigned another value.",
+        "Constant names are conventionally written using uppercase letters with words separated by underscores.",
+        "Constants make programs easier to maintain because a value can be defined once and reused."
+      ],
+      "examples": [
+        {
+          "description": "Declaring a constant",
+          "code": "final double TAX_RATE = 0.15;\nfinal int MAX_SCORE = 100;"
+        }
+      ]
+    },
+    {
+      "heading": "Arithmetic Operators",
+      "lessonContent": [
+        "Java provides +, -, *, /, and % for basic arithmetic.",
+        "The + operator adds numeric values and can also concatenate Strings.",
+        "The - operator subtracts values.",
+        "The * operator multiplies values.",
+        "The / operator performs division.",
+        "The % operator produces the remainder after integer division.",
+        "The remainder operator is useful for determining whether an integer is divisible by another integer."
+      ],
+      "examples": [
+        {
+          "description": "Arithmetic operators",
+          "code": "int a = 17;\nint b = 5;\n\nint sum = a + b;\nint difference = a - b;\nint product = a * b;\nint quotient = a / b;\nint remainder = a % b;"
+        }
+      ]
+    },
+    {
+      "heading": "Increment and Decrement",
+      "lessonContent": [
+        "The ++ operator increases a numeric variable by one.",
+        "The -- operator decreases a numeric variable by one.",
+        "These operators are frequently used in loops.",
+        "The operators can be written before or after a variable.",
+        "The position matters when the expression's resulting value is used as part of a larger expression."
+      ],
+      "examples": [
+        {
+          "description": "Incrementing and decrementing",
+          "code": "int count = 0;\ncount++;\ncount++;\ncount--;"
+        }
+      ]
+    },
+    {
+      "heading": "Compound Assignment",
+      "lessonContent": [
+        "Java provides compound assignment operators such as +=, -=, *=, /=, and %=.",
+        "A compound assignment combines an arithmetic operation with assignment.",
+        "For example, x += 5 is equivalent in effect to x = x + 5.",
+        "Compound assignment can make repeated updates shorter and clearer."
+      ],
+      "examples": [
+        {
+          "description": "Compound assignment",
+          "code": "int score = 10;\nscore += 5;\nscore *= 2;\nscore -= 3;"
+        }
+      ]
+    },
+    {
+      "heading": "Comparison Operators",
+      "lessonContent": [
+        "Comparison operators compare values and produce a boolean result.",
+        "The operators are ==, !=, <, >, <=, and >=.",
+        "== tests whether two values are equal.",
+        "!= tests whether two values are different.",
+        "The comparison operators are commonly used in if statements and loops.",
+        "For objects such as String, == should not generally be used to compare textual content; use String methods such as equals instead."
+      ],
+      "examples": [
+        {
+          "description": "Comparing numeric values",
+          "code": "int score = 75;\nboolean passed = score >= 50;\nboolean perfect = score == 100;"
+        },
+        {
+          "description": "Comparing Strings",
+          "code": "String answer = \"yes\";\nif (answer.equals(\"yes\")) {\n    System.out.println(\"Confirmed\");\n}"
+        }
+      ]
+    },
+    {
+      "heading": "Logical Operators",
+      "lessonContent": [
+        "The && operator represents logical AND. Both conditions must be true for the complete expression to be true.",
+        "The || operator represents logical OR. At least one condition must be true for the complete expression to be true.",
+        "The ! operator represents logical NOT and reverses a Boolean value.",
+        "Logical operators are used to construct more complex conditions."
+      ],
+      "examples": [
+        {
+          "description": "Logical expressions",
+          "code": "int age = 25;\nboolean validAge = age >= 18 && age <= 65;\nboolean special = age < 18 || age > 65;\nboolean notAdult = !validAge;"
+        }
+      ]
+    },
+    {
+      "heading": "Operator Precedence",
+      "lessonContent": [
+        "When an expression contains multiple operators, Java follows rules that determine the order in which operations are performed.",
+        "Parentheses can be used to explicitly control the order of evaluation.",
+        "Multiplication, division, and remainder generally occur before addition and subtraction.",
+        "Comparison operations occur after arithmetic operations.",
+        "Logical operations occur after comparisons.",
+        "Using parentheses can make complex expressions clearer and reduce ambiguity."
+      ],
+      "examples": [
+        {
+          "description": "Using parentheses",
+          "code": "int result = (10 + 5) * 2;\nboolean valid = (score >= 50) && (attempts < 3);"
+        }
+      ]
+    },
+    {
+      "heading": "Type Conversion",
+      "lessonContent": [
+        "Java sometimes converts one numeric type to another when evaluating expressions.",
+        "A conversion from a type with a smaller range or less precision to a compatible wider type can occur automatically.",
+        "A conversion that could lose information generally requires an explicit cast.",
+        "Casting uses the target type in parentheses before the value.",
+        "Converting an integer to a double preserves the integer value while allowing fractional arithmetic.",
+        "Converting a double to an int discards the fractional portion rather than rounding it."
+      ],
+      "examples": [
+        {
+          "description": "Automatic widening conversion",
+          "code": "int number = 10;\ndouble value = number;"
+        },
+        {
+          "description": "Explicit casting",
+          "code": "double value = 9.8;\nint number = (int) value;"
+        },
+        {
+          "description": "Forcing decimal division",
+          "code": "int a = 10;\nint b = 3;\ndouble result = (double) a / b;"
+        }
+      ]
+    },
+    {
+      "heading": "Variable Scope",
+      "lessonContent": [
+        "*Scope* describes the part of a program where a variable can be accessed.",
+        "A local variable declared inside a method is normally accessible only within that method and the appropriate nested blocks.",
+        "A variable declared inside a block is generally accessible only within that block and its nested blocks.",
+        "Variables declared in a for statement can have a scope limited to the for statement.",
+        "Keeping variables in the smallest appropriate scope reduces accidental modification and improves program organization."
+      ],
+      "examples": [
+        {
+          "description": "Block scope",
+          "code": "if (true) {\n    int value = 10;\n    System.out.println(value);\n}\n\n// value is not accessible here"
+        }
+      ]
+    },
+    {
+      "heading": "Variable Naming",
+      "lessonContent": [
+        "Java identifiers can contain letters, digits, underscores, and dollar signs, but they cannot begin with a digit.",
+        "Java is case-sensitive, so score and Score are different identifiers.",
+        "Keywords reserved by Java cannot be used as variable names.",
+        "Use descriptive names that communicate what the variable represents.",
+        "The conventional Java style is camelCase for variable names.",
+        "Meaningful names make code easier to understand and maintain."
+      ],
+      "examples": [
+        {
+          "description": "Descriptive variable names",
+          "code": "int numberOfStudents = 30;\ndouble averageScore = 72.5;\nboolean hasPassed = true;"
+        }
+      ]
+    },
+    {
+      "heading": "Variables in Expressions",
+      "lessonContent": [
+        "Variables can be used wherever a value of the required type is permitted.",
+        "Expressions can contain literals, variables, operators, and method calls.",
+        "The result of an expression can be assigned to another variable.",
+        "A variable can also be assigned an expression involving its current value."
+      ],
+      "examples": [
+        {
+          "description": "Updating a variable using itself",
+          "code": "int total = 10;\ntotal = total + 5;\ntotal = total * 2;"
+        }
+      ]
+    },
+    {
+      "heading": "Reference Variables",
+      "lessonContent": [
+        "Java variables can store primitive values or references to objects.",
+        "A reference variable identifies an object rather than directly containing the object's complete data.",
+        "String and array variables are examples of reference variables.",
+        "A reference variable can refer to an object created using new.",
+        "A reference variable can also have the value null, meaning that it does not currently refer to an object."
+      ],
+      "examples": [
+        {
+          "description": "A reference variable",
+          "code": "String name = new String(\"Java\");\nString otherName = name;"
+        }
+      ]
+    }
+  ],
+  "reference": {
+    "book": "Absolute Java by Walter Savitch"
+  }
+}
