@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="java_learn.UserRepositoryTest" time="0.122" tests="12" errors="0" skipped="0" failures="3">
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="java_learn.UserRepositoryTest" time="0.213" tests="12" errors="0" skipped="0" failures="3">
   <properties>
     <property name="java.specification.version" value="21"/>
     <property name="sun.jnu.encoding" value="UTF-8"/>
@@ -12,7 +12,7 @@
     <property name="java.vm.specification.version" value="21"/>
     <property name="sun.java.launcher" value="SUN_STANDARD"/>
     <property name="sun.boot.library.path" value="/usr/lib/jvm/java-21-openjdk-amd64/lib"/>
-    <property name="sun.java.command" value="/mnt/c/Users/chari/OneDrive - University of Cape Town/Course_Work/CSC3003S/Java_Learn/javalearn/target/surefire/surefirebooter-20260901065819857_3.jar /mnt/c/Users/chari/OneDrive - University of Cape Town/Course_Work/CSC3003S/Java_Learn/javalearn/target/surefire 2026-09-01T06-58-19_725-jvmRun1 surefire-20260901065819857_1tmp surefire_0-20260901065819857_2tmp"/>
+    <property name="sun.java.command" value="/mnt/c/Users/chari/OneDrive - University of Cape Town/Course_Work/CSC3003S/Java_Learn/javalearn/target/surefire/surefirebooter-20260901070924025_3.jar /mnt/c/Users/chari/OneDrive - University of Cape Town/Course_Work/CSC3003S/Java_Learn/javalearn/target/surefire 2026-09-01T07-09-23_913-jvmRun1 surefire-20260901070924025_1tmp surefire_0-20260901070924025_2tmp"/>
     <property name="jdk.debug" value="release"/>
     <property name="surefire.test.class.path" value="/mnt/c/Users/chari/OneDrive - University of Cape Town/Course_Work/CSC3003S/Java_Learn/javalearn/target/test-classes:/mnt/c/Users/chari/OneDrive - University of Cape Town/Course_Work/CSC3003S/Java_Learn/javalearn/target/classes:/home/power/.m2/repository/com/zaxxer/HikariCP/5.1.0/HikariCP-5.1.0.jar:/home/power/.m2/repository/org/slf4j/slf4j-api/1.7.36/slf4j-api-1.7.36.jar:/home/power/.m2/repository/com/mysql/mysql-connector-j/8.3.0/mysql-connector-j-8.3.0.jar:/home/power/.m2/repository/com/google/protobuf/protobuf-java/3.25.1/protobuf-java-3.25.1.jar:/home/power/.m2/repository/org/junit/jupiter/junit-jupiter/5.10.2/junit-jupiter-5.10.2.jar:/home/power/.m2/repository/org/junit/jupiter/junit-jupiter-api/5.10.2/junit-jupiter-api-5.10.2.jar:/home/power/.m2/repository/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:/home/power/.m2/repository/org/junit/platform/junit-platform-commons/1.10.2/junit-platform-commons-1.10.2.jar:/home/power/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/home/power/.m2/repository/org/junit/jupiter/junit-jupiter-params/5.10.2/junit-jupiter-params-5.10.2.jar:/home/power/.m2/repository/org/junit/jupiter/junit-jupiter-engine/5.10.2/junit-jupiter-engine-5.10.2.jar:/home/power/.m2/repository/org/junit/platform/junit-platform-engine/1.10.2/junit-platform-engine-1.10.2.jar:/home/power/.m2/repository/org/mockito/mockito-core/5.12.0/mockito-core-5.12.0.jar:/home/power/.m2/repository/net/bytebuddy/byte-buddy/1.14.15/byte-buddy-1.14.15.jar:/home/power/.m2/repository/net/bytebuddy/byte-buddy-agent/1.14.15/byte-buddy-agent-1.14.15.jar:/home/power/.m2/repository/org/objenesis/objenesis/3.3/objenesis-3.3.jar:/home/power/.m2/repository/org/mockito/mockito-junit-jupiter/5.12.0/mockito-junit-jupiter-5.12.0.jar:"/>
     <property name="sun.cpu.endian" value="little"/>
@@ -27,7 +27,7 @@
     <property name="line.separator" value="&#10;"/>
     <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
     <property name="java.specification.name" value="Java Platform API Specification"/>
-    <property name="surefire.real.class.path" value="/mnt/c/Users/chari/OneDrive - University of Cape Town/Course_Work/CSC3003S/Java_Learn/javalearn/target/surefire/surefirebooter-20260901065819857_3.jar"/>
+    <property name="surefire.real.class.path" value="/mnt/c/Users/chari/OneDrive - University of Cape Town/Course_Work/CSC3003S/Java_Learn/javalearn/target/surefire/surefirebooter-20260901070924025_3.jar"/>
     <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
     <property name="java.runtime.version" value="21.0.11+10-1-24.04.2-Ubuntu"/>
     <property name="user.name" value="power"/>
@@ -53,11 +53,11 @@
     <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
     <property name="java.class.version" value="65.0"/>
   </properties>
-  <testcase name="create_handlesDuplicateUsername" classname="java_learn.UserRepositoryTest" time="0.006"/>
-  <testcase name="deleteById_throwsWhenUserDoesNotExist" classname="java_learn.UserRepositoryTest" time="0.003"/>
-  <testcase name="updateXpAndLevel_updatesExistingUser" classname="java_learn.UserRepositoryTest" time="0.003"/>
-  <testcase name="updateXpAndLevel_throwsWhenUserDoesNotExist" classname="java_learn.UserRepositoryTest" time="0.005"/>
-  <testcase name="create_rejectsBlankPassword_withoutTouchingTheDatabase" classname="java_learn.UserRepositoryTest" time="0.02">
+  <testcase name="create_handlesDuplicateUsername" classname="java_learn.UserRepositoryTest" time="0.009"/>
+  <testcase name="deleteById_throwsWhenUserDoesNotExist" classname="java_learn.UserRepositoryTest" time="0.01"/>
+  <testcase name="updateXpAndLevel_updatesExistingUser" classname="java_learn.UserRepositoryTest" time="0.008"/>
+  <testcase name="updateXpAndLevel_throwsWhenUserDoesNotExist" classname="java_learn.UserRepositoryTest" time="0.014"/>
+  <testcase name="create_rejectsBlankPassword_withoutTouchingTheDatabase" classname="java_learn.UserRepositoryTest" time="0.023">
     <failure message="Unexpected exception type thrown, expected: &lt;java.lang.IllegalArgumentException&gt; but was: &lt;java.lang.NullPointerException&gt;" type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.IllegalArgumentException> but was: <java.lang.NullPointerException>
 	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
 	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:67)
@@ -74,10 +74,10 @@ Caused by: java.lang.NullPointerException: Cannot invoke "java.sql.Connection.pr
 	... 6 more
 ]]></failure>
   </testcase>
-  <testcase name="findById_returnsEmpty_whenUserDoesNotExist" classname="java_learn.UserRepositoryTest" time="0.008"/>
-  <testcase name="findById_returnsCorrectObject_withAllFieldsMapped" classname="java_learn.UserRepositoryTest" time="0.016"/>
-  <testcase name="deleteById_deletesExistingUser" classname="java_learn.UserRepositoryTest" time="0.004"/>
-  <testcase name="create_treatsSqlInjectionAttemptAsPlainData" classname="java_learn.UserRepositoryTest" time="0.031">
+  <testcase name="findById_returnsEmpty_whenUserDoesNotExist" classname="java_learn.UserRepositoryTest" time="0.007"/>
+  <testcase name="findById_returnsCorrectObject_withAllFieldsMapped" classname="java_learn.UserRepositoryTest" time="0.045"/>
+  <testcase name="deleteById_deletesExistingUser" classname="java_learn.UserRepositoryTest" time="0.01"/>
+  <testcase name="create_treatsSqlInjectionAttemptAsPlainData" classname="java_learn.UserRepositoryTest" time="0.052">
     <failure message="&#10;Argument(s) are different! Wanted:&#10;preparedStatement.setString(&#10;    1,&#10;    &quot;; DROP TABLE user; --&quot;&#10;);&#10;-&gt; at java_learn.UserRepositoryTest.create_treatsSqlInjectionAttemptAsPlainData(UserRepositoryTest.java:213)&#10;Actual invocations have different arguments at position [1]:&#10;preparedStatement.setString(&#10;    1,&#10;    &quot;STUDENT&quot;&#10;);&#10;-&gt; at java_learn.UserRepository.create(UserRepository.java:78)&#10;preparedStatement.setString(&#10;    2,&#10;    &quot;; DROP TABLE user; --&quot;&#10;);&#10;-&gt; at java_learn.UserRepository.create(UserRepository.java:79)&#10;preparedStatement.setString(&#10;    3,&#10;    &quot;hashed_pw&quot;&#10;);&#10;-&gt; at java_learn.UserRepository.create(UserRepository.java:80)&#10;preparedStatement.executeUpdate(&#10;    &#10;);&#10;-&gt; at java_learn.UserRepository.create(UserRepository.java:81)&#10;preparedStatement.getGeneratedKeys(&#10;    &#10;);&#10;-&gt; at java_learn.UserRepository.create(UserRepository.java:83)&#10;preparedStatement.close(&#10;    &#10;);&#10;-&gt; at java_learn.UserRepository.create(UserRepository.java:91)&#10;" type="Argument(s) are different! Wanted"><![CDATA[Argument(s) are different! Wanted:
 preparedStatement.setString(
     1,
@@ -119,7 +119,7 @@ preparedStatement.close(
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
 ]]></failure>
   </testcase>
-  <testcase name="create_insertsValidUser_andReturnsGeneratedId" classname="java_learn.UserRepositoryTest" time="0.003">
+  <testcase name="create_insertsValidUser_andReturnsGeneratedId" classname="java_learn.UserRepositoryTest" time="0.012">
     <failure message="expected: &lt;charisma&gt; but was: &lt;STUDENT&gt;" type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: expected: <charisma> but was: <STUDENT>
 	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
 	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
@@ -133,6 +133,6 @@ preparedStatement.close(
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
 ]]></failure>
   </testcase>
-  <testcase name="create_rejectsBlankUsername_withoutTouchingTheDatabase" classname="java_learn.UserRepositoryTest" time="0.003"/>
-  <testcase name="findById_usesPreparedStatement_notPlainStatement" classname="java_learn.UserRepositoryTest" time="0.003"/>
+  <testcase name="create_rejectsBlankUsername_withoutTouchingTheDatabase" classname="java_learn.UserRepositoryTest" time="0.002"/>
+  <testcase name="findById_usesPreparedStatement_notPlainStatement" classname="java_learn.UserRepositoryTest" time="0.002"/>
 </testsuite>

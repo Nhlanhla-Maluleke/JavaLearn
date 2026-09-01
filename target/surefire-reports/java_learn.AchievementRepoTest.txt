@@ -1,8 +1,8 @@
 -------------------------------------------------------------------------------
 Test set: java_learn.AchievementRepoTest
 -------------------------------------------------------------------------------
-Tests run: 13, Failures: 0, Errors: 4, Skipped: 0, Time elapsed: 4.930 s <<< FAILURE! -- in java_learn.AchievementRepoTest
-java_learn.AchievementRepoTest.findById_returnsCorrectObject_withAllFieldsMapped -- Time elapsed: 0.049 s <<< ERROR!
+Tests run: 13, Failures: 0, Errors: 4, Skipped: 0, Time elapsed: 3.618 s <<< FAILURE! -- in java_learn.AchievementRepoTest
+java_learn.AchievementRepoTest.findById_returnsCorrectObject_withAllFieldsMapped -- Time elapsed: 0.064 s <<< ERROR!
 org.mockito.exceptions.misusing.PotentialStubbingProblem: 
 
 Strict stubbing argument mismatch. Please check:
@@ -52,7 +52,7 @@ For more information see javadoc for PotentialStubbingProblem class.
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
 
-java_learn.AchievementRepoTest.update_throwsWhenAchievementDoesNotExist -- Time elapsed: 0.005 s <<< ERROR!
+java_learn.AchievementRepoTest.update_throwsWhenAchievementDoesNotExist -- Time elapsed: 0.008 s <<< ERROR!
 org.mockito.exceptions.misusing.PotentialStubbingProblem: 
 
 Strict stubbing argument mismatch. Please check:
@@ -79,7 +79,7 @@ For more information see javadoc for PotentialStubbingProblem class.
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
 
-java_learn.AchievementRepoTest.update_updatesExistingAchievement -- Time elapsed: 0.005 s <<< ERROR!
+java_learn.AchievementRepoTest.update_updatesExistingAchievement -- Time elapsed: 0.008 s <<< ERROR!
 org.mockito.exceptions.misusing.PotentialStubbingProblem: 
 
 Strict stubbing argument mismatch. Please check:

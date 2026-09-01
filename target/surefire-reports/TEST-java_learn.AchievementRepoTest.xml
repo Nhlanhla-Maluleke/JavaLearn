@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="java_learn.AchievementRepoTest" time="4.93" tests="13" errors="4" skipped="0" failures="0">
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="java_learn.AchievementRepoTest" time="3.618" tests="13" errors="4" skipped="0" failures="0">
   <properties>
     <property name="java.specification.version" value="21"/>
     <property name="sun.jnu.encoding" value="UTF-8"/>
@@ -12,7 +12,7 @@
     <property name="java.vm.specification.version" value="21"/>
     <property name="sun.java.launcher" value="SUN_STANDARD"/>
     <property name="sun.boot.library.path" value="/usr/lib/jvm/java-21-openjdk-amd64/lib"/>
-    <property name="sun.java.command" value="/mnt/c/Users/chari/OneDrive - University of Cape Town/Course_Work/CSC3003S/Java_Learn/javalearn/target/surefire/surefirebooter-20260901065819857_3.jar /mnt/c/Users/chari/OneDrive - University of Cape Town/Course_Work/CSC3003S/Java_Learn/javalearn/target/surefire 2026-09-01T06-58-19_725-jvmRun1 surefire-20260901065819857_1tmp surefire_0-20260901065819857_2tmp"/>
+    <property name="sun.java.command" value="/mnt/c/Users/chari/OneDrive - University of Cape Town/Course_Work/CSC3003S/Java_Learn/javalearn/target/surefire/surefirebooter-20260901070924025_3.jar /mnt/c/Users/chari/OneDrive - University of Cape Town/Course_Work/CSC3003S/Java_Learn/javalearn/target/surefire 2026-09-01T07-09-23_913-jvmRun1 surefire-20260901070924025_1tmp surefire_0-20260901070924025_2tmp"/>
     <property name="jdk.debug" value="release"/>
     <property name="surefire.test.class.path" value="/mnt/c/Users/chari/OneDrive - University of Cape Town/Course_Work/CSC3003S/Java_Learn/javalearn/target/test-classes:/mnt/c/Users/chari/OneDrive - University of Cape Town/Course_Work/CSC3003S/Java_Learn/javalearn/target/classes:/home/power/.m2/repository/com/zaxxer/HikariCP/5.1.0/HikariCP-5.1.0.jar:/home/power/.m2/repository/org/slf4j/slf4j-api/1.7.36/slf4j-api-1.7.36.jar:/home/power/.m2/repository/com/mysql/mysql-connector-j/8.3.0/mysql-connector-j-8.3.0.jar:/home/power/.m2/repository/com/google/protobuf/protobuf-java/3.25.1/protobuf-java-3.25.1.jar:/home/power/.m2/repository/org/junit/jupiter/junit-jupiter/5.10.2/junit-jupiter-5.10.2.jar:/home/power/.m2/repository/org/junit/jupiter/junit-jupiter-api/5.10.2/junit-jupiter-api-5.10.2.jar:/home/power/.m2/repository/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:/home/power/.m2/repository/org/junit/platform/junit-platform-commons/1.10.2/junit-platform-commons-1.10.2.jar:/home/power/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/home/power/.m2/repository/org/junit/jupiter/junit-jupiter-params/5.10.2/junit-jupiter-params-5.10.2.jar:/home/power/.m2/repository/org/junit/jupiter/junit-jupiter-engine/5.10.2/junit-jupiter-engine-5.10.2.jar:/home/power/.m2/repository/org/junit/platform/junit-platform-engine/1.10.2/junit-platform-engine-1.10.2.jar:/home/power/.m2/repository/org/mockito/mockito-core/5.12.0/mockito-core-5.12.0.jar:/home/power/.m2/repository/net/bytebuddy/byte-buddy/1.14.15/byte-buddy-1.14.15.jar:/home/power/.m2/repository/net/bytebuddy/byte-buddy-agent/1.14.15/byte-buddy-agent-1.14.15.jar:/home/power/.m2/repository/org/objenesis/objenesis/3.3/objenesis-3.3.jar:/home/power/.m2/repository/org/mockito/mockito-junit-jupiter/5.12.0/mockito-junit-jupiter-5.12.0.jar:"/>
     <property name="sun.cpu.endian" value="little"/>
@@ -27,7 +27,7 @@
     <property name="line.separator" value="&#10;"/>
     <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
     <property name="java.specification.name" value="Java Platform API Specification"/>
-    <property name="surefire.real.class.path" value="/mnt/c/Users/chari/OneDrive - University of Cape Town/Course_Work/CSC3003S/Java_Learn/javalearn/target/surefire/surefirebooter-20260901065819857_3.jar"/>
+    <property name="surefire.real.class.path" value="/mnt/c/Users/chari/OneDrive - University of Cape Town/Course_Work/CSC3003S/Java_Learn/javalearn/target/surefire/surefirebooter-20260901070924025_3.jar"/>
     <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
     <property name="java.runtime.version" value="21.0.11+10-1-24.04.2-Ubuntu"/>
     <property name="user.name" value="power"/>
@@ -53,7 +53,7 @@
     <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
     <property name="java.class.version" value="65.0"/>
   </properties>
-  <testcase name="grantToUser_handlesDuplicateGrant" classname="java_learn.AchievementRepoTest" time="4.649">
+  <testcase name="grantToUser_handlesDuplicateGrant" classname="java_learn.AchievementRepoTest" time="3.297">
     <system-err><![CDATA[WARNING: A Java agent has been loaded dynamically (/home/power/.m2/repository/net/bytebuddy/byte-buddy-agent/1.14.15/byte-buddy-agent-1.14.15.jar)
 WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
 WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
@@ -61,9 +61,9 @@ WARNING: Dynamic loading of agents will be disallowed by default in a future rel
 ]]></system-err>
   </testcase>
   <testcase name="findById_returnsEmpty_whenAchievementDoesNotExist" classname="java_learn.AchievementRepoTest" time="0.008"/>
-  <testcase name="deleteById_deletesExistingAchievement" classname="java_learn.AchievementRepoTest" time="0.034"/>
-  <testcase name="create_insertsValidAchievement_andReturnsGeneratedId" classname="java_learn.AchievementRepoTest" time="0.01"/>
-  <testcase name="findById_returnsCorrectObject_withAllFieldsMapped" classname="java_learn.AchievementRepoTest" time="0.049">
+  <testcase name="deleteById_deletesExistingAchievement" classname="java_learn.AchievementRepoTest" time="0.048"/>
+  <testcase name="create_insertsValidAchievement_andReturnsGeneratedId" classname="java_learn.AchievementRepoTest" time="0.011"/>
+  <testcase name="findById_returnsCorrectObject_withAllFieldsMapped" classname="java_learn.AchievementRepoTest" time="0.064">
     <error message="&#10;Strict stubbing argument mismatch. Please check:&#10; - this invocation of &apos;getLong&apos; method:&#10;    resultSet.getLong(&quot;AchievementID&quot;);&#10;    -&gt; at java_learn.AchievementRepo.mapRow(AchievementRepo.java:22)&#10; - has following stubbing(s) with different arguments:&#10;    1. resultSet.getLong(&quot;id&quot;);&#10;      -&gt; at java_learn.AchievementRepoTest.findById_returnsCorrectObject_withAllFieldsMapped(AchievementRepoTest.java:82)&#10;Typically, stubbing argument mismatch indicates user mistake when writing tests.&#10;Mockito fails early so that you can debug potential problem easily.&#10;However, there are legit scenarios when this exception generates false negative signal:&#10;  - stubbing the same method multiple times using &apos;given().will()&apos; or &apos;when().then()&apos; API&#10;    Please use &apos;will().given()&apos; or &apos;doReturn().when()&apos; API for stubbing.&#10;  - stubbed method is intentionally invoked with different arguments by code under test&#10;    Please use default or &apos;silent&apos; JUnit Rule (equivalent of Strictness.LENIENT).&#10;For more information see javadoc for PotentialStubbingProblem class." type="org.mockito.exceptions.misusing.PotentialStubbingProblem"><![CDATA[org.mockito.exceptions.misusing.PotentialStubbingProblem: 
 
 Strict stubbing argument mismatch. Please check:
@@ -90,7 +90,7 @@ For more information see javadoc for PotentialStubbingProblem class.
 ]]></error>
   </testcase>
   <testcase name="create_treatsSqlInjectionAttemptAsPlainData" classname="java_learn.AchievementRepoTest" time="0.006"/>
-  <testcase name="findByUserId_returnsEmptyList_whenUserHasNoAchievements" classname="java_learn.AchievementRepoTest" time="0.005"/>
+  <testcase name="findByUserId_returnsEmptyList_whenUserHasNoAchievements" classname="java_learn.AchievementRepoTest" time="0.004"/>
   <testcase name="findByUserId_returnsMultipleAchievements_inQueryOrder" classname="java_learn.AchievementRepoTest" time="0.007">
     <error message="&#10;Strict stubbing argument mismatch. Please check:&#10; - this invocation of &apos;getLong&apos; method:&#10;    resultSet.getLong(&quot;AchievementID&quot;);&#10;    -&gt; at java_learn.AchievementRepo.mapRow(AchievementRepo.java:22)&#10; - has following stubbing(s) with different arguments:&#10;    1. resultSet.getLong(&quot;id&quot;);&#10;      -&gt; at java_learn.AchievementRepoTest.findByUserId_returnsMultipleAchievements_inQueryOrder(AchievementRepoTest.java:118)&#10;Typically, stubbing argument mismatch indicates user mistake when writing tests.&#10;Mockito fails early so that you can debug potential problem easily.&#10;However, there are legit scenarios when this exception generates false negative signal:&#10;  - stubbing the same method multiple times using &apos;given().will()&apos; or &apos;when().then()&apos; API&#10;    Please use &apos;will().given()&apos; or &apos;doReturn().when()&apos; API for stubbing.&#10;  - stubbed method is intentionally invoked with different arguments by code under test&#10;    Please use default or &apos;silent&apos; JUnit Rule (equivalent of Strictness.LENIENT).&#10;For more information see javadoc for PotentialStubbingProblem class." type="org.mockito.exceptions.misusing.PotentialStubbingProblem"><![CDATA[org.mockito.exceptions.misusing.PotentialStubbingProblem: 
 
@@ -117,9 +117,9 @@ For more information see javadoc for PotentialStubbingProblem class.
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
 ]]></error>
   </testcase>
-  <testcase name="findById_usesPreparedStatement_notPlainStatement" classname="java_learn.AchievementRepoTest" time="0.004"/>
-  <testcase name="create_rejectsBlankName_withoutTouchingTheDatabase" classname="java_learn.AchievementRepoTest" time="0.006"/>
-  <testcase name="update_throwsWhenAchievementDoesNotExist" classname="java_learn.AchievementRepoTest" time="0.005">
+  <testcase name="findById_usesPreparedStatement_notPlainStatement" classname="java_learn.AchievementRepoTest" time="0.007"/>
+  <testcase name="create_rejectsBlankName_withoutTouchingTheDatabase" classname="java_learn.AchievementRepoTest" time="0.012"/>
+  <testcase name="update_throwsWhenAchievementDoesNotExist" classname="java_learn.AchievementRepoTest" time="0.008">
     <error message="&#10;Strict stubbing argument mismatch. Please check:&#10; - this invocation of &apos;prepareStatement&apos; method:&#10;    connection.prepareStatement(&#10;    &quot; INSERT INTO achievement (Title, Description) VALUES (?,?) WHERE AchievementID = ?&quot;,&#10;    1&#10;);&#10;    -&gt; at java_learn.AchievementRepo.create(AchievementRepo.java:138)&#10; - has following stubbing(s) with different arguments:&#10;    1. connection.prepareStatement(&quot;&quot;);&#10;      -&gt; at java_learn.AchievementRepoTest.update_throwsWhenAchievementDoesNotExist(AchievementRepoTest.java:172)&#10;Typically, stubbing argument mismatch indicates user mistake when writing tests.&#10;Mockito fails early so that you can debug potential problem easily.&#10;However, there are legit scenarios when this exception generates false negative signal:&#10;  - stubbing the same method multiple times using &apos;given().will()&apos; or &apos;when().then()&apos; API&#10;    Please use &apos;will().given()&apos; or &apos;doReturn().when()&apos; API for stubbing.&#10;  - stubbed method is intentionally invoked with different arguments by code under test&#10;    Please use default or &apos;silent&apos; JUnit Rule (equivalent of Strictness.LENIENT).&#10;For more information see javadoc for PotentialStubbingProblem class." type="org.mockito.exceptions.misusing.PotentialStubbingProblem"><![CDATA[org.mockito.exceptions.misusing.PotentialStubbingProblem: 
 
 Strict stubbing argument mismatch. Please check:
@@ -147,7 +147,7 @@ For more information see javadoc for PotentialStubbingProblem class.
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
 ]]></error>
   </testcase>
-  <testcase name="update_updatesExistingAchievement" classname="java_learn.AchievementRepoTest" time="0.005">
+  <testcase name="update_updatesExistingAchievement" classname="java_learn.AchievementRepoTest" time="0.008">
     <error message="&#10;Strict stubbing argument mismatch. Please check:&#10; - this invocation of &apos;prepareStatement&apos; method:&#10;    connection.prepareStatement(&#10;    &quot; INSERT INTO achievement (Title, Description) VALUES (?,?) WHERE AchievementID = ?&quot;,&#10;    1&#10;);&#10;    -&gt; at java_learn.AchievementRepo.create(AchievementRepo.java:138)&#10; - has following stubbing(s) with different arguments:&#10;    1. connection.prepareStatement(&quot;&quot;);&#10;      -&gt; at java_learn.AchievementRepoTest.update_updatesExistingAchievement(AchievementRepoTest.java:152)&#10;Typically, stubbing argument mismatch indicates user mistake when writing tests.&#10;Mockito fails early so that you can debug potential problem easily.&#10;However, there are legit scenarios when this exception generates false negative signal:&#10;  - stubbing the same method multiple times using &apos;given().will()&apos; or &apos;when().then()&apos; API&#10;    Please use &apos;will().given()&apos; or &apos;doReturn().when()&apos; API for stubbing.&#10;  - stubbed method is intentionally invoked with different arguments by code under test&#10;    Please use default or &apos;silent&apos; JUnit Rule (equivalent of Strictness.LENIENT).&#10;For more information see javadoc for PotentialStubbingProblem class." type="org.mockito.exceptions.misusing.PotentialStubbingProblem"><![CDATA[org.mockito.exceptions.misusing.PotentialStubbingProblem: 
 
 Strict stubbing argument mismatch. Please check:
@@ -175,5 +175,5 @@ For more information see javadoc for PotentialStubbingProblem class.
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
 ]]></error>
   </testcase>
-  <testcase name="deleteById_throwsWhenAchievementDoesNotExist" classname="java_learn.AchievementRepoTest" time="0.007"/>
+  <testcase name="deleteById_throwsWhenAchievementDoesNotExist" classname="java_learn.AchievementRepoTest" time="0.011"/>
 </testsuite>

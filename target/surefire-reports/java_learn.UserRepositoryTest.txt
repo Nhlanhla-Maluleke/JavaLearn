@@ -1,8 +1,8 @@
 -------------------------------------------------------------------------------
 Test set: java_learn.UserRepositoryTest
 -------------------------------------------------------------------------------
-Tests run: 12, Failures: 3, Errors: 0, Skipped: 0, Time elapsed: 0.122 s <<< FAILURE! -- in java_learn.UserRepositoryTest
-java_learn.UserRepositoryTest.create_rejectsBlankPassword_withoutTouchingTheDatabase -- Time elapsed: 0.020 s <<< FAILURE!
+Tests run: 12, Failures: 3, Errors: 0, Skipped: 0, Time elapsed: 0.213 s <<< FAILURE! -- in java_learn.UserRepositoryTest
+java_learn.UserRepositoryTest.create_rejectsBlankPassword_withoutTouchingTheDatabase -- Time elapsed: 0.023 s <<< FAILURE!
 org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.IllegalArgumentException> but was: <java.lang.NullPointerException>
 	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
 	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:67)
@@ -18,7 +18,7 @@ Caused by: java.lang.NullPointerException: Cannot invoke "java.sql.Connection.pr
 	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:53)
 	... 6 more
 
-java_learn.UserRepositoryTest.create_treatsSqlInjectionAttemptAsPlainData -- Time elapsed: 0.031 s <<< FAILURE!
+java_learn.UserRepositoryTest.create_treatsSqlInjectionAttemptAsPlainData -- Time elapsed: 0.052 s <<< FAILURE!
 Argument(s) are different! Wanted:
 preparedStatement.setString(
     1,
@@ -59,7 +59,7 @@ preparedStatement.close(
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
 
-java_learn.UserRepositoryTest.create_insertsValidUser_andReturnsGeneratedId -- Time elapsed: 0.003 s <<< FAILURE!
+java_learn.UserRepositoryTest.create_insertsValidUser_andReturnsGeneratedId -- Time elapsed: 0.012 s <<< FAILURE!
 org.opentest4j.AssertionFailedError: expected: <charisma> but was: <STUDENT>
 	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
 	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)

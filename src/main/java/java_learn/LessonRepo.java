@@ -15,7 +15,7 @@ public class LessonRepo
         this.dataSource = dataSource;
     }
 
-    public Optional<User> findById(long id)
+    public Optional<Lessons> findById(long id)
     {
         
         String seachQ = "SELECT * FROM lessons WHERE id = ?";
@@ -30,9 +30,9 @@ public class LessonRepo
                 
                 if (rSet.next()) 
                 {
-                    User user = new User(rSet.getLong("UserId"), rSet.getString("Password"), rSet.getInt("XP"), rSet.getInt("Level"), rSet.getString("Achievments"));
+                    Lessons lesson = new Lessons(rSet.getLong("lessonId"), rSet.getString("objective"), rSet.getString("title"), rSet.getInt("Order"), rSet.getString("material"));
                 
-                    return Optional.of(user);    
+                    return Optional.of(lesson);    
                 }
                 return Optional.empty();
 
