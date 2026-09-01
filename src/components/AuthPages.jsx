@@ -7,6 +7,8 @@ import React from "react";
 export function LoginPage({
   darkMode,
   setDarkMode,
+  loginType,
+  setLoginType,
   username,
   password,
   usernameError,
@@ -39,6 +41,32 @@ export function LoginPage({
         <p className="login-description">
           Learn Java, complete exercises and earn XP.
         </p>
+
+        <div className="login-tabs">
+          <button
+            type="button"
+            className={
+              loginType === "Student"
+                ? "login-tab active"
+                : "login-tab"
+            }
+            onClick={() => setLoginType("Student")}
+          >
+            Student
+          </button>
+
+          <button
+            type="button"
+            className={
+              loginType === "Lecturer"
+                ? "login-tab active"
+                : "login-tab"
+            }
+            onClick={() => setLoginType("Lecturer")}
+          >
+            Lecturer
+          </button>
+        </div>
 
         <form onSubmit={handleLogin}>
           <div className="input-group">
@@ -75,7 +103,7 @@ export function LoginPage({
           </div>
 
           <button type="submit" className="main-login-button">
-            Login
+            Login as {loginType}
           </button>
         </form>
 
@@ -98,6 +126,8 @@ export function LoginPage({
 export function CreateAccountPage({
   darkMode,
   setDarkMode,
+  loginType,
+  setLoginType,
   newUsername,
   newUsernameError,
   handleNewUsernameChange,
@@ -133,6 +163,32 @@ export function CreateAccountPage({
         <p className="login-description">
           Set up a new account to start learning Java.
         </p>
+
+        <div className="login-tabs">
+          <button
+            type="button"
+            className={
+              loginType === "Student"
+                ? "login-tab active"
+                : "login-tab"
+            }
+            onClick={() => setLoginType("Student")}
+          >
+            Student
+          </button>
+
+          <button
+            type="button"
+            className={
+              loginType === "Lecturer"
+                ? "login-tab active"
+                : "login-tab"
+            }
+            onClick={() => setLoginType("Lecturer")}
+          >
+            Lecturer
+          </button>
+        </div>
 
         <form onSubmit={handleCreateAccount}>
           <div className="input-group">

@@ -3,39 +3,22 @@ import FillBlankExercise from "./FillBlankExercise";
 
 /* =========================================================
    EXERCISE CARD
-
-   IMPORTANT BUTTON RULES:
-
-   Quiz:
-   - No Complete button.
-   - User opens quiz and selects an answer.
-
-   Fill Blank:
-   - ONE button only.
-   - Before correct answer: Submit
-   - After correct answer: Complete
-   - Complete is disabled.
-
-   Standard:
-   - Complete button is always disabled.
-   - It acts only as a completion indicator.
-
-   Only ever rendered from ExercisesSection below, so it lives
-   here rather than in its own file.
 ========================================================= */
 
 function ExerciseCard({ exercise, displayNumber, completed, onComplete, onOpen }) {
   const [hintVisible, setHintVisible] = useState(false);
 
-  const isQuiz = exercise.type === "quiz";
+  // We treat all non-fill-the-blank exercises as "openable" popups
+  // This allows the user to click, open, and redo the exercise at any time.
   const isFillBlank = exercise.type === "fillBlank";
+  const isOpenable = !isFillBlank;
 
   return (
     <div
       className={
         "challenge-card " +
         (completed ? "challenge-completed " : "") +
-        (isQuiz ? "quiz-clickable" : "")
+        (isOpenable ? "clickable-card" : "")
       }
     >
       <div className="challenge-number">{displayNumber}</div>
@@ -43,16 +26,17 @@ function ExerciseCard({ exercise, displayNumber, completed, onComplete, onOpen }
       <div
         className="challenge-details"
         onClick={() => {
-          if (isQuiz) {
+          if (isOpenable) {
             onOpen();
           }
         }}
+        style={{ cursor: isOpenable ? "pointer" : "default" }}
       >
         <h3>{exercise.title}</h3>
 
         <p>{exercise.description}</p>
 
-        {isQuiz && <span className="quiz-open-message">Click to open Quiz →</span>}
+        {isOpenable && <span className="quiz-open-message">Click to open →</span>}
 
         <span className="challenge-xp">+{exercise.xp} XP</span>
 
@@ -67,13 +51,13 @@ function ExerciseCard({ exercise, displayNumber, completed, onComplete, onOpen }
           </div>
         )}
 
-        {/*
-          Fill Blank owns its ONLY action button.
-          There is deliberately NO second button
-          outside this component.
-        */}
+        {/* Fill Blank owns its ONLY action button internally */}
         {isFillBlank && (
-          <FillBlankExercise exercise={exercise} completed={completed} onComplete={onComplete} />
+          <FillBlankExercise 
+            exercise={exercise} 
+            completed={completed} 
+            onComplete={onComplete} 
+          />
         )}
       </div>
 
@@ -86,43 +70,21 @@ function ExerciseCard({ exercise, displayNumber, completed, onComplete, onOpen }
           {hintVisible ? "Hide Hint" : "💡 Hint"}
         </button>
 
-        {/*
-          STANDARD EXERCISES
-
-          This button is NEVER clickable.
-          It changes to the completed state when
-          the exercise has actually been completed.
+        {/* 
+          OPENABLE EXERCISES (Quizzes, True/False, Standard)
+          - The text is clean before completion.
+          - It changes to "Completed" when done.
+          - The button is ALWAYS active to allow re-doing the task.
         */}
-        {!isQuiz && !isFillBlank && (
-          <button type="button" className="challenge-action" disabled aria-disabled="true">
-            {completed ? "Complete" : "Not Complete"}
-          </button>
-        )}
-
-        {/*
-          QUIZ
-
-          There is no Complete button here.
-          The quiz is opened instead.
-        */}
-        {isQuiz && (
+        {isOpenable && (
           <button
             type="button"
             className="challenge-action quiz-open-button"
             onClick={onOpen}
           >
-            {completed ? "Quiz Complete" : "Open Quiz"}
+            {completed ? "Completed" : "Open"}
           </button>
         )}
-
-        {/*
-          IMPORTANT:
-
-          There is NO fillBlank button here.
-
-          The FillBlankExercise component contains
-          the ONLY button for Fill in the Blank.
-        */}
       </div>
     </div>
   );
@@ -146,7 +108,7 @@ function ExercisesSection({
 
         <p>All exercises are open and available from the beginning of the lesson.</p>
 
-        <p>Complete the exercises in any order you choose and earn XP.</p>
+        <p>Complete the exercises in any order you choose and earn XP. You may redo exercises at any time, but XP is only awarded once!</p>
       </div>
 
       <div className="challenge-list">

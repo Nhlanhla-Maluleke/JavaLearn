@@ -8,6 +8,11 @@ import ExercisesSection from "./ExerciseList";
 ========================================================= */
 
 function LessonsSection({ lesson, contentTab, setContentTab }) {
+  // Parse multiple video links separated by newlines
+  const videoLinks = lesson.video
+    ? lesson.video.split("\n").map((link) => link.trim()).filter(Boolean)
+    : [];
+
   return (
     <section className="lessons-section">
       <div className="content-dropdown-tabs">
@@ -40,6 +45,18 @@ function LessonsSection({ lesson, contentTab, setContentTab }) {
           <>
             <h2>Reading</h2>
 
+            {/* What you will learn is now ABOVE the reading content */}
+            <div className="example-information">
+              <h3>What you will learn</h3>
+              <ul>
+                <li>Understand the main concepts.</li>
+                <li>Learn how the concepts work in Java.</li>
+                <li>Apply the concepts to programming problems.</li>
+                <li>Recognise common programming mistakes.</li>
+                <li>Prepare for the exercises.</li>
+              </ul>
+            </div>
+
             {lesson.readingPdfUrl ? (
               <div className="pdf-reading-container">
                 <div className="pdf-reading-toolbar">
@@ -62,20 +79,8 @@ function LessonsSection({ lesson, contentTab, setContentTab }) {
                 />
               </div>
             ) : (
-              <p>{lesson.reading}</p>
+              <p style={{ whiteSpace: "pre-line", marginTop: "20px" }}>{lesson.reading}</p>
             )}
-
-            <div className="example-information">
-              <h3>What you will learn</h3>
-
-              <ul>
-                <li>Understand the main concepts.</li>
-                <li>Learn how the concepts work in Java.</li>
-                <li>Apply the concepts to programming problems.</li>
-                <li>Recognise common programming mistakes.</li>
-                <li>Prepare for the exercises.</li>
-              </ul>
-            </div>
           </>
         )}
 
@@ -83,13 +88,22 @@ function LessonsSection({ lesson, contentTab, setContentTab }) {
           <>
             <h2>Video</h2>
 
-            {lesson.video ? (
+            {videoLinks.length > 0 ? (
               <div className="video-link-container">
-                <p>Video available:</p>
-
-                <a href={lesson.video} target="_blank" rel="noreferrer" className="video-link">
-                  Open Lesson Video
-                </a>
+                <p>Available video resources:</p>
+                <div style={{ display: "flex", flexDirection: "column", gap: "10px", marginTop: "10px" }}>
+                  {videoLinks.map((link, index) => (
+                    <a
+                      key={index}
+                      href={link}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="video-link"
+                    >
+                      ▶ Open Lesson Video {index + 1}
+                    </a>
+                  ))}
+                </div>
               </div>
             ) : (
               <div className="video-placeholder">
