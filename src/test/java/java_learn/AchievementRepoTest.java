@@ -36,7 +36,7 @@ class AchievementRepoTest
         when(resultSet.getLong(1)).thenReturn(42L);
 
         AchievementRepo repo = new AchievementRepo(dataSource);
-        Achievement created = repo.create("First Login", "Logged in for the first time");
+        Achievement created = repo.create("First Login", "Logged in for the first time").get();
 
         assertEquals(42L, created.getAchievementId());
         assertEquals("First Login", created.getTitle());
@@ -67,7 +67,7 @@ class AchievementRepoTest
 
         AchievementRepo repo = new AchievementRepo(dataSource);
 
-        assertThrows(SQLIntegrityConstraintViolationException.class, () -> repo.grantToUser(1L, 2L));
+        assertThrows(DuplicateEntryException.class, () -> repo.grantToUser(1L, 2L));
     }
 
     // ---------- READ ----------
@@ -153,7 +153,7 @@ class AchievementRepoTest
         when(preparedStatement.executeUpdate()).thenReturn(1); // 1 row affected = success
 
         AchievementRepo repo = new AchievementRepo(dataSource);
-        Achievement created = repo.create("title", "description");
+        Achievement created = repo.create("title", "description").get();
         Achievement change = new Achievement(3L, "null", "null");
         assertDoesNotThrow(() -> repo.update(created));
 
@@ -161,8 +161,8 @@ class AchievementRepoTest
         // this is the unit-test-level guarantee that only ONE record is targeted.
         // Full proof that OTHER rows are untouched needs an integration test against real data.
         verify(preparedStatement).setLong(3, 3L);
-        verify(preparedStatement).setString(1, "New Name");
-        verify(preparedStatement).setString(2, "New description");
+        verify(preparedStatement).setString(1, change.getTitle());
+        verify(preparedStatement).setString(2, change.getDescription());
     }
 
     @Test
@@ -173,10 +173,12 @@ class AchievementRepoTest
         when(preparedStatement.executeUpdate()).thenReturn(0); // no matching row found
 
         AchievementRepo repo = new AchievementRepo(dataSource);
-        Achievement created = repo.create("title", "description");
+        Achievement created = repo.create("title", "description").get(); 
+        // Ignore warning objected stored in DB on creation
         Achievement change = new Achievement(3L, "null", "null");
 
-        assertThrows(NoSuchElementException.class, () -> repo.update(created));
+        // Check if we can alter an object that doesn't exist.
+        assertThrows(NoSuchElementException.class, () -> repo.update(change));
     }
 
     // ---------- DELETE ----------
@@ -240,7 +242,7 @@ class AchievementRepoTest
         String maliciousInput = "'; DROP TABLE achievement; --";
 
         AchievementRepo repo = new AchievementRepo(dataSource);
-        Achievement created = repo.create(maliciousInput, "description");
+        Achievement created = repo.create(maliciousInput, "description").get();
 
         // The key security assertion: the malicious string was passed as a
         // PARAMETER via setString(), never concatenated into the SQL text itself.

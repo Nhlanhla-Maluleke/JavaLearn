@@ -1,0 +1,74 @@
+-------------------------------------------------------------------------------
+Test set: java_learn.UserRepositoryTest
+-------------------------------------------------------------------------------
+Tests run: 12, Failures: 3, Errors: 0, Skipped: 0, Time elapsed: 0.122 s <<< FAILURE! -- in java_learn.UserRepositoryTest
+java_learn.UserRepositoryTest.create_rejectsBlankPassword_withoutTouchingTheDatabase -- Time elapsed: 0.020 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.IllegalArgumentException> but was: <java.lang.NullPointerException>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:67)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3115)
+	at java_learn.UserRepositoryTest.create_rejectsBlankPassword_withoutTouchingTheDatabase(UserRepositoryTest.java:63)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+Caused by: java.lang.NullPointerException: Cannot invoke "java.sql.Connection.prepareStatement(String, int)" because "conn" is null
+	at java_learn.UserRepository.create(UserRepository.java:76)
+	at java_learn.UserRepositoryTest.lambda$create_rejectsBlankPassword_withoutTouchingTheDatabase$1(UserRepositoryTest.java:63)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:53)
+	... 6 more
+
+java_learn.UserRepositoryTest.create_treatsSqlInjectionAttemptAsPlainData -- Time elapsed: 0.031 s <<< FAILURE!
+Argument(s) are different! Wanted:
+preparedStatement.setString(
+    1,
+    "; DROP TABLE user; --"
+);
+-> at java_learn.UserRepositoryTest.create_treatsSqlInjectionAttemptAsPlainData(UserRepositoryTest.java:213)
+Actual invocations have different arguments at position [1]:
+preparedStatement.setString(
+    1,
+    "STUDENT"
+);
+-> at java_learn.UserRepository.create(UserRepository.java:78)
+preparedStatement.setString(
+    2,
+    "; DROP TABLE user; --"
+);
+-> at java_learn.UserRepository.create(UserRepository.java:79)
+preparedStatement.setString(
+    3,
+    "hashed_pw"
+);
+-> at java_learn.UserRepository.create(UserRepository.java:80)
+preparedStatement.executeUpdate(
+    
+);
+-> at java_learn.UserRepository.create(UserRepository.java:81)
+preparedStatement.getGeneratedKeys(
+    
+);
+-> at java_learn.UserRepository.create(UserRepository.java:83)
+preparedStatement.close(
+    
+);
+-> at java_learn.UserRepository.create(UserRepository.java:91)
+
+	at java_learn.UserRepositoryTest.create_treatsSqlInjectionAttemptAsPlainData(UserRepositoryTest.java:213)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+java_learn.UserRepositoryTest.create_insertsValidUser_andReturnsGeneratedId -- Time elapsed: 0.003 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <charisma> but was: <STUDENT>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+	at java_learn.UserRepositoryTest.create_insertsValidUser_andReturnsGeneratedId(UserRepositoryTest.java:41)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+

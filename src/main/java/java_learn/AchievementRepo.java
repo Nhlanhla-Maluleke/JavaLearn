@@ -19,12 +19,12 @@ public class AchievementRepo
 
     private Achievement mapRow(ResultSet set4) throws SQLException
         {
-            return new Achievement(set4.getLong("achievement_id"), set4.getString("title"), set4.getString("description"));
+            return new Achievement(set4.getLong("AchievementID"), set4.getString("Title"), set4.getString("Description"));
         }
 
     public Optional<Achievement> findById(long id)
     {
-        String sql = "SELECT id, name, description FROM achievements WHERE  id = ?";
+        String sql = "SELECT AchievementID, Title, Description FROM achievement WHERE  id = ?";
 
         try (Connection connect = dataSource.getConnection(); PreparedStatement statement = connect.prepareStatement(sql)) 
         {
@@ -53,10 +53,11 @@ public class AchievementRepo
         public List<Achievement> findByUserId(long userId)
         {
             String query = """
-                            SELECT a.id, a.name, a.description 
-                            FROM achievements a
-                            JOIN user_achievements ua on a.id - ua.achievement_id
+                            SELECT a.AchievementID, a.Title, a.Description 
+                            FROM achievement a
+                            JOIN user_achievements ua on a.id = ua.achievement_id
                             WHERE ua.user_id = ?
+                            ORDER BY ua.earned_at
                             """;
             
             List<Achievement> result = new ArrayList<>();
@@ -83,7 +84,7 @@ public class AchievementRepo
         }
 
         // Record that a user earned an achievement - inserts to junction table
-        public void grantToUser(long userId, long achievement)
+        public void grantToUser(long userId, long achievement) throws DuplicateEntryException
         {
             String  queryInsert = "INSERT INTO user_achievements (user_id, achievement_id) VALUES(?, ?)";
 
@@ -93,15 +94,20 @@ public class AchievementRepo
                 statementIns.setLong(2, achievement);
                 statementIns.executeUpdate();
 
-            } catch (SQLException e) 
+            }
+            catch (SQLIntegrityConstraintViolationException e)
+            {
+                throw new DuplicateEntryException("User already has achievement");
+            }
+            catch (SQLException e) 
             {
                 throw new RuntimeException("Failed to assign achievement", e);
             }
         }
 
-         public void deleteById(long id)
+        public void deleteById(long id)
         {
-            String sql = "DELETE FROM achievement WHERE id = ?";
+            String sql = "DELETE FROM achievement WHERE AchievementID = ?";
 
             try (Connection conn = dataSource.getConnection();
                 PreparedStatement ps = conn.prepareStatement(sql))
@@ -120,14 +126,14 @@ public class AchievementRepo
 
         }
 
-        public Achievement create(String title, String description)
+        public Optional<Achievement> create(String title, String description)
         {
-            if (title == null || description == null) 
+            if (title == null || title.isBlank() || description == null) 
             {
                 throw new IllegalArgumentException("Achievement must have a title and description.");    
             }
 
-            String addAchievement = " INSERT INTO achievements (achievementId) VALUES (?,?)";
+            String addAchievement = " INSERT INTO achievement (Title, Description) VALUES (?,?) WHERE AchievementID = ?";
 
             try (Connection conn = dataSource.getConnection(); PreparedStatement newAchievement = conn.prepareStatement(addAchievement, Statement.RETURN_GENERATED_KEYS))
             {
@@ -140,8 +146,9 @@ public class AchievementRepo
                 {
                     if (keys.next()) 
                     {
-                        return new Achievement(keys.getLong(1), title, description);   
+                        return Optional.of(new Achievement(keys.getLong(1), title, description));   
                     }
+                    return Optional.empty();
                 }
 
             } catch (SQLException e) 
@@ -156,14 +163,15 @@ public class AchievementRepo
             {
                 throw new IllegalArgumentException("Cannot perform update with info supplied");    
             }
-            String change = "UPDATE achievments SET Title = ?, Description = ?";
+            String change = "UPDATE achievement SET Title = ?, Description = ? WHERE AchievementID = ?";
             
             try (Connection conn = dataSource.getConnection(); PreparedStatement updateAchievement = conn.prepareStatement(change))
             {
             
-                //updateAchievement.setLong(1, object.getAchievementId());
+                
                 updateAchievement.setString(1, object.getTitle());
                 updateAchievement.setString(2, object.getDescription());
+                updateAchievement.setLong(3, object.getAchievementId());
                 updateAchievement.executeUpdate();
 
             } catch (SQLException e) 

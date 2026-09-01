@@ -2,28 +2,28 @@ package java_learn;
 // AI-assisted declaration: Constructor and getter methods in this class were generated with GitHub Copilot by Matimba Chauke.
 public class Hint 
 {
-    private final int hintId;
-    private final String mistakePattern;
+    private final long hintId;
+    private final long ExcerciseId;
     private final String hintText;
 
-    public Hint(int hintId, String mistakePattern, String hintText)
+    public Hint(long hintId, long ExcerciseId, String hintText)
     {
         this.hintId = hintId;
-        this.mistakePattern = mistakePattern;
+        this.ExcerciseId = ExcerciseId;
         this.hintText = hintText;
     }
 
-    public int getHintId() 
+    public long getHintId() 
     {
         return hintId;
     }
 
-    public String getMistakePattern() 
+    public long getExcerciseId() 
     {
-        return mistakePattern;
+        return ExcerciseId;
     }
 
-    public String getHintText() 
+    public String getText() 
     {
         return hintText;
     }

@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="java_learn.UserRepositoryTest" time="0.122" tests="12" errors="0" skipped="0" failures="3">
+  <properties>
+    <property name="java.specification.version" value="21"/>
+    <property name="sun.jnu.encoding" value="UTF-8"/>
+    <property name="java.class.path" value="/mnt/c/Users/chari/OneDrive - University of Cape Town/Course_Work/CSC3003S/Java_Learn/javalearn/target/test-classes:/mnt/c/Users/chari/OneDrive - University of Cape Town/Course_Work/CSC3003S/Java_Learn/javalearn/target/classes:/home/power/.m2/repository/com/zaxxer/HikariCP/5.1.0/HikariCP-5.1.0.jar:/home/power/.m2/repository/org/slf4j/slf4j-api/1.7.36/slf4j-api-1.7.36.jar:/home/power/.m2/repository/com/mysql/mysql-connector-j/8.3.0/mysql-connector-j-8.3.0.jar:/home/power/.m2/repository/com/google/protobuf/protobuf-java/3.25.1/protobuf-java-3.25.1.jar:/home/power/.m2/repository/org/junit/jupiter/junit-jupiter/5.10.2/junit-jupiter-5.10.2.jar:/home/power/.m2/repository/org/junit/jupiter/junit-jupiter-api/5.10.2/junit-jupiter-api-5.10.2.jar:/home/power/.m2/repository/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:/home/power/.m2/repository/org/junit/platform/junit-platform-commons/1.10.2/junit-platform-commons-1.10.2.jar:/home/power/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/home/power/.m2/repository/org/junit/jupiter/junit-jupiter-params/5.10.2/junit-jupiter-params-5.10.2.jar:/home/power/.m2/repository/org/junit/jupiter/junit-jupiter-engine/5.10.2/junit-jupiter-engine-5.10.2.jar:/home/power/.m2/repository/org/junit/platform/junit-platform-engine/1.10.2/junit-platform-engine-1.10.2.jar:/home/power/.m2/repository/org/mockito/mockito-core/5.12.0/mockito-core-5.12.0.jar:/home/power/.m2/repository/net/bytebuddy/byte-buddy/1.14.15/byte-buddy-1.14.15.jar:/home/power/.m2/repository/net/bytebuddy/byte-buddy-agent/1.14.15/byte-buddy-agent-1.14.15.jar:/home/power/.m2/repository/org/objenesis/objenesis/3.3/objenesis-3.3.jar:/home/power/.m2/repository/org/mockito/mockito-junit-jupiter/5.12.0/mockito-junit-jupiter-5.12.0.jar:"/>
+    <property name="java.vm.vendor" value="Ubuntu"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="java.vendor.url" value="https://ubuntu.com/"/>
+    <property name="user.timezone" value="Africa/Johannesburg"/>
+    <property name="os.name" value="Linux"/>
+    <property name="java.vm.specification.version" value="21"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="sun.boot.library.path" value="/usr/lib/jvm/java-21-openjdk-amd64/lib"/>
+    <property name="sun.java.command" value="/mnt/c/Users/chari/OneDrive - University of Cape Town/Course_Work/CSC3003S/Java_Learn/javalearn/target/surefire/surefirebooter-20260901065819857_3.jar /mnt/c/Users/chari/OneDrive - University of Cape Town/Course_Work/CSC3003S/Java_Learn/javalearn/target/surefire 2026-09-01T06-58-19_725-jvmRun1 surefire-20260901065819857_1tmp surefire_0-20260901065819857_2tmp"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="surefire.test.class.path" value="/mnt/c/Users/chari/OneDrive - University of Cape Town/Course_Work/CSC3003S/Java_Learn/javalearn/target/test-classes:/mnt/c/Users/chari/OneDrive - University of Cape Town/Course_Work/CSC3003S/Java_Learn/javalearn/target/classes:/home/power/.m2/repository/com/zaxxer/HikariCP/5.1.0/HikariCP-5.1.0.jar:/home/power/.m2/repository/org/slf4j/slf4j-api/1.7.36/slf4j-api-1.7.36.jar:/home/power/.m2/repository/com/mysql/mysql-connector-j/8.3.0/mysql-connector-j-8.3.0.jar:/home/power/.m2/repository/com/google/protobuf/protobuf-java/3.25.1/protobuf-java-3.25.1.jar:/home/power/.m2/repository/org/junit/jupiter/junit-jupiter/5.10.2/junit-jupiter-5.10.2.jar:/home/power/.m2/repository/org/junit/jupiter/junit-jupiter-api/5.10.2/junit-jupiter-api-5.10.2.jar:/home/power/.m2/repository/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:/home/power/.m2/repository/org/junit/platform/junit-platform-commons/1.10.2/junit-platform-commons-1.10.2.jar:/home/power/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/home/power/.m2/repository/org/junit/jupiter/junit-jupiter-params/5.10.2/junit-jupiter-params-5.10.2.jar:/home/power/.m2/repository/org/junit/jupiter/junit-jupiter-engine/5.10.2/junit-jupiter-engine-5.10.2.jar:/home/power/.m2/repository/org/junit/platform/junit-platform-engine/1.10.2/junit-platform-engine-1.10.2.jar:/home/power/.m2/repository/org/mockito/mockito-core/5.12.0/mockito-core-5.12.0.jar:/home/power/.m2/repository/net/bytebuddy/byte-buddy/1.14.15/byte-buddy-1.14.15.jar:/home/power/.m2/repository/net/bytebuddy/byte-buddy-agent/1.14.15/byte-buddy-agent-1.14.15.jar:/home/power/.m2/repository/org/objenesis/objenesis/3.3/objenesis-3.3.jar:/home/power/.m2/repository/org/mockito/mockito-junit-jupiter/5.12.0/mockito-junit-jupiter-5.12.0.jar:"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="/home/power"/>
+    <property name="user.language" value="en"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2026-04-21"/>
+    <property name="java.home" value="/usr/lib/jvm/java-21-openjdk-amd64"/>
+    <property name="file.separator" value="/"/>
+    <property name="basedir" value="/mnt/c/Users/chari/OneDrive - University of Cape Town/Course_Work/CSC3003S/Java_Learn/javalearn"/>
+    <property name="java.vm.compressedOopsMode" value="32-bit"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="surefire.real.class.path" value="/mnt/c/Users/chari/OneDrive - University of Cape Town/Course_Work/CSC3003S/Java_Learn/javalearn/target/surefire/surefirebooter-20260901065819857_3.jar"/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="java.runtime.version" value="21.0.11+10-1-24.04.2-Ubuntu"/>
+    <property name="user.name" value="power"/>
+    <property name="stdout.encoding" value="UTF-8"/>
+    <property name="path.separator" value=":"/>
+    <property name="os.version" value="5.15.167.4-microsoft-standard-WSL2"/>
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+    <property name="file.encoding" value="UTF-8"/>
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+    <property name="localRepository" value="/home/power/.m2/repository"/>
+    <property name="java.vendor.url.bug" value="https://bugs.launchpad.net/ubuntu/+source/openjdk-21"/>
+    <property name="java.io.tmpdir" value="/tmp"/>
+    <property name="java.version" value="21.0.11"/>
+    <property name="user.dir" value="/mnt/c/Users/chari/OneDrive - University of Cape Town/Course_Work/CSC3003S/Java_Learn/javalearn"/>
+    <property name="os.arch" value="amd64"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="native.encoding" value="UTF-8"/>
+    <property name="java.library.path" value="/usr/java/packages/lib:/usr/lib/x86_64-linux-gnu/jni:/lib/x86_64-linux-gnu:/usr/lib/x86_64-linux-gnu:/usr/lib/jni:/lib:/usr/lib"/>
+    <property name="stderr.encoding" value="UTF-8"/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="java.vendor" value="Ubuntu"/>
+    <property name="java.vm.version" value="21.0.11+10-1-24.04.2-Ubuntu"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+    <property name="java.class.version" value="65.0"/>
+  </properties>
+  <testcase name="create_handlesDuplicateUsername" classname="java_learn.UserRepositoryTest" time="0.006"/>
+  <testcase name="deleteById_throwsWhenUserDoesNotExist" classname="java_learn.UserRepositoryTest" time="0.003"/>
+  <testcase name="updateXpAndLevel_updatesExistingUser" classname="java_learn.UserRepositoryTest" time="0.003"/>
+  <testcase name="updateXpAndLevel_throwsWhenUserDoesNotExist" classname="java_learn.UserRepositoryTest" time="0.005"/>
+  <testcase name="create_rejectsBlankPassword_withoutTouchingTheDatabase" classname="java_learn.UserRepositoryTest" time="0.02">
+    <failure message="Unexpected exception type thrown, expected: &lt;java.lang.IllegalArgumentException&gt; but was: &lt;java.lang.NullPointerException&gt;" type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.IllegalArgumentException> but was: <java.lang.NullPointerException>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:67)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3115)
+	at java_learn.UserRepositoryTest.create_rejectsBlankPassword_withoutTouchingTheDatabase(UserRepositoryTest.java:63)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+Caused by: java.lang.NullPointerException: Cannot invoke "java.sql.Connection.prepareStatement(String, int)" because "conn" is null
+	at java_learn.UserRepository.create(UserRepository.java:76)
+	at java_learn.UserRepositoryTest.lambda$create_rejectsBlankPassword_withoutTouchingTheDatabase$1(UserRepositoryTest.java:63)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:53)
+	... 6 more
+]]></failure>
+  </testcase>
+  <testcase name="findById_returnsEmpty_whenUserDoesNotExist" classname="java_learn.UserRepositoryTest" time="0.008"/>
+  <testcase name="findById_returnsCorrectObject_withAllFieldsMapped" classname="java_learn.UserRepositoryTest" time="0.016"/>
+  <testcase name="deleteById_deletesExistingUser" classname="java_learn.UserRepositoryTest" time="0.004"/>
+  <testcase name="create_treatsSqlInjectionAttemptAsPlainData" classname="java_learn.UserRepositoryTest" time="0.031">
+    <failure message="&#10;Argument(s) are different! Wanted:&#10;preparedStatement.setString(&#10;    1,&#10;    &quot;; DROP TABLE user; --&quot;&#10;);&#10;-&gt; at java_learn.UserRepositoryTest.create_treatsSqlInjectionAttemptAsPlainData(UserRepositoryTest.java:213)&#10;Actual invocations have different arguments at position [1]:&#10;preparedStatement.setString(&#10;    1,&#10;    &quot;STUDENT&quot;&#10;);&#10;-&gt; at java_learn.UserRepository.create(UserRepository.java:78)&#10;preparedStatement.setString(&#10;    2,&#10;    &quot;; DROP TABLE user; --&quot;&#10;);&#10;-&gt; at java_learn.UserRepository.create(UserRepository.java:79)&#10;preparedStatement.setString(&#10;    3,&#10;    &quot;hashed_pw&quot;&#10;);&#10;-&gt; at java_learn.UserRepository.create(UserRepository.java:80)&#10;preparedStatement.executeUpdate(&#10;    &#10;);&#10;-&gt; at java_learn.UserRepository.create(UserRepository.java:81)&#10;preparedStatement.getGeneratedKeys(&#10;    &#10;);&#10;-&gt; at java_learn.UserRepository.create(UserRepository.java:83)&#10;preparedStatement.close(&#10;    &#10;);&#10;-&gt; at java_learn.UserRepository.create(UserRepository.java:91)&#10;" type="Argument(s) are different! Wanted"><![CDATA[Argument(s) are different! Wanted:
+preparedStatement.setString(
+    1,
+    "; DROP TABLE user; --"
+);
+-> at java_learn.UserRepositoryTest.create_treatsSqlInjectionAttemptAsPlainData(UserRepositoryTest.java:213)
+Actual invocations have different arguments at position [1]:
+preparedStatement.setString(
+    1,
+    "STUDENT"
+);
+-> at java_learn.UserRepository.create(UserRepository.java:78)
+preparedStatement.setString(
+    2,
+    "; DROP TABLE user; --"
+);
+-> at java_learn.UserRepository.create(UserRepository.java:79)
+preparedStatement.setString(
+    3,
+    "hashed_pw"
+);
+-> at java_learn.UserRepository.create(UserRepository.java:80)
+preparedStatement.executeUpdate(
+    
+);
+-> at java_learn.UserRepository.create(UserRepository.java:81)
+preparedStatement.getGeneratedKeys(
+    
+);
+-> at java_learn.UserRepository.create(UserRepository.java:83)
+preparedStatement.close(
+    
+);
+-> at java_learn.UserRepository.create(UserRepository.java:91)
+
+	at java_learn.UserRepositoryTest.create_treatsSqlInjectionAttemptAsPlainData(UserRepositoryTest.java:213)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+]]></failure>
+  </testcase>
+  <testcase name="create_insertsValidUser_andReturnsGeneratedId" classname="java_learn.UserRepositoryTest" time="0.003">
+    <failure message="expected: &lt;charisma&gt; but was: &lt;STUDENT&gt;" type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: expected: <charisma> but was: <STUDENT>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+	at java_learn.UserRepositoryTest.create_insertsValidUser_andReturnsGeneratedId(UserRepositoryTest.java:41)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+]]></failure>
+  </testcase>
+  <testcase name="create_rejectsBlankUsername_withoutTouchingTheDatabase" classname="java_learn.UserRepositoryTest" time="0.003"/>
+  <testcase name="findById_usesPreparedStatement_notPlainStatement" classname="java_learn.UserRepositoryTest" time="0.003"/>
+</testsuite>

@@ -1,0 +1,108 @@
+-------------------------------------------------------------------------------
+Test set: java_learn.AchievementRepoTest
+-------------------------------------------------------------------------------
+Tests run: 13, Failures: 0, Errors: 4, Skipped: 0, Time elapsed: 4.930 s <<< FAILURE! -- in java_learn.AchievementRepoTest
+java_learn.AchievementRepoTest.findById_returnsCorrectObject_withAllFieldsMapped -- Time elapsed: 0.049 s <<< ERROR!
+org.mockito.exceptions.misusing.PotentialStubbingProblem: 
+
+Strict stubbing argument mismatch. Please check:
+ - this invocation of 'getLong' method:
+    resultSet.getLong("AchievementID");
+    -> at java_learn.AchievementRepo.mapRow(AchievementRepo.java:22)
+ - has following stubbing(s) with different arguments:
+    1. resultSet.getLong("id");
+      -> at java_learn.AchievementRepoTest.findById_returnsCorrectObject_withAllFieldsMapped(AchievementRepoTest.java:82)
+Typically, stubbing argument mismatch indicates user mistake when writing tests.
+Mockito fails early so that you can debug potential problem easily.
+However, there are legit scenarios when this exception generates false negative signal:
+  - stubbing the same method multiple times using 'given().will()' or 'when().then()' API
+    Please use 'will().given()' or 'doReturn().when()' API for stubbing.
+  - stubbed method is intentionally invoked with different arguments by code under test
+    Please use default or 'silent' JUnit Rule (equivalent of Strictness.LENIENT).
+For more information see javadoc for PotentialStubbingProblem class.
+	at java_learn.AchievementRepo.mapRow(AchievementRepo.java:22)
+	at java_learn.AchievementRepo.findById(AchievementRepo.java:37)
+	at java_learn.AchievementRepoTest.findById_returnsCorrectObject_withAllFieldsMapped(AchievementRepoTest.java:87)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+java_learn.AchievementRepoTest.findByUserId_returnsMultipleAchievements_inQueryOrder -- Time elapsed: 0.007 s <<< ERROR!
+org.mockito.exceptions.misusing.PotentialStubbingProblem: 
+
+Strict stubbing argument mismatch. Please check:
+ - this invocation of 'getLong' method:
+    resultSet.getLong("AchievementID");
+    -> at java_learn.AchievementRepo.mapRow(AchievementRepo.java:22)
+ - has following stubbing(s) with different arguments:
+    1. resultSet.getLong("id");
+      -> at java_learn.AchievementRepoTest.findByUserId_returnsMultipleAchievements_inQueryOrder(AchievementRepoTest.java:118)
+Typically, stubbing argument mismatch indicates user mistake when writing tests.
+Mockito fails early so that you can debug potential problem easily.
+However, there are legit scenarios when this exception generates false negative signal:
+  - stubbing the same method multiple times using 'given().will()' or 'when().then()' API
+    Please use 'will().given()' or 'doReturn().when()' API for stubbing.
+  - stubbed method is intentionally invoked with different arguments by code under test
+    Please use default or 'silent' JUnit Rule (equivalent of Strictness.LENIENT).
+For more information see javadoc for PotentialStubbingProblem class.
+	at java_learn.AchievementRepo.mapRow(AchievementRepo.java:22)
+	at java_learn.AchievementRepo.findByUserId(AchievementRepo.java:73)
+	at java_learn.AchievementRepoTest.findByUserId_returnsMultipleAchievements_inQueryOrder(AchievementRepoTest.java:123)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+java_learn.AchievementRepoTest.update_throwsWhenAchievementDoesNotExist -- Time elapsed: 0.005 s <<< ERROR!
+org.mockito.exceptions.misusing.PotentialStubbingProblem: 
+
+Strict stubbing argument mismatch. Please check:
+ - this invocation of 'prepareStatement' method:
+    connection.prepareStatement(
+    " INSERT INTO achievement (Title, Description) VALUES (?,?) WHERE AchievementID = ?",
+    1
+);
+    -> at java_learn.AchievementRepo.create(AchievementRepo.java:138)
+ - has following stubbing(s) with different arguments:
+    1. connection.prepareStatement("");
+      -> at java_learn.AchievementRepoTest.update_throwsWhenAchievementDoesNotExist(AchievementRepoTest.java:172)
+Typically, stubbing argument mismatch indicates user mistake when writing tests.
+Mockito fails early so that you can debug potential problem easily.
+However, there are legit scenarios when this exception generates false negative signal:
+  - stubbing the same method multiple times using 'given().will()' or 'when().then()' API
+    Please use 'will().given()' or 'doReturn().when()' API for stubbing.
+  - stubbed method is intentionally invoked with different arguments by code under test
+    Please use default or 'silent' JUnit Rule (equivalent of Strictness.LENIENT).
+For more information see javadoc for PotentialStubbingProblem class.
+	at java_learn.AchievementRepo.create(AchievementRepo.java:138)
+	at java_learn.AchievementRepoTest.update_throwsWhenAchievementDoesNotExist(AchievementRepoTest.java:176)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+java_learn.AchievementRepoTest.update_updatesExistingAchievement -- Time elapsed: 0.005 s <<< ERROR!
+org.mockito.exceptions.misusing.PotentialStubbingProblem: 
+
+Strict stubbing argument mismatch. Please check:
+ - this invocation of 'prepareStatement' method:
+    connection.prepareStatement(
+    " INSERT INTO achievement (Title, Description) VALUES (?,?) WHERE AchievementID = ?",
+    1
+);
+    -> at java_learn.AchievementRepo.create(AchievementRepo.java:138)
+ - has following stubbing(s) with different arguments:
+    1. connection.prepareStatement("");
+      -> at java_learn.AchievementRepoTest.update_updatesExistingAchievement(AchievementRepoTest.java:152)
+Typically, stubbing argument mismatch indicates user mistake when writing tests.
+Mockito fails early so that you can debug potential problem easily.
+However, there are legit scenarios when this exception generates false negative signal:
+  - stubbing the same method multiple times using 'given().will()' or 'when().then()' API
+    Please use 'will().given()' or 'doReturn().when()' API for stubbing.
+  - stubbed method is intentionally invoked with different arguments by code under test
+    Please use default or 'silent' JUnit Rule (equivalent of Strictness.LENIENT).
+For more information see javadoc for PotentialStubbingProblem class.
+	at java_learn.AchievementRepo.create(AchievementRepo.java:138)
+	at java_learn.AchievementRepoTest.update_updatesExistingAchievement(AchievementRepoTest.java:156)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
