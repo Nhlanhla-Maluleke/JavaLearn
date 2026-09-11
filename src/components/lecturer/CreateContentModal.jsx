@@ -4,8 +4,9 @@ import Button from '../common/Button';
 import QuestionEditor, { blankQuestionOfType } from './QuestionEditor';
 import { getNextWorldNumber } from '../../utils/worldUtils';
 
-const LOCKED_KINDS = [
-  { key: 'lesson', label: 'Lesson' },
+const GENERAL_KINDS = [
+  { key: 'world',     label: 'World'     },
+  { key: 'lesson',    label: 'Lesson'    },
   { key: 'exercises', label: 'Exercises' },
   { key: 'challenge', label: 'Challenge' },
 ];
