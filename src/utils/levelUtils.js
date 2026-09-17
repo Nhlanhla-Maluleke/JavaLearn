@@ -1,11 +1,9 @@
 // World XP structure:
-//   5 regular exercises  × 16 XP = 80 XP
-//   1 identifyError       × 20 XP = 20 XP
-//   Total per world              = 100 XP  → 1 completed world = 1 level-up
+//   5 regular exercises  × 10 XP = 50 XP
+//   1 identifyError       × 10 XP = 10 XP
+//   Total per world              = 60 XP
 //
-// 80% unlock threshold = 80 XP = exactly completing the 5 regular exercises.
-// The identifyError challenge is the bonus — worth more than any individual
-// regular exercise, and completing it fills the world to 100%.
+// 80% unlock threshold = 48 XP = completing ~5 exercises.
 const BASE_XP = 100;
 const GROWTH  = 0;
 /** Cumulative XP required to REACH the start of `level` (level 1 = 0 XP). */
@@ -38,16 +36,16 @@ export function getLevelProgress(totalXP) {
   return { level, xpIntoLevel, xpForThisLevel, xpRemaining, floor, ceiling, percent };
 }
 
-// Regular exercises:  16 XP each × 5 = 80 XP  → exactly the 80% threshold
-// identifyError:      20 XP      × 1 = 20 XP  → the challenge bonus
-// World total:                         100 XP  → 1 world = 1 level-up
+// All exercise types: 10 XP each
+// Quests: 20 XP (timed, multi-blank — worth more than a single exercise)
 export const EXERCISE_XP = {
-  multipleChoice: 16,
-  trueFalse:      16,
-  fillInBlank:    16,
-  dragDropMatch:  16,
-  orderTheCode:   16,
-  identifyError:  20,
+  multipleChoice: 10,
+  trueFalse:      10,
+  fillInBlank:    10,
+  dragDropMatch:  10,
+  orderTheCode:   10,
+  identifyError:  10,
+  quest:          20,
 };
 
 export const EXERCISE_LABELS = {
@@ -59,13 +57,6 @@ export const EXERCISE_LABELS = {
   identifyError: 'Identify the Error',
 };
 
-/**
- * Turns "you need 47 more XP" into a concrete, doable plan drawn from the
- * exercises the student actually has left to attempt — e.g. "3 Quizzes +
- * 1 Identify the Error". Greedy by largest reward first so the plan stays
- * short; falls back to whatever is available if it can't fully cover the
- * gap (still useful — shows how close they are).
- */
 export function buildNextLevelPlan(xpRemaining, availableExercises = []) {
   if (xpRemaining <= 0) return { plan: [], fullyCovered: true, shortBy: 0 };
 

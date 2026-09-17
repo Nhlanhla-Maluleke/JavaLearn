@@ -14,15 +14,15 @@
 */
 
 :root {
-  --bg-primary:    #0D0D0D;
-  --bg-elevated:   #1A1A1A;
-  --bg-hover:      #242424;
-  --bg-sunken:     #111111;
+  --bg-primary:    #f1eeee;
+  --bg-elevated:   #fafafa;
+  --bg-hover:      #dddcdc;
+  --bg-sunken:     #cdcaca;
   --border:        rgba(220, 20, 60, 0.14);
   --border-strong: rgba(220, 20, 60, 0.32);
 
-  --text-primary:   #F5F0EB;
-  --text-secondary: rgba(245, 240, 235, 0.50);
+  --text-primary:   #fe0404;
+  --text-secondary: rgba(253, 0, 0, 0.5);
 
   --accent-blue:      #DC143C;
   --accent-blue-soft: rgba(220, 20, 60, 0.12);
@@ -32,18 +32,18 @@
   --xp-amber-soft: rgba(255, 194, 0, 0.14);
   --xp-amber-glow: rgba(255, 194, 0, 0.55);
 
-  --success-green:      #22C55E;
-  --success-green-soft: rgba(34, 197, 94, 0.13);
+  --success-green:      #f2f8f4;
+  --success-green-soft: rgba(253, 253, 253, 0.13);
   --danger-red:         #DC143C;
   --danger-red-soft:    rgba(220, 20, 60, 0.12);
 
-  --shadow-sm: 0 1px 4px  rgba(0,0,0,0.55);
-  --shadow-md: 0 4px 20px rgba(0,0,0,0.60), 0 0 24px -8px  rgba(220,20,60,0.18);
-  --shadow-lg: 0 8px 40px rgba(0,0,0,0.70), 0 0 48px -12px rgba(220,20,60,0.25);
+  --shadow-sm: 0 1px 4px  rgba(252, 250, 250, 0.55);
+  --shadow-md: 0 4px 20 rgba(252, 250, 250, 0.55), 0 0 24px -8px  rgba(220,20,60,0.18);
+  --shadow-lg: 0 8px 40px rgba(252, 250, 250, 0.55), 0 0 48px -12px rgba(220,20,60,0.25);
 
-  --glass-bg:           rgba(26, 26, 26, 0.62);
-  --glass-border:       rgba(255, 255, 255, 0.10);
-  --glass-border-hover: rgba(220, 20, 60,  0.55);
+  --glass-bg:           rgba(255, 254, 254, 0.62);
+  --glass-border:       rgba(255, 255, 255, 0.1);
+  --glass-border-hover: rgba(255, 255, 255, 0.55);
   --glass-shadow:       0 8px 32px rgba(0,0,0,0.65), 0 0 28px -8px rgba(220,20,60,0.20);
   --glass-shimmer:      rgba(255, 255, 255, 0.10);
 }

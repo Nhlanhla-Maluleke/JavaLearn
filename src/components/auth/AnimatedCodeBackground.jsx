@@ -23,7 +23,7 @@ export default function AnimatedCodeBackground({ className = '' }) {
   return (
     <div
       className={`absolute inset-0 overflow-hidden pointer-events-none select-none ${className}`}
-      style={{ background: 'linear-gradient(135deg, #f90606 0%, #df0505 40%, #b02626 70%, #fb05ca 100%)' }}
+      style={{ background: 'linear-gradient(135deg, #ffffff 0%, #ff0000 40%, #ff0000 70%, #ff0000 100%)' }}
       aria-hidden="true"
     >
       <style>{`
@@ -63,7 +63,7 @@ export default function AnimatedCodeBackground({ className = '' }) {
         className="absolute inset-0"
         style={{
           background:
-            'radial-gradient(ellipse 80% 80% at 50% 50%, transparent 0%, rgba(10,10,20,0.7) 100%)',
+            'radial-gradient(ellipse 80% 80% at 50% 50%, transparent 0%, rgba(253, 253, 254, 0.7) 100%)',
         }}
       />
     </div>

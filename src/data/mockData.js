@@ -118,6 +118,34 @@ System.out.println("Sum: " + sum);`,
     body: 'https://www.youtube.com/watch?v=eIrMbAQSU34',
   },
 
+    // ── Pre-loaded quests — lecturer editable ───────────────────────────
+  {
+    id: 'c-q1',
+    kind: 'quest',
+    title: 'Print a Greeting',
+    description: 'Complete the program so it prints exactly: Hello, Java!',
+    template: `public class Greeter {\n    public static void ___(String[] args) {\n        System.out.println("___, ___!");\n    }\n}`,
+    answer:   `public class Greeter {\n    public static void main(String[] args) {\n        System.out.println("Hello, Java!");\n    }\n}`,
+    blanks: ['main', 'Hello', 'Java'],
+    xp: 20, status: 'published', updatedAt: '1 day ago',
+    publishedAt: new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString(),
+    expiresAt:   new Date(Date.now() + 22 * 60 * 60 * 1000).toISOString(),
+    world: 'World 1: Java Foundations',
+  },
+  {
+    id: 'c-q2',
+    kind: 'quest',
+    title: 'Sum Two Numbers',
+    description: 'Declare two int variables, add them together, and print the result.',
+    template: `int a = ___;\nint b = ___;\nint sum = a ___ b;\nSystem.out.println(___);\n// Expected output: 15`,
+    answer:   `int a = 10;\nint b = 5;\nint sum = a + b;\nSystem.out.println(sum);\n// Expected output: 15`,
+    blanks: ['10', '5', '+', 'sum'],
+    xp: 20, status: 'published', updatedAt: '1 day ago',
+    publishedAt: new Date(Date.now() - 5 * 60 * 60 * 1000).toISOString(),
+    expiresAt:   new Date(Date.now() + 19 * 60 * 60 * 1000).toISOString(),
+    world: 'World 1: Java Foundations',
+  },
+
   // ── World 2 lessons ───────────────────────────────────────────────────
   {
     id: 'c-l2-reading',
@@ -324,3 +352,36 @@ export const currentSystemAdmin = {
   name: 'Priya Govender',
   initials: 'PG',
 };
+
+// --- Quests ----------------------------------------------------------------
+// Quests are multi-blank fill-in exercises with a 24-hour window.
+// Each blank in the code template is marked with ___ and the lecturer
+// provides the fully correct version as the answer.
+export const questsData = [
+  {
+    id: 'q-1',
+    title: 'Print a Greeting',
+    description: 'Complete the program so it prints exactly: Hello, Java!',
+    template: `public class Greeter {\n    public static void ___(String[] args) {\n        System.out.println("___, ___!");\n    }\n}`,
+    answer:   `public class Greeter {\n    public static void main(String[] args) {\n        System.out.println("Hello, Java!");\n    }\n}`,
+    blanks: ['main', 'Hello', 'Java'],
+    xp: 20,
+    status: 'published',
+    publishedAt: new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString(),
+    expiresAt:   new Date(Date.now() + 22 * 60 * 60 * 1000).toISOString(),
+    world: 'World 1: Java Foundations',
+  },
+  {
+    id: 'q-2',
+    title: 'Sum Two Numbers',
+    description: 'Declare two int variables, add them together, and print the result.',
+    template: `int a = ___;\nint b = ___;\nint sum = a ___ b;\nSystem.out.println(___);\n// Expected output: 15`,
+    answer:   `int a = 10;\nint b = 5;\nint sum = a + b;\nSystem.out.println(sum);\n// Expected output: 15`,
+    blanks: ['10', '5', '+', 'sum'],
+    xp: 20,
+    status: 'published',
+    publishedAt: new Date(Date.now() - 5 * 60 * 60 * 1000).toISOString(),
+    expiresAt:   new Date(Date.now() + 19 * 60 * 60 * 1000).toISOString(),
+    world: 'World 1: Java Foundations',
+  },
+];
