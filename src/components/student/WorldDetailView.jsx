@@ -14,24 +14,12 @@ const TABS = [
   { key: 'exercises', label: 'Exercises', icon: Dumbbell },
 ];
 
-/**
- * Groups flat lesson items into pages.
- *
- * A "lesson page" = one named lesson with all its content types
- * (reading, example, video) grouped together.
- *
- * How grouping works:
- *   - Lessons that share the same title → same page (reading + example + video).
- *   - Lessons with distinct titles → separate pages (Lesson 1, Lesson 2, …).
- *
- * Order within a page: reading first, then example, then video.
- */
 function groupLessonsIntoPages(lessons) {
   if (!lessons || lessons.length === 0) return [];
 
   const TYPE_ORDER = { reading: 0, example: 1, video: 2 };
   const pages = [];
-  const seen = new Map(); // title → page index
+  const seen = new Map();
 
   for (const lesson of lessons) {
     const key = lesson.title?.trim() || 'Untitled';
@@ -43,7 +31,6 @@ function groupLessonsIntoPages(lessons) {
     }
   }
 
-  // Sort items within each page: reading → example → video
   pages.forEach((page) => {
     page.items.sort((a, b) =>
       (TYPE_ORDER[a.lessonType] ?? 99) - (TYPE_ORDER[b.lessonType] ?? 99)
@@ -157,62 +144,59 @@ export default function WorldDetailView({ world, completedIds, onPlay, onBack })
                   </div>
                 )}
 
-                {/*
-                  Render ALL content for this lesson page in order:
-                  Reading → Worked Example → Video.
-                  Each is a full LessonContent block with its own type badge.
-                */}
                 {currentPage.items.map((lesson, i) => (
                   <LessonContent key={lesson.id || i} lesson={lesson} isFirst={i === 0} />
                 ))}
               </div>
 
-              {/* Fixed bottom navigator — always visible */}
-              <div className="fixed bottom-0 left-0 right-0 z-20
-                              bg-[var(--bg-elevated)]/95 backdrop-blur-md
-                              border-t border-[var(--border)]
-                              px-4 py-3
-                              flex items-center justify-between gap-3">
+              {/* Fixed bottom navigator — constrained to the world page width */}
+              <div className="fixed bottom-0 left-0 right-0 z-20 flex justify-center">
+                <div className="w-full max-w-lg bg-[var(--bg-elevated)]/95 backdrop-blur-md
+                                border-t border-[var(--border)]
+                                px-4 py-3
+                                flex items-center justify-between gap-3">
 
-                {/* Prev */}
-                <button onClick={goToPrev} disabled={isFirstPage}
-                  aria-label="Previous lesson"
-                  className={`flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold transition-all ${
-                    isFirstPage
-                      ? 'text-[var(--text-secondary)] opacity-30 cursor-not-allowed'
-                      : 'bg-[var(--bg-hover)] text-[var(--accent-blue)] hover:bg-[var(--accent-blue-soft)]'
-                  }`}>
-                  <ChevronLeft size={14} /> Prev
-                </button>
+                  {/* Prev */}
+                  <button onClick={goToPrev} disabled={isFirstPage}
+                    aria-label="Previous lesson"
+                    className={`flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold transition-all ${
+                      isFirstPage
+                        ? 'text-[var(--text-secondary)] opacity-30 cursor-not-allowed'
+                        : 'bg-[var(--bg-hover)] text-[var(--accent-blue)] hover:bg-[var(--accent-blue-soft)]'
+                    }`}>
+                    <ChevronLeft size={14} /> Prev
+                  </button>
 
-                {/* Dots + counter */}
-                <div className="flex items-center gap-2">
-                  {pages.map((_, i) => (
-                    <button key={i}
-                      onClick={() => { setPageIndex(i); window.scrollTo(0, 0); }}
-                      aria-label={`Lesson ${i + 1}`}
-                      className={`rounded-full transition-all duration-200 ${
-                        i === pageIndex
-                          ? 'w-5 h-2 bg-[var(--accent-blue)]'
-                          : 'w-2 h-2 bg-[var(--border-strong)] hover:bg-[var(--accent-blue)]'
-                      }`}
-                    />
-                  ))}
-                  {pages.length > 1 && (
-                    <span className="text-xs text-[var(--text-secondary)] ml-1 font-medium">
-                      {pageIndex + 1} / {pages.length}
-                    </span>
-                  )}
+                  {/* Dots + counter */}
+                  <div className="flex items-center gap-2">
+                    {pages.map((_, i) => (
+                      <button key={i}
+                        onClick={() => { setPageIndex(i); window.scrollTo(0, 0); }}
+                        aria-label={`Lesson ${i + 1}`}
+                        className={`rounded-full transition-all duration-200 ${
+                          i === pageIndex
+                            ? 'w-5 h-2 bg-[var(--accent-blue)]'
+                            : 'w-2 h-2 bg-[var(--border-strong)] hover:bg-[var(--accent-blue)]'
+                        }`}
+                      />
+                    ))}
+                    {pages.length > 1 && (
+                      <span className="text-xs text-[var(--text-secondary)] ml-1 font-medium">
+                        {pageIndex + 1} / {pages.length}
+                      </span>
+                    )}
+                  </div>
+
+                  {/* Next / Exercises */}
+                  <button
+                    onClick={isLastPage ? openExercises : goToNext}
+                    aria-label={isLastPage ? 'Go to exercises' : 'Next lesson'}
+                    className="flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold bg-[var(--accent-blue)] text-white hover:opacity-90 transition-opacity">
+                    {isLastPage ? 'Exercises' : 'Next'}
+                    <ChevronRight size={14} />
+                  </button>
+
                 </div>
-
-                {/* Next / Exercises */}
-                <button
-                  onClick={isLastPage ? openExercises : goToNext}
-                  aria-label={isLastPage ? 'Go to exercises' : 'Next lesson'}
-                  className="flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold bg-[var(--accent-blue)] text-white hover:opacity-90 transition-opacity">
-                  {isLastPage ? 'Exercises' : 'Next'}
-                  <ChevronRight size={14} />
-                </button>
               </div>
             </>
           ) : (
