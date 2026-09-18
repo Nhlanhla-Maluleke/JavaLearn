@@ -42,10 +42,10 @@ const RAW_WORLDS = [
         type: 'dragDropMatch',
         prompt: 'Match each type to a valid value.',
         pairs: [
-          { left: 'int', right: '25' },
-          { left: 'double', right: '3.14' },
-          { left: 'boolean', right: 'true' },
-          { left: 'String', right: '"hello"' },
+          { left: 'int',     right: '25'      },
+          { left: 'double',  right: '3.14'    },
+          { left: 'boolean', right: 'true'    },
+          { left: 'String',  right: '"hello"' },
         ],
         hint: 'Whole numbers, decimals, true/false, and text each belong to a different type.',
       },
@@ -137,7 +137,7 @@ const RAW_WORLDS = [
         buggyLineIndex: 1,
         hint: 'Inside a condition, = and == do very different things.',
       },
-            {
+      {
         id: 'w2-e6',
         type: 'dragDropMatch',
         prompt: 'Match each comparison operator to what it checks.',
@@ -178,9 +178,9 @@ const RAW_WORLDS = [
         type: 'dragDropMatch',
         prompt: 'Match each loop part to what it does.',
         pairs: [
-          { left: 'int i = 0', right: 'start' },
-          { left: 'i < 5', right: 'condition' },
-          { left: 'i++', right: 'update' },
+          { left: 'int i = 0', right: 'start'     },
+          { left: 'i < 5',     right: 'condition' },
+          { left: 'i++',       right: 'update'    },
         ],
         hint: 'Read a for-loop header left to right: where it begins, when it keeps going, how it changes.',
       },
@@ -197,17 +197,8 @@ const RAW_WORLDS = [
         correctOrder: [0, 1, 2, 3],
         hint: 'You need the array to exist before you can loop over it.',
       },
-
-            {
-        id: 'w3-e5',
-        type: 'fillInBlank',
-        promptLabel: 'Complete the for-loop condition to iterate while i is less than 5.',
-        promptTemplate: 'for (int i = 0; ___; i++) {',
-        correctAnswer: 'for (int i = 0; i < 5; i++) {',
-        hint: 'The middle part of a for-loop is the condition — it must eventually become false.',
-      },
       {
-        id: 'w3-e6',
+        id: 'w3-e5',
         type: 'identifyError',
         prompt: 'Click the line that contains the off-by-one bug.',
         timeLimitSeconds: 30,
@@ -220,6 +211,14 @@ const RAW_WORLDS = [
         buggyLineIndex: 1,
         hint: 'With length 3, valid indices are 0, 1, 2 — what does <= let i reach?',
       },
+      {
+        id: 'w3-e6',
+        type: 'fillInBlank',
+        promptLabel: 'Complete the for-loop condition to iterate while i is less than 5.',
+        promptTemplate: 'for (int i = 0; ___; i++) {',
+        correctAnswer: 'for (int i = 0; i < 5; i++) {',
+        hint: 'The middle part of a for-loop is the condition — it must eventually become false.',
+      },
     ],
   },
 ];
@@ -229,21 +228,26 @@ export function worldTotalXP(world) {
 }
 
 /**
- * Get published lessons for a world in natural reading order:
- * readings first (theory), then worked examples (see it), then videos
- * (watch it) — so the Content tab flows learn → see → watch before
- * the student moves to the Exercises tab to try it themselves.
+ * Get published lessons for a world, preserving the order in which the
+ * lecturer created them (contentLibrary insertion order).
+ *
+ * Grouping on the student side (WorldDetailView) groups by title — lessons
+ * sharing the same title form one lesson page (reading + example + video).
+ * Distinct titles become separate pages (Lesson 1, Lesson 2, …).
+ *
+ * We deliberately do NOT sort by lessonType here because that would mix
+ * lessons from different pages together. The grouping function in
+ * WorldDetailView sorts within each page (reading → example → video).
  */
 function lessonsForWorld(worldTitle) {
-  const ORDER = { reading: 0, example: 1, video: 2 };
-  return contentLibrary
-    .filter(
-      (item) =>
-        item.kind === 'lesson' &&
-        item.status === 'published' &&
-        item.world === worldTitle
-    )
-    .sort((a, b) => (ORDER[a.lessonType] ?? 9) - (ORDER[b.lessonType] ?? 9));
+  return contentLibrary.filter(
+    (item) =>
+      item.kind === 'lesson' &&
+      item.status === 'published' &&
+      item.world === worldTitle
+  );
+  // No .sort() — preserve insertion order so lessons created first
+  // appear on earlier pages.
 }
 
 export const publishedWorlds = RAW_WORLDS.filter((w) => w.status === 'published')
